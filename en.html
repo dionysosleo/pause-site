@@ -1209,7 +1209,7 @@ footer .biz{font-size:13px}
 }
 
 /* ===== 온라인 강의 문의 유형 (R21) ===== */
-.ltypes{scroll-margin-top:96px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:24px 0 36px}
+.ltypes{scroll-margin-top:96px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 36px}
 .ltypes a{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--hair);border-radius:16px;text-decoration:none;color:inherit;background:#fff;transition:border-color .2s,box-shadow .2s}
 .ltypes a small{font-size:12px;color:#5C6672;font-weight:700}
 .ltypes a b{font-size:17px;line-height:1.3}
@@ -1422,6 +1422,7 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
 .pchips + .btns{margin-top:30px}
 .btns + .muted{margin-top:12px}
 .cls-facts{list-style:none;margin:0 0 26px;padding:0;display:flex;gap:10px;flex-wrap:wrap}.cls-facts li{display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-radius:999px;background:var(--soft)}.cls-facts b{font-size:20px;font-weight:800;letter-spacing:-.02em}.cls-facts span{font-size:14px;color:var(--muted)}
+.cls-cmp ul,.cls-for{list-style:none;margin:0;padding:0;display:grid;gap:10px;line-height:1.5}.cls-cmp li,.cls-for li{display:flex;align-items:center;gap:12px;font-size:15px}.cls-cmp li::before,.cls-for li::before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:#667866}.cls-steps span{font-family:'Pretendard','Noto Sans KR',system-ui,sans-serif;font-variant-numeric:lining-nums;font-weight:700;font-size:18px}
 </style>
 <style>/* 영어판: 영어 문장이 한글보다 길어 한 줄 원칙(R6)·기호 정렬(R13)을 지키도록 글자를 조금 줄임 */
 html[lang="en"] .ol,html[lang="en"] .pf{font-size:.86em;letter-spacing:-.01em}
@@ -1447,12 +1448,12 @@ html[lang="en"] .plan .pf li.lv{grid-template-columns:8.6em minmax(0,1fr)}html[l
     <div class="hutil">
       <a class="hauth" data-auth href="#login">Log in</a>
       <a class="lang" data-lang href="/" hreflang="ko" lang="ko">KO</a>
-      <a class="btn btn-lime btn-sm" id="hdCta" href="#contact">Workshop inquiry</a>
+      <a class="btn btn-lime btn-sm" id="hdCta" href="#contact">Contact CHA&amp;I</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" id="burger"><span class="sr">Menu</span><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="#0E0E0E" stroke-width="2"/></svg></button>
     </div>
   </div>
   <nav class="mnav" id="mnav" aria-label="Mobile menu">
-    <a href="#workshop">CHA&amp;I Workshops</a><a href="#class">CHA&amp;I Class</a><a href="#team">Hosts</a><a href="#day">Field notes</a><a href="#notes">Notes</a><a href="#contact">Workshop inquiry</a><a data-auth href="#login">Log in</a><a data-lang href="/" hreflang="ko" lang="ko">한국어</a>
+    <a href="#workshop">CHA&amp;I Workshops</a><a href="#class">CHA&amp;I Class</a><a href="#team">Hosts</a><a href="#day">Field notes</a><a href="#notes">Notes</a><a href="#contact">Contact CHA&amp;I</a><a data-auth href="#login">Log in</a><a data-lang href="/" hreflang="ko" lang="ko">한국어</a>
   </nav>
 </header>
 
@@ -1469,7 +1470,7 @@ html[lang="en"] .plan .pf li.lv{grid-template-columns:8.6em minmax(0,1fr)}html[l
       <p style="margin:0" class="biz" id="bizLine" hidden></p>
     </div>
     <nav aria-label="Footer menu">
-      <a href="#workshop">CHA&amp;I Workshops</a><a href="#class">CHA&amp;I Class</a><a href="#team">Hosts</a><a href="#day">Field notes</a><a href="#notes">Notes</a><a href="#contact">Workshop inquiry</a>
+      <a href="#workshop">CHA&amp;I Workshops</a><a href="#class">CHA&amp;I Class</a><a href="#team">Hosts</a><a href="#day">Field notes</a><a href="#notes">Notes</a><a href="#contact">Contact CHA&amp;I</a>
     </nav>
     <div class="legal"><nav aria-label="Terms and policies"><a href="#terms">Terms of Service</a><a href="#privacy"><b>Privacy Policy</b></a><a href="#ai-policy">AI Use Policy</a><a href="#refund">Cancellation & Refund Policy</a><a href="#copyright">Copyright Policy</a></nav><p>© <span id="fyear"></span> CHA&amp;I</p></div>
   </div>
@@ -1568,7 +1569,7 @@ var W = [
    make:['One shared work agent per table','Table demos and a collection of your company’s use cases','A department promise for the next 90 days'],
    opt:'Assistant facilitators join to match your headcount. We send a results report the next day.',
    tl:[['13:00','Welcome tea','Pick today’s tea at the tea bar and receive your first cup (Bayu)',1],['13:20','Opening','Watch an agent finish a task in the three minutes tea takes to brew (Simon)'],['13:50','Form tables','Sit in tables of six and choose one task to hand over'],['14:20','Build table agents','Facilitators move between tables to build and fix with you (Leo)'],['15:30','Tea break','Rest with a cup of seasonal tea',1],['15:50','Table demos','Each table introduces its agent in three minutes'],['16:40','Last cup','Share a last cup and write one line on what to hand over next',1],['17:00','End','Results report delivered the next day']]},
-  {id:'private', kind:'Private · executives', hours:'Choose: half day (4–5 h) · overnight retreat · three 1:1 sessions', badge:'Private · executives', quote:true, title:'CHA&I First Flush — AI, Tasted First by Leaders', sub:'A closed tea table for CEOs and executives only. Instead of watching someone else’s demo, each leader builds their own agent from their own work, and over four cups of tea the group sets the company’s AI principles together. Who attended and what was said stays in the room',
+  {id:'private', kind:'Private · executives', hours:'Choose: half day (4–5 h) · overnight retreat · three 1:1 sessions', badge:'Private · executives', quote:true, title:'CHA&I First Flush — The Leader’s First Cup', sub:'A closed tea table for CEOs and executives only. Instead of watching someone else’s demo, each leader builds their own agent from their own work, and over four cups of tea the group sets the company’s AI principles together. Who attended and what was said stays in the room',
    photos:['fTable','teapot','fLounge'], more:['fSetting','teaPour','fSweets','teaCup'], who:['lee','han','jun'], size:'4–12 people · CEOs and executives', place:'Your executive meeting room, a hanok or a private tea room — we can arrange the venue', tools:'One agent per person, set up in advance from a short interview · one facilitator for every two or three leaders',
    fit:'When leaders need to try AI themselves before deciding on a company-wide rollout, to open an executive offsite or strategy meeting, or for board, advisory and investor gatherings',
    make:['Your own assistant agent built from your work (report summaries, approval briefings or schedule prep)','A list of your tasks to hand to AI over the next 90 days','A one-page set of company AI principles — where to use it, where not to, and who checks','One first assignment to pass down to your teams'],
@@ -1837,7 +1838,7 @@ function buySteps(){
   return '<section class="section"><div class="wrap">' +
     '<div class="sec-head"><div><p class="eyebrow">How it works</p><h2 class="h2 one">How it works</h2></div><p class="lead">From inquiry to the day after, there’s little for the organizer to do.</p></div>' +
     '<ol class="buy">' + BUY.map(function(s, i){ return '<li><span class="by-no">' + s[0] + '</span><b>' + esc(s[1]) + '</b><p>' + esc(i === 0 && rp ? s[2] + ' ' + rp : s[2]) + '</p><span class="by-tag">' + esc(s[3]) + '</span></li>'; }).join('') + '</ol>' +
-    '<div class="btns" style="margin-top:28px"><a class="btn btn-lime" href="#find">Find it in 2 minutes</a><a class="btn btn-line" href="#contact">Workshop inquiry</a></div>' +
+    '<div class="btns" style="margin-top:28px"><a class="btn btn-lime" href="#find">Find it in 2 minutes</a><a class="btn btn-line" href="#contact">Contact CHA&amp;I</a></div>' +
   '</div></section>';
 }
 /* ===== 시즌: 연말·연초 찻자리 (#season). 11~2월엔 홈 맨 위에 띠 배너 ===== */
@@ -1978,7 +1979,7 @@ function vSoon(){
   return '<section class="section"><div class="wrap" style="max-width:640px;text-align:center;padding:48px 22px">' +
     '<p class="eyebrow">Coming soon</p><h1 class="h2" style="margin-top:10px">We’re getting ready</h1>' +
     '<p class="lead" style="margin-top:14px">CHA&amp;I is getting ready to open. If you’re curious about a workshop or an online course, leave us a message first and we’ll walk you through it.</p>' +
-    '<div class="btns" style="justify-content:center;margin-top:26px"><a class="btn btn-lime" href="#contact">Workshop inquiry</a><a class="btn btn-line" href="#learn">Online course inquiry</a></div>' +
+    '<div class="btns" style="justify-content:center;margin-top:26px"><a class="btn btn-lime" href="#contact">Contact CHA&amp;I</a><a class="btn btn-line" href="#learn?t=make">Course production consultation</a></div>' +
     '<p style="margin-top:22px"><a href="#intro">← Back to start</a></p></div></section>';
 }
 /* 정기프로그램 숨김 (2026-11-30 CEO): 주력은 CHA&I 살롱 · CHA&I 클래스 두 파트.
@@ -2025,7 +2026,7 @@ function route(){
   /* 페이지 이동: 부드러운 스크롤 없이 바로 맨 위에 놓고, 내용은 제자리에서 옅게 나타남 */
   window.scrollTo({top:0, left:0, behavior:'instant'});
   /* 온라인 문의 유형만 바꿀 때는 유형 카드 위치를 그대로 유지 */
-  if(h.indexOf('learn') === 0 && (window.__lastH || '').indexOf('learn') === 0){ var lt = $('.ltypes'); if(lt) lt.scrollIntoView({block:'start', behavior:'instant'}); }
+  if(/^(learn|contact)/.test(h) && /^(learn|contact)/.test(window.__lastH || '')){ var lt = $('.ltypes'); if(lt) lt.scrollIntoView({block:'start', behavior:'instant'}); }
   langLinks(h);
   window.__lastH = h;
   window.__pgT = Date.now();
@@ -2108,7 +2109,7 @@ function afterRoute(h){
   var hsh = location.hash.slice(1); if(!HASH_MODE && hsh && !isRoute(hsh)){ var el = document.getElementById(hsh); if(el) setTimeout(function(){ el.scrollIntoView({block:'start'}); }, 60); }
   window.dispatchEvent(new Event('routechange'));
 }
-function titleFor(h){ if(SITE_SOON && !soonOpen(h)) return 'Coming soon'; var w, c; if((w = h.match(/^w-(.+)$/)) && wById(w[1])) return wById(w[1]).title; if((c = h.match(/^[cp]-(.+)$/)) && (cById(c[1]) || cBySlug(c[1]))) return (cById(c[1]) || cBySlug(c[1])).title; var n; if((n = h.match(/^n-(.+)$/)) && nById(n[1])) return nById(n[1]).title; return {find:'Find the right workshop for your team', season:'Year-end & New-year tea', notes:'Notes', review:'Leave a review', learn:'Online course inquiry', day:'Field notes', privacy:'Privacy Policy', brief:'One page for approval', workshop:'CHA&I Workshops', program:'Programs', online:'CHA&I Class', class:'CHA&I Class', team:'Hosts', contact:'Workshop inquiry', proposal:'Get the brochure', login:'Log in', my:'My learning', terms:'Terms of Service', refund:'Cancellation & Refund Policy', 'ai-policy':'AI Use Policy', copyright:'Copyright Policy', enroll:'Enroll'}[h.split('?')[0]] || ''; }
+function titleFor(h){ if(SITE_SOON && !soonOpen(h)) return 'Coming soon'; var w, c; if((w = h.match(/^w-(.+)$/)) && wById(w[1])) return wById(w[1]).title; if((c = h.match(/^[cp]-(.+)$/)) && (cById(c[1]) || cBySlug(c[1]))) return (cById(c[1]) || cBySlug(c[1])).title; var n; if((n = h.match(/^n-(.+)$/)) && nById(n[1])) return nById(n[1]).title; return {find:'Find the right workshop for your team', season:'Year-end & New-year tea', notes:'Notes', review:'Leave a review', learn:'Course production consultation', day:'Field notes', privacy:'Privacy Policy', brief:'One page for approval', workshop:'CHA&I Workshops', program:'Programs', online:'CHA&I Class', class:'CHA&I Class', team:'Hosts', contact:'Contact CHA&I', proposal:'Get the brochure', login:'Log in', my:'My learning', terms:'Terms of Service', refund:'Cancellation & Refund Policy', 'ai-policy':'AI Use Policy', copyright:'Copyright Policy', enroll:'Enroll'}[h.split('?')[0]] || ''; }
 function wById(id){ for(var i = 0; i < W.length; i++) if(W[i].id === id) return W[i]; return null; }
 /* 강의 주소: slug가 있으면 그걸로 (클로드 10+10 = c-claude-1010, 내부 id는 ai-onboard 유지) */
 /* 강의 대표 이미지(움직임): 움직임 줄이기 설정이면 정지 이미지 */
@@ -2209,7 +2210,7 @@ function vIntro(){
   '</div></section>' +
   '<section class="section paper wash-end"><div class="wrap" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px">' +
     '<h2 class="h2 one">Want to see more?</h2>' +
-    '<div class="btns" style="justify-content:center"><a class="btn btn-lime" href="#home">Explore CHA&amp;I →</a><a class="btn btn-line" href="#proposal">Get the brochure</a><a class="btn btn-line" href="#contact">Workshop inquiry</a></div>' +
+    '<div class="btns" style="justify-content:center"><a class="btn btn-lime" href="#home">Explore CHA&amp;I →</a><a class="btn btn-line" href="#proposal">Get the brochure</a><a class="btn btn-line" href="#contact">Contact CHA&amp;I</a></div>' +
   '</div></section>';
 }
 function vHome(){
@@ -2224,7 +2225,7 @@ function vHome(){
         '<div><dt>How</dt><dd><ul class="ddl"><li class="ol">Evening to full day</li><li class="ol">One tool only</li></ul></dd></div>' +
         '<div><dt>What remains</dt><dd><ul class="ddl"><li class="ol">Team agents</li><li class="ol">Next-day report</li><li class="ol">90-day check</li></ul></dd></div>' +
       '</dl>' +
-      '<div class="btns"><a class="btn btn-lime" href="#contact">Workshop inquiry</a><a class="btn btn-line" href="#proposal">Get the brochure</a><a class="btn btn-line" href="#brief">One page for approval</a></div>' +
+      '<div class="btns"><a class="btn btn-lime" href="#contact">Contact CHA&amp;I</a><a class="btn btn-line" href="#proposal">Get the brochure</a><a class="btn btn-line" href="#brief">One page for approval</a></div>' +
     '</div>' +
     '<div class="photo"><img src="' + src('desk', 1600) + '" alt="' + esc(PH.desk.alt) + '" fetchpriority="high">' +
       '<div class="steep" id="steep" role="img" aria-label="3-minute timer: each team’s agent finishes a task while the tea steeps">' +
@@ -2362,8 +2363,8 @@ function vWorkshop(){
   return '<section class="hero lite">' +
     '<div class="hero-copy"><p class="eyebrow">Workshops</p><h1 class="h1 one" style="font-size:clamp(30px,3.2vw,46px)">One agent per cup of tea</h1>' +
     '<p class="lead ol">Not a lecture you just listen to — everyone leaves with a partner agent they built.</p>' +
-    pathChips([['1','CHA&amp;I Salon','Start','#w-evening'],['2','Blend · Brew','Grow','#w-office'],['3','Tea Party','Up to 100','#w-party'],['4','First Flush','Executives','#w-private']]) +
-    '<div class="btns"><a class="btn btn-lime" href="#contact">Workshop inquiry</a><a class="btn btn-line" href="#proposal">Get the brochure</a></div></div>' +
+    pathChips([['1','CHA&amp;I Salon','Start','#w-evening'],['2','Blend · Brew','Grow','#w-office'],['3','Tea Party','100 people','#w-party']]) +
+    '<div class="btns"><a class="btn btn-lime" href="#contact">Contact CHA&amp;I</a><a class="btn btn-line" href="#proposal">Get the brochure</a></div></div>' +
     ph('fWorkshop', 1600, '', true) +
   '</section>' +
   '<section style="padding:56px 0"><div class="wrap">' +
@@ -2428,7 +2429,7 @@ function flowSection(){
   '</div></section>';
 }
 /* 워크샵 카드: 사진 위 · 제목 한 줄 · 한 줄 소개 · 핵심 정보 한 줄 (Airbnb·Maven식 세로 카드, R17) */
-var WHOOK = {evening:'Four teas, one partner agent', office:'Six hours of blending AI into your work, like blending tea leaves', outdoor:'A full day, brewed strong, to finish one team project', party:'A hundred in one room, one agent per table', private:'A closed tea table for CEOs and executives'};
+var WHOOK = {evening:'Four teas, one partner agent', office:'A half day blending AI into your work', outdoor:'A full day, brewed strong, one team project done', party:'A hundred in one room, one agent per table', private:'A closed tea table for CEOs and executives'};
 var WLEN = {evening:'4 hours', office:'6 hours', outdoor:'8 hours', party:'4 hours', private:'4–5 hours'};
 var WWHEN = {evening:'Evening', office:'Half day', outdoor:'Full day', party:'40–100 people', private:'Private'};
 /* 워크샵 한눈 비교표 — 숫자는 크게, 글은 짧게, 사진과 강사 얼굴로 구분 */
@@ -2517,7 +2518,7 @@ function vWDetail(w){
       '<h2 class="h3">' + esc(w.title) + '</h2>' +
       '<dl><dt>Time</dt><dd>' + esc(w.hours) + '</dd><dt>Group size</dt><dd>' + esc(w.size) + '</dd><dt>Venue</dt><dd>' + esc(w.place) + '</dd><dt>Tools</dt><dd>' + esc(w.tools) + '</dd><dt>Fee</dt><dd>' + (sale(w.id) ? '<b>' + priceTxt(sale(w.id)) + '</b> / ' + esc(sale(w.id).unit) + ' (VAT incl.)' + (sale(w.id).head ? '<br><span class="muted" style="font-weight:500">' + esc(headLine(sale(w.id))) + '</span>' : '') + (sale(w.id).company ? '<br><span class="muted" style="font-weight:500">First session 10% off for new companies (applied on consultation)</span>' : '') : 'Quoted based on configuration') + '</dd></dl>' +
       (sale(w.id) ? (bigTicket(sale(w.id)) ? '<a class="btn btn-lime" href="#contact?type=' + w.id + '">Get a quote</a><a class="btn btn-line" href="' + buyHref(w.id) + '">Pay by card</a>' : '<a class="btn btn-lime" href="' + buyHref(w.id) + '">Pay now</a><a class="btn btn-line" href="#contact?type=' + w.id + '">Inquire about this workshop</a>') : '<a class="btn btn-lime" href="#contact?type=' + w.id + '">' + (w.quote ? 'Get a quote' : 'Inquire about this workshop') + '</a>') +
-      (w.quote ? '<a class="btn btn-line btn-sm" href="#workshop">See team workshops (20+ people)</a>' : '<a class="btn btn-line btn-sm" href="#contact">Workshop inquiry</a>') +
+      (w.quote ? '<a class="btn btn-line btn-sm" href="#workshop">See team workshops (20+ people)</a>' : '<a class="btn btn-line btn-sm" href="#contact">Contact CHA&amp;I</a>') +
       '<p class="muted" style="margin:0;font-size:13px">Need a proposal first? <a href="#proposal">Get the brochure</a> — it arrives right away.</p>' +
     '</aside>' +
   '</div></section>';
@@ -2610,16 +2611,17 @@ function clsCard(x){
     '<p class="cls-who">' + av + '<span>' + esc(x.nm) + '</span></p></div></article>';
 }
 function vClass(){
-  var step = function(n, t, d){ return '<li><span>' + n + '</span><b>' + t + '</b><p>' + d + '</p></li>'; };
+  var step = function(n, t, d){ return '<li><span>' + n + '</span><b class="ol">' + t + '</b><p class="ol">' + d + '</p></li>'; };
   return '<section class="section tight"><div class="wrap">' +
-    '<p class="eyebrow">CHA&amp;I Class</p><h1 class="h1" style="font-size:clamp(34px,5vw,58px)">CHA&amp;I Class</h1>' +
-    '<p class="h2" style="font-size:clamp(22px,2.8vw,32px);margin-top:14px">One line of topic and 1–2 minutes of your voice is all it takes. Turn your know-how into a course.</p>' +
-    '<p class="lead" style="margin-top:14px;max-width:720px">For people who have something to teach but don’t know how to turn it into a course, or found outsourcing quotes too much. CHA&amp;I builds it with you: planning, curriculum and script, course videos, kits and a sales page.</p>' +
+    '<p class="eyebrow">CHA&amp;I Class</p><h1 class="h1 one" style="font-size:clamp(34px,5vw,58px)">CHA&amp;I Class</h1>' +
+    '<p class="h2 one" style="font-size:clamp(22px,2.8vw,32px);margin-top:14px">Your know-how becomes a course.</p>' +
+    '<p class="lead ol" style="margin-top:14px">With one line of topic and 1–2 minutes of voice, we build it with you, from planning to the sales page.</p>' +
+    pathChips([['1','One-line topic','Interview','#cls-process'],['2','1–2 min of voice','Record','#cls-process'],['3','Lesson 1 sample','Confirm','#cls-samples']]) +
     '<div class="btns" style="margin-top:24px"><a class="btn btn-lime" href="#learn?t=make">Course production consultation</a><a class="btn btn-line" href="#cls-samples">Watch a finished Lesson 1</a></div>' +
   '</div></section>' +
   '<section class="section tight" id="cls-samples"><div class="wrap">' +
     '<div class="sec-head"><div><p class="eyebrow">Made with CHA&amp;I</p><h2 class="h2 one">No camera. Just your voice. A finished Lesson 1.</h2></div></div>' +
-    '<p class="lead" style="margin:-6px 0 16px">Here are three first lessons, exactly as made. Different topics, different voices, and none of them stood in front of a camera. Press play and watch to the end.</p>' +
+    '<p class="lead ol" style="margin:-6px 0 16px">Three first lessons. None of them stood in front of a camera.</p>' +
     '<ul class="cls-facts"><li><b>0</b><span>on-camera shoots</span></li><li><b>3</b><span>instructors, 3 topics</span></li><li><b>100%</b><span>the instructor’s own voice</span></li></ul>' +
     '<div class="cls-grid">' + CLASS.map(clsCard).join('') + '</div>' +
   '</div></section>' +
@@ -2630,25 +2632,25 @@ function vClass(){
       '<ul class="cls-got"><li><b>10 course videos</b><span>15 min a day, in his own voice</span></li><li><b>10 kits</b><span>Files to use right away in each lesson</span></li><li><b>Sales page</b><span>Published on the site as is</span></li><li><b>Animated cover images</b><span>Landscape and portrait for listings and sharing</span></li></ul>' +
     '</div></div>' +
   '</div></section>' +
-  '<section class="section tight"><div class="wrap">' +
+  '<section class="section tight" id="cls-process"><div class="wrap">' +
     '<div class="sec-head"><div><p class="eyebrow">Process</p><h2 class="h2 one">Here’s how we make it</h2></div></div>' +
     '<ol class="cls-steps">' +
-      step('01', 'Interview', 'We talk about what you teach and to whom. If you already have materials, we look at them together.') +
-      step('02', 'Planning · curriculum', 'We start from what learners walk away with, then split it into lessons.') +
-      step('03', 'Script', 'We write the script in your voice. You check and fix it before we move on.') +
-      step('04', 'Receive 1–2 minutes of voice', 'You don’t need to record the whole course. Record just 1–2 minutes of your voice and send it; we make the entire course with that voice.') +
-      step('05', 'Lesson 1 sample · lock the template', 'We make lesson 1 first with your voice. Together we review the voice tone, the visual style and the content, then lock the template.') +
-      step('06', 'Full production · sales page', 'We make the remaining lessons with that template and deliver kits, homework, a sales page and cover images.') +
+      step('01', 'Interview', 'Decide what to teach, and to whom') +
+      step('02', 'Planning · curriculum', 'Start from the learner’s outcome, then split into lessons') +
+      step('03', 'Script', 'Written in your voice, revised together') +
+      step('04', '1–2 min of voice', '1–2 minutes recorded on your phone is enough') +
+      step('05', 'Lesson 1 sample', 'Review tone, visuals and content, then lock the template') +
+      step('06', 'Full production', 'The remaining lessons, kits and the sales page') +
     '</ol>' +
   '</div></section>' +
   '<section class="section tight"><div class="wrap">' +
     '<div class="sec-head"><div><p class="eyebrow">Why</p><h2 class="h2 one">How is this different from usual course production?</h2></div></div>' +
-    '<div class="cls-cmp"><div><p class="cls-cmp-h">Usual outsourced production</p><ul><li>They film and edit, but planning and scripts are up to the instructor</li><li>You book a studio and stand in front of a camera</li><li>Every episode adds filming and editing costs</li><li>An hour of content usually takes weeks</li></ul></div>' +
-    '<div class="on"><p class="cls-cmp-h">CHA&amp;I Class</p><ul><li>Start with one line of a topic. We write the plan, curriculum and script together</li><li>No filming and no full recording, just 1–2 minutes of your voice</li><li>We match tone and style first with a lesson 1 sample</li><li>We also give you a sales page and cover images so you can sell it</li></ul></div></div>' +
+    '<div class="cls-cmp"><div><p class="cls-cmp-h">Usual outsourced production</p><ul><li class="ol">Planning and scripts are on you</li><li class="ol">Standing in front of a studio camera</li><li class="ol">Shooting and editing costs per lesson</li><li class="ol">Weeks for one hour of content</li></ul></div>' +
+    '<div class="on"><p class="cls-cmp-h">CHA&amp;I Class</p><ul><li class="ol">From a one-line topic to planning and scripts, together</li><li class="ol">No on-camera shoot, just 1–2 minutes of voice</li><li class="ol">Lock tone and style first with a Lesson 1 sample</li><li class="ol">Sales page and cover image included</li></ul></div></div>' +
   '</div></section>' +
   '<section class="section tight"><div class="wrap">' +
-    '<div class="cls-fit"><div><p class="cls-cmp-h">Who it’s for</p><ul class="cls-for"><li>People with expertise or know-how who have never made a course</li><li>People who wanted to make a course but found the cost and time too much</li><li>People who find it hard to be on camera or have no time to film</li><li>Company and institution staff who need to build training quickly</li></ul></div>' +
-    '<div><p class="cls-cmp-h">Not a fit if</p><ul class="cls-for"><li>You need a studio-filmed course with your face</li><li>You want a course made without having anything to teach</li><li>You can’t record even 1–2 minutes of your own voice</li></ul></div></div>' +
+    '<div class="cls-fit"><div><p class="cls-cmp-h">Who it’s for</p><ul class="cls-for"><li class="ol">You have know-how but have never made a course</li><li class="ol">Production cost and time held you back</li><li class="ol">The camera is hard for you, or you have no time to shoot</li><li class="ol">You need an in-house training course fast</li></ul></div>' +
+    '<div><p class="cls-cmp-h">Not a fit if</p><ul class="cls-for"><li class="ol">You need an on-camera studio course</li><li class="ol">You want a course made without content of your own</li><li class="ol">You can’t record even 1–2 minutes yourself</li></ul></div></div>' +
   '</div></section>' +
   '<section class="section tight"><div class="wrap" style="max-width:880px">' +
     '<div class="sec-head"><div><p class="eyebrow">FAQ</p><h2 class="h2 one">Frequently asked questions</h2></div></div>' +
@@ -2662,8 +2664,8 @@ function vClass(){
     ].map(function(q){ return '<details class="qa"><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>'; }).join('') + '</div>' +
   '</div></section>' +
   '<section class="section" style="text-align:center"><div class="wrap" style="max-width:720px">' +
-    '<h2 class="h2">If you have something to teach, let’s make the course together.</h2>' +
-    '<p class="lead" style="margin-top:12px">Leave one line of a topic and your contact. We’ll first talk about whether we can make it like the samples and show you how to record your voice. We set the tone and style together with a lesson 1 sample before making the rest.</p>' +
+    '<h2 class="h2 one">Let’s make your first course together.</h2>' +
+    '<p class="lead ol" style="margin-top:12px">Leave a one-line topic. We start with a Lesson 1 sample.</p>' +
     '<div class="btns" style="justify-content:center;margin-top:22px"><a class="btn btn-lime" href="#learn?t=make">Course production consultation</a></div>' +
   '</div></section>';
 }
@@ -2843,7 +2845,7 @@ function bizRows(){
 function policyTokens(html){
   var rows = bizRows();
   var biz = rows.length ? '<table class="ptbl kv"><tbody>' + rows.map(function(r){ return '<tr><th scope="row">' + r[0] + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</tbody></table>' : '<p>Business information is shown at the bottom of the website.</p>';
-  var contact = OPERATOR.email || OPERATOR.phone ? '<p class="pcontact">' + [contactMail(), OPERATOR.phone ? esc(OPERATOR.phone) : ''].filter(Boolean).join(' · ') + '</p>' : '<p class="pcontact"><a href="#contact">Workshop inquiry</a> page.</p>';
+  var contact = OPERATOR.email || OPERATOR.phone ? '<p class="pcontact">' + [contactMail(), OPERATOR.phone ? esc(OPERATOR.phone) : ''].filter(Boolean).join(' · ') + '</p>' : '<p class="pcontact"><a href="#contact">Contact CHA&amp;I</a> page.</p>';
   var cpo = (OPERATOR.cpo ? '<p>Chief Privacy Officer: ' + esc(OPERATOR.cpo) + (OPERATOR.cpoDept ? ' (' + esc(OPERATOR.cpoDept) + ')' : '') + '</p>' : '') + contact;
   var vendors = VENDORS.length
     ? '<p>To operate smoothly, we entrust processing as follows. We set out safe handling of personal information in our contracts with these providers and supervise them. Overseas transfer is based on Article 28-8(1)(3) of the Personal Information Protection Act (entrustment and storage for performance of a contract). If you do not wish your data to be transferred, you can request refusal using the contact below; in that case, the relevant service may be unavailable.</p><table class="ptbl"><thead><tr><th scope="col">Recipient</th><th scope="col">Entrusted task</th><th scope="col">Items</th><th scope="col">Country, timing and method</th><th scope="col">Retention period</th></tr></thead><tbody>' + VENDORS.map(function(v){ return '<tr><td>' + esc(v.name) + '</td><td>' + esc(v.task) + '</td><td>' + esc(v.items) + '</td><td>' + esc([v.country, v.when, v.how].filter(Boolean).join(' · ')) + '</td><td>' + esc(v.period) + '</td></tr>'; }).join('') + '</tbody></table>'
@@ -3618,6 +3620,11 @@ function estimate(id, n){
   }
   return {total: it.price * n, n:n, each:it.price};
 }
+/* 문의 유형: 강의 제작 + CHA&I 워크샵을 한 줄로 (R21) */
+var CTYPES = [['make','Instructors · individuals','Course production consultation','Your course with CHA&amp;I Class','#learn?t=make'],['evening','4 hours · 20–30 people','','Four teas, one partner agent'],['office','6 hours · 10–30 people','','A half day blending AI into your work'],['outdoor','8 hours · 20–40 people','','Finish one team project'],['party','4 hours · 40–100 people','','One agent per table'],['private','Execs 4–12','','Execs only · custom quote']];
+function ctypes(cur){
+  return '<nav class="ltypes" aria-label="Inquiry type">' + CTYPES.map(function(x){ var w = x[2] ? null : wById(x[0]); if(!x[2] && !w) return ''; var nm = x[2] || w.badge, href = x[4] || '#contact?type=' + x[0]; return '<a href="' + href + '"' + (x[0] === cur ? ' aria-current="page"' : '') + '><small>' + x[1] + '</small><b>' + esc(nm) + '</b><span>' + x[3] + '</span></a>'; }).join('') + '</nav>';
+}
 function vContact(q){
   var type = (q.match(/type=([^&]+)/) || [])[1] || '';
   var L = savedLead() || {};
@@ -3627,8 +3634,9 @@ function vContact(q){
   if(/from=find/.test(q)){ try { fd = JSON.parse(sessionStorage.getItem('chai_find') || 'null'); } catch(e){} }
   return '<section class="ct-hero">' + ph('teapot', 1800, '', true) + '<div class="wrap"><p class="eyebrow" style="color:var(--lime)">Let&#39;s have tea</p><p class="h2 one" style="color:#fff">Let’s talk over a cup of tea.</p></div></section>' +
   '<section class="section tight"><div class="wrap" style="max-width:880px">' +
-    '<p class="eyebrow">Contact</p><h1 class="h1" style="font-size:clamp(32px,4.6vw,52px)">Workshop inquiry</h1>' +
-    '<p class="lead" style="margin:16px 0 12px">Share only what you know. We’ll contact you as soon as we review it, and once confirmed, we’ll send a separate pre-check form three days before the session.</p>' +
+    '<p class="eyebrow">Contact</p><h1 class="h1 one" style="font-size:clamp(30px,4.4vw,50px)">Contact CHA&amp;I</h1>' + ctypes(wById(type) ? type : '') +
+    '<h2 class="h2 one" style="font-size:clamp(22px,2.6vw,30px);margin:0">' + (wById(type) ? esc(wById(type).badge) + ' Contact' : 'CHA&amp;I workshop inquiry') + '</h2>' +
+    '<p class="lead" style="margin:12px 0 12px">Write only what you know. We will get back to you soon.</p>' +
     '<p style="margin:0 0 32px;display:flex;flex-wrap:wrap;gap:0 18px"><a class="lnk" href="#proposal">Just want the proposal first? → Get the brochure</a><a class="lnk" href="#find">Not sure which workshop fits? → 2-minute finder</a></p>' + (fd ? '<p class="fd-from">We’ve copied your 2-minute finder answers into the message below. Feel free to edit.</p>' : '') + (sz ? '<p class="fd-from">This is a year-end/new-year inquiry. Just tell us your preferred timing and we’ll suggest a format.</p>' : '') +
     '<form class="form" data-form="contact" novalidate>' +
       '<label class="field">Company *<input name="company" required autocomplete="organization"' + v('company') + '><span class="err">Please enter your company name</span></label>' +
@@ -3641,7 +3649,7 @@ function vContact(q){
       '<label class="field full">Venue<select name="place"><option value="">Not sure yet</option><option' + (fd && fd.place === 'in' ? ' selected' : '') + '>At our office</option><option' + (fd && fd.place === 'out' ? ' selected' : '') + '>Please arrange a venue</option></select></label>' +
       '<fieldset class="field full" style="border:0;padding:0;margin:0"><legend style="margin-bottom:8px">Participant roles (select all that apply)</legend><div class="chips">' + ['Planning / PM','Marketing','Sales / CS','HR','Finance / General affairs','Engineering','Executives'].map(function(x){ return '<label><input type="checkbox" name="role" value="' + x + '">' + x + '</label>'; }).join('') + '</div></fieldset>' +
       '<label class="field full">Access to external AI services (e.g., Claude) at work<select name="access"><option value="">Not sure</option><option' + (fd && fd.access === 'yes' ? ' selected' : '') + '>Available</option><option' + (fd && fd.access === 'no' ? ' selected' : '') + '>Blocked</option><option>Partially available</option></select></label>' +
-      '<label class="field full">Anything you’d like to tell us<textarea name="msg" placeholder="Training goals, budget range, preferred retreat region, etc.">' + (fd ? esc('[2-minute finder]\n' + fd.txt) : (sz ? '[Year-end/New-year inquiry]\n' : '')) + '</textarea><small class="hint">Please don’t include sensitive information such as health data or national ID numbers. We’ll ask about tea and refreshment considerations separately once the schedule is confirmed.</small></label>' +
+      '<label class="field full">Anything you’d like to tell us<textarea name="msg" placeholder="Training goals, budget range, preferred venue, etc.">' + (fd ? esc('[2-minute finder]\n' + fd.txt) : (sz ? '[Year-end/New-year inquiry]\n' : '')) + '</textarea><small class="hint">Please don’t include sensitive information such as health data or national ID numbers. We’ll ask about tea and refreshment considerations separately once the schedule is confirmed.</small></label>' +
       '<label class="full check"><input type="checkbox" name="proposal" checked><span>Also send me the proposal (for internal review)</span></label>' +
       CONSENT +
       '<div class="full"><button class="btn btn-lime" type="submit">Send inquiry</button></div>' +
@@ -3652,7 +3660,7 @@ function bindContact(){
   var f = $('form[data-form="contact"]');
   bindForm(f, function(){
     var d = new FormData(f), ts = f.elements.type;
-    var data = {_item:(f.elements.type.value || ''), kind:'Workshop inquiry', company:d.get('company'), name:d.get('name'), email:d.get('email'), phone:d.get('phone') || '', program:ts.options[ts.selectedIndex].text, size:d.get('size') ? d.get('size') + ' people' : '', when:d.get('when') || '', place:d.get('place') || '', estimate:(function(){ var e = estimate(d.get('type'), d.get('size')); return !e ? '' : e.quote || e.over ? 'Quote after consultation' : d.get('size') ? won(e.total) : ''; })(), roles:d.getAll('role').join(', '), access:d.get('access') || 'Unknown', proposal:d.get('proposal') ? 'Yes' : 'No', msg:d.get('msg') || ''};
+    var data = {_item:(f.elements.type.value || ''), kind:'CHA&I workshop inquiry · ' + ((wById(f.elements.type.value) || {}).badge || 'Undecided'), company:d.get('company'), name:d.get('name'), email:d.get('email'), phone:d.get('phone') || '', program:ts.options[ts.selectedIndex].text, size:d.get('size') ? d.get('size') + ' people' : '', when:d.get('when') || '', place:d.get('place') || '', estimate:(function(){ var e = estimate(d.get('type'), d.get('size')); return !e ? '' : e.quote || e.over ? 'Quote after consultation' : d.get('size') ? won(e.total) : ''; })(), roles:d.getAll('role').join(', '), access:d.get('access') || 'Unknown', proposal:d.get('proposal') ? 'Yes' : 'No', msg:d.get('msg') || ''};
     sendLead(data).then(function(sent){
       var withP = data.proposal === 'Yes';
       if(sent){ openDialog('<h2>We received your inquiry</h2><p style="margin:0">' + esc(data.email) + ' — we’ll reply to this address once we’ve reviewed it.</p>' + (withP ? proposalBox() : '') + '<button type="button" class="btn btn-line" data-close>Close</button>'); return; }
@@ -3664,9 +3672,10 @@ function bindContact(){
 
 /* ===== 온라인 강의 문의: 수강·기수·단체·패키지 (R21) =====
    워크샵 문의와 따로 받아요. 유형마다 묻는 것과 메일 제목이 달라요. #learn?t=course|cohort|group|package[&c=강의id] */
-var LEARN_ORDER = ['make','course','cohort','group','package'];
+/* 화면에 보이는 유형은 make 하나. course·cohort·group·package는 옛 주소용으로만 남김 */
+var LEARN_ORDER = ['make'];
 var LEARN = {
-  make: {nm:'Course production consultation', who:'Instructors · institutions', line:'Turn your course into a CHA&amp;I Class', h:'Course production consultation', lead:'Tell us the topic you want to teach and what you already have. We’ll first talk about whether we can make it like the samples, then send a quote and how to record your voice.', btn:'Send a production request',
+  make: {nm:'Course production consultation', who:'Instructors · individuals', line:'Turn your course into a CHA&amp;I Class', h:'Course production consultation', lead:'Just tell us your topic and what you already have.', btn:'Send a production request',
     purpose:'Course production consultation, sending quotes', items:'Required: name, email, course topic · Optional: phone, target learners, what you have ready, timing, message'},
   course: {nm:'Course inquiry', who:'Individual', line:'Self-paced video and live courses', h:'Online course inquiry', lead:'Tell us which course you’re interested in and any questions. We’ll reply first once pricing and launch dates are set.', btn:'Send course inquiry',
     purpose:'Course consultation and information', items:'Required: name, email, course of interest · Optional: topics, question'},
@@ -3736,19 +3745,18 @@ function learnNotice(L){
 }
 function vLearn(q){
   var t = (q.match(/(?:^|&)t=([a-z]+)/) || [])[1], cid = (q.match(/(?:^|&)c=([a-z0-9-]+)/) || [])[1] || '';
-  if(!LEARN[t]) t = 'course';
+  if(!LEARN[t]) t = 'make';
   var L = LEARN[t];
-  return '<section class="ct-hero">' + ph('desk2', 1800, '', true) + '<div class="wrap"><p class="eyebrow" style="color:var(--lime)">Online</p><p class="h2 one" style="color:#fff">Choose how you’d like to work with us.</p></div></section>' +
+  return '<section class="ct-hero">' + ph('teapot', 1800, '', true) + '<div class="wrap"><p class="eyebrow" style="color:var(--lime)">Let&#39;s have tea</p><p class="h2 one" style="color:#fff">Let’s talk over a cup of tea.</p></div></section>' +
   '<section class="section tight"><div class="wrap" style="max-width:880px">' +
-    '<p class="eyebrow">Online contact</p><h1 class="h1 one" style="font-size:clamp(30px,4.4vw,50px)">Online course inquiry</h1>' +
-    '<nav class="ltypes" aria-label="Inquiry type">' + LEARN_ORDER.map(function(k){ var x = LEARN[k]; return '<a href="#learn?t=' + k + (cid && k === 'course' ? '&c=' + cid : '') + '"' + (k === t ? ' aria-current="page"' : '') + '><small>' + x.who + '</small><b>' + x.nm + '</b><span>' + x.line + '</span></a>'; }).join('') + '</nav>' +
+    '<p class="eyebrow">Contact</p><h1 class="h1 one" style="font-size:clamp(30px,4.4vw,50px)">Contact CHA&amp;I</h1>' + (LEARN_ORDER.indexOf(t) >= 0 ? ctypes(t) : '') +
+    '' +
     '<h2 class="h2 one" style="font-size:clamp(22px,2.6vw,30px);margin:0">' + L.h + '</h2>' +
     '<p class="lead" style="margin:12px 0 28px">' + L.lead + '</p>' +
     '<form class="form" data-form="learn" data-t="' + t + '" novalidate>' + learnFields(t, cid) + learnNotice(L) +
       '<div class="full"><button class="btn btn-lime" type="submit">' + L.btn + '</button></div>' +
     '</form>' +
-    '<p class="muted" style="margin:28px 0 0;font-size:14px">Looking for an on-site workshop? <a class="lnk" href="#contact">Workshop inquiry</a> — please leave it there.</p>' +
-  '</div></section>';
+      '</div></section>';
 }
 function bindLearn(){
   var f = $('form[data-form="learn"]'); if(!f) return;

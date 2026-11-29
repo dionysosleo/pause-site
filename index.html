@@ -1209,7 +1209,7 @@ footer .biz{font-size:13px}
 }
 
 /* ===== 온라인 강의 문의 유형 (R21) ===== */
-.ltypes{scroll-margin-top:96px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:24px 0 36px}
+.ltypes{scroll-margin-top:96px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 36px}
 .ltypes a{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--hair);border-radius:16px;text-decoration:none;color:inherit;background:#fff;transition:border-color .2s,box-shadow .2s}
 .ltypes a small{font-size:12px;color:#5C6672;font-weight:700}
 .ltypes a b{font-size:17px;line-height:1.3}
@@ -1422,6 +1422,7 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
 .pchips + .btns{margin-top:30px}
 .btns + .muted{margin-top:12px}
 .cls-facts{list-style:none;margin:0 0 26px;padding:0;display:flex;gap:10px;flex-wrap:wrap}.cls-facts li{display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-radius:999px;background:var(--soft)}.cls-facts b{font-size:20px;font-weight:800;letter-spacing:-.02em}.cls-facts span{font-size:14px;color:var(--muted)}
+.cls-cmp ul,.cls-for{list-style:none;margin:0;padding:0;display:grid;gap:10px;line-height:1.5}.cls-cmp li,.cls-for li{display:flex;align-items:center;gap:12px;font-size:15px}.cls-cmp li::before,.cls-for li::before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:#667866}.cls-steps span{font-family:'Pretendard','Noto Sans KR',system-ui,sans-serif;font-variant-numeric:lining-nums;font-weight:700;font-size:18px}
 </style>
 </head>
 <body>
@@ -1439,12 +1440,12 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
     <div class="hutil">
       <a class="hauth" data-auth href="#login">로그인</a>
       <a class="lang" data-lang href="/en" hreflang="en" lang="en">EN</a>
-      <a class="btn btn-lime btn-sm" id="hdCta" href="#contact">워크샵 문의</a>
+      <a class="btn btn-lime btn-sm" id="hdCta" href="#contact">CHA&amp;I 문의</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" id="burger"><span class="sr">메뉴</span><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="#0E0E0E" stroke-width="2"/></svg></button>
     </div>
   </div>
   <nav class="mnav" id="mnav" aria-label="모바일 메뉴">
-    <a href="#workshop">CHA&amp;I 워크샵</a><a href="#class">CHA&amp;I 클래스</a><a href="#team">강사</a><a href="#day">현장 기록</a><a href="#notes">읽을거리</a><a href="#contact">워크샵 문의</a><a data-auth href="#login">로그인</a><a data-lang href="/en" hreflang="en" lang="en">English</a>
+    <a href="#workshop">CHA&amp;I 워크샵</a><a href="#class">CHA&amp;I 클래스</a><a href="#team">강사</a><a href="#day">현장 기록</a><a href="#notes">읽을거리</a><a href="#contact">CHA&amp;I 문의</a><a data-auth href="#login">로그인</a><a data-lang href="/en" hreflang="en" lang="en">English</a>
   </nav>
 </header>
 
@@ -1461,7 +1462,7 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
       <p style="margin:0" class="biz" id="bizLine" hidden></p>
     </div>
     <nav aria-label="하단 메뉴">
-      <a href="#workshop">CHA&amp;I 워크샵</a><a href="#class">CHA&amp;I 클래스</a><a href="#team">강사</a><a href="#day">현장 기록</a><a href="#notes">읽을거리</a><a href="#contact">워크샵 문의</a>
+      <a href="#workshop">CHA&amp;I 워크샵</a><a href="#class">CHA&amp;I 클래스</a><a href="#team">강사</a><a href="#day">현장 기록</a><a href="#notes">읽을거리</a><a href="#contact">CHA&amp;I 문의</a>
     </nav>
     <div class="legal"><nav aria-label="약관과 정책"><a href="#terms">이용약관</a><a href="#privacy"><b>개인정보처리방침</b></a><a href="#ai-policy">AI 이용정책</a><a href="#refund">취소·환불정책</a><a href="#copyright">저작권정책</a></nav><p>© <span id="fyear"></span> CHA&amp;I</p></div>
   </div>
@@ -1560,7 +1561,7 @@ var W = [
    make:['조마다 함께 쓰는 업무 에이전트 1개','조별 시연과 우리 회사 사례 모음','다음 90일 부서 약속'],
    opt:'인원에 맞춰 보조 진행자가 함께해요. 끝나면 다음 날 결과 리포트를 보내 드려요.',
    tl:[['13:00','웰컴 티','티 바에서 오늘 마실 차를 골라 첫 잔을 받아요 (이유진·Bayu)',1],['13:20','오프닝','차가 우러나는 3분 안에 에이전트가 끝내는 일을 눈앞에서 보기 (한성희·Simon)'],['13:50','조 짜기','6인 1조로 앉아 우리 조가 맡길 업무 하나를 정해요'],['14:20','조별 에이전트 만들기','진행자가 조 사이를 돌며 함께 만들고 고쳐요 (이준혁·Leo)'],['15:30','티 브레이크','계절 차 한 잔으로 쉬어 가요',1],['15:50','조별 시연','조마다 3분씩 우리 에이전트를 소개해요'],['16:40','마지막 잔','다음에 맡길 일을 한 줄씩 적으며 잔을 나눠요',1],['17:00','끝','다음 날 결과 리포트 전달']]},
-  {id:'private', kind:'프라이빗 · 임원', hours:'반나절 4~5시간 · 1박 2일 · 1:1 3회 중 선택', badge:'프라이빗 · 임원급', quote:true, title:'CHA&I 퍼스트 플러시 — 리더가 먼저 맛보는 AI', sub:'대표·임원진만 모이는 닫힌 찻자리. 남이 하는 시연을 보는 대신 내 업무로 내 에이전트를 직접 만들고, 차 네 잔을 마시는 동안 우리 회사의 AI 원칙을 함께 정해요. 누가 왔고 무슨 이야기를 나눴는지는 밖으로 나가지 않아요',
+  {id:'private', kind:'프라이빗 · 임원', hours:'반나절 4~5시간 · 1박 2일 · 1:1 3회 중 선택', badge:'프라이빗 · 임원급', quote:true, title:'CHA&I 퍼스트 플러시 — 리더의 첫 잔', sub:'대표·임원진만 모이는 닫힌 찻자리. 남이 하는 시연을 보는 대신 내 업무로 내 에이전트를 직접 만들고, 차 네 잔을 마시는 동안 우리 회사의 AI 원칙을 함께 정해요. 누가 왔고 무슨 이야기를 나눴는지는 밖으로 나가지 않아요',
    photos:['fTable','teapot','fLounge'], more:['fSetting','teaPour','fSweets','teaCup'], who:['lee','han','jun'], size:'4~12명 · 대표·임원진', place:'귀사 임원 회의실·한옥·프라이빗 다실 — 장소 연결 가능', tools:'사전 인터뷰로 미리 세팅한 1인 1에이전트 · 두세 분마다 진행자 한 명',
    fit:'대표·임원진이 먼저 직접 써 봐야 전사 도입을 정할 수 있을 때, 임원 워크숍·전략 회의 앞에 하루를 열 때, 사외이사·자문단·투자사 대표 모임',
    make:['내 업무로 만든 나의 비서 에이전트 (보고 요약·결재 브리핑·일정 정리 중에서)','90일 동안 AI에게 넘길 내 일 목록','우리 회사 AI 원칙 한 장 — 어디에 쓰고, 어디엔 안 쓰고, 누가 확인하는지','팀에 내려보낼 첫 과제 하나'],
@@ -1829,7 +1830,7 @@ function buySteps(){
   return '<section class="section"><div class="wrap">' +
     '<div class="sec-head"><div><p class="eyebrow">How it works</p><h2 class="h2 one">도입은 이렇게 진행돼요</h2></div><p class="lead">문의부터 워크샵 다음 날까지, 담당자가 할 일은 많지 않아요.</p></div>' +
     '<ol class="buy">' + BUY.map(function(s, i){ return '<li><span class="by-no">' + s[0] + '</span><b>' + esc(s[1]) + '</b><p>' + esc(i === 0 && rp ? s[2] + ' ' + rp : s[2]) + '</p><span class="by-tag">' + esc(s[3]) + '</span></li>'; }).join('') + '</ol>' +
-    '<div class="btns" style="margin-top:28px"><a class="btn btn-lime" href="#find">2분 만에 찾기</a><a class="btn btn-line" href="#contact">워크샵 문의</a></div>' +
+    '<div class="btns" style="margin-top:28px"><a class="btn btn-lime" href="#find">2분 만에 찾기</a><a class="btn btn-line" href="#contact">CHA&amp;I 문의</a></div>' +
   '</div></section>';
 }
 /* ===== 시즌: 연말·연초 찻자리 (#season). 11~2월엔 홈 맨 위에 띠 배너 ===== */
@@ -1970,7 +1971,7 @@ function vSoon(){
   return '<section class="section"><div class="wrap" style="max-width:640px;text-align:center;padding:48px 22px">' +
     '<p class="eyebrow">Coming soon</p><h1 class="h2" style="margin-top:10px">준비 중이에요</h1>' +
     '<p class="lead" style="margin-top:14px">CHA&amp;I는 지금 문을 열 준비를 하고 있어요. 워크샵이나 온라인 강의가 궁금하시면 먼저 문의를 남겨 주세요. 차근차근 안내해 드릴게요.</p>' +
-    '<div class="btns" style="justify-content:center;margin-top:26px"><a class="btn btn-lime" href="#contact">워크샵 문의</a><a class="btn btn-line" href="#learn">온라인 강의 문의</a></div>' +
+    '<div class="btns" style="justify-content:center;margin-top:26px"><a class="btn btn-lime" href="#contact">CHA&amp;I 문의</a><a class="btn btn-line" href="#learn?t=make">강의 제작 상담</a></div>' +
     '<p style="margin-top:22px"><a href="#intro">← 처음으로</a></p></div></section>';
 }
 /* 정기프로그램 숨김 (2026-11-30 CEO): 주력은 CHA&I 살롱 · CHA&I 클래스 두 파트.
@@ -2017,7 +2018,7 @@ function route(){
   /* 페이지 이동: 부드러운 스크롤 없이 바로 맨 위에 놓고, 내용은 제자리에서 옅게 나타남 */
   window.scrollTo({top:0, left:0, behavior:'instant'});
   /* 온라인 문의 유형만 바꿀 때는 유형 카드 위치를 그대로 유지 */
-  if(h.indexOf('learn') === 0 && (window.__lastH || '').indexOf('learn') === 0){ var lt = $('.ltypes'); if(lt) lt.scrollIntoView({block:'start', behavior:'instant'}); }
+  if(/^(learn|contact)/.test(h) && /^(learn|contact)/.test(window.__lastH || '')){ var lt = $('.ltypes'); if(lt) lt.scrollIntoView({block:'start', behavior:'instant'}); }
   langLinks(h);
   window.__lastH = h;
   window.__pgT = Date.now();
@@ -2100,7 +2101,7 @@ function afterRoute(h){
   var hsh = location.hash.slice(1); if(!HASH_MODE && hsh && !isRoute(hsh)){ var el = document.getElementById(hsh); if(el) setTimeout(function(){ el.scrollIntoView({block:'start'}); }, 60); }
   window.dispatchEvent(new Event('routechange'));
 }
-function titleFor(h){ if(SITE_SOON && !soonOpen(h)) return '준비 중'; var w, c; if((w = h.match(/^w-(.+)$/)) && wById(w[1])) return wById(w[1]).title; if((c = h.match(/^[cp]-(.+)$/)) && (cById(c[1]) || cBySlug(c[1]))) return (cById(c[1]) || cBySlug(c[1])).title; var n; if((n = h.match(/^n-(.+)$/)) && nById(n[1])) return nById(n[1]).title; return {find:'우리 팀에 맞는 워크샵 찾기', season:'연말·연초 찻자리', notes:'읽을거리', review:'후기 남기기', learn:'온라인 강의 문의', day:'현장 기록', privacy:'개인정보처리방침', brief:'결재용 한 페이지', workshop:'CHA&I 워크샵', program:'정기프로그램', online:'CHA&I 클래스', class:'CHA&I 클래스', team:'강사', contact:'워크샵 문의', proposal:'제안서 받기', login:'로그인', my:'내 학습', terms:'이용약관', refund:'취소·환불정책', 'ai-policy':'AI 이용정책', copyright:'저작권정책', enroll:'수강 등록'}[h.split('?')[0]] || ''; }
+function titleFor(h){ if(SITE_SOON && !soonOpen(h)) return '준비 중'; var w, c; if((w = h.match(/^w-(.+)$/)) && wById(w[1])) return wById(w[1]).title; if((c = h.match(/^[cp]-(.+)$/)) && (cById(c[1]) || cBySlug(c[1]))) return (cById(c[1]) || cBySlug(c[1])).title; var n; if((n = h.match(/^n-(.+)$/)) && nById(n[1])) return nById(n[1]).title; return {find:'우리 팀에 맞는 워크샵 찾기', season:'연말·연초 찻자리', notes:'읽을거리', review:'후기 남기기', learn:'강의 제작 상담', day:'현장 기록', privacy:'개인정보처리방침', brief:'결재용 한 페이지', workshop:'CHA&I 워크샵', program:'정기프로그램', online:'CHA&I 클래스', class:'CHA&I 클래스', team:'강사', contact:'CHA&I 문의', proposal:'제안서 받기', login:'로그인', my:'내 학습', terms:'이용약관', refund:'취소·환불정책', 'ai-policy':'AI 이용정책', copyright:'저작권정책', enroll:'수강 등록'}[h.split('?')[0]] || ''; }
 function wById(id){ for(var i = 0; i < W.length; i++) if(W[i].id === id) return W[i]; return null; }
 /* 강의 주소: slug가 있으면 그걸로 (클로드 10+10 = c-claude-1010, 내부 id는 ai-onboard 유지) */
 /* 강의 대표 이미지(움직임): 움직임 줄이기 설정이면 정지 이미지 */
@@ -2201,7 +2202,7 @@ function vIntro(){
   '</div></section>' +
   '<section class="section paper wash-end"><div class="wrap" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px">' +
     '<h2 class="h2 one">더 자세히 볼까요?</h2>' +
-    '<div class="btns" style="justify-content:center"><a class="btn btn-lime" href="#home">CHA&amp;I 둘러보기 →</a><a class="btn btn-line" href="#proposal">제안서 받기</a><a class="btn btn-line" href="#contact">워크샵 문의</a></div>' +
+    '<div class="btns" style="justify-content:center"><a class="btn btn-lime" href="#home">CHA&amp;I 둘러보기 →</a><a class="btn btn-line" href="#proposal">제안서 받기</a><a class="btn btn-line" href="#contact">CHA&amp;I 문의</a></div>' +
   '</div></section>';
 }
 function vHome(){
@@ -2216,7 +2217,7 @@ function vHome(){
         '<div><dt>어떻게</dt><dd><ul class="ddl"><li class="ol">저녁 · 오후 · 하루</li><li class="ol">툴은 하나로</li></ul></dd></div>' +
         '<div><dt>무엇이 남나</dt><dd><ul class="ddl"><li class="ol">팀 에이전트</li><li class="ol">다음 날 1쪽 리포트</li><li class="ol">90일 사용 확인</li></ul></dd></div>' +
       '</dl>' +
-      '<div class="btns"><a class="btn btn-lime" href="#contact">워크샵 문의</a><a class="btn btn-line" href="#proposal">제안서 받기</a><a class="btn btn-line" href="#brief">결재용 한 페이지</a></div>' +
+      '<div class="btns"><a class="btn btn-lime" href="#contact">CHA&amp;I 문의</a><a class="btn btn-line" href="#proposal">제안서 받기</a><a class="btn btn-line" href="#brief">결재용 한 페이지</a></div>' +
     '</div>' +
     '<div class="photo"><img src="' + src('desk', 1600) + '" alt="' + esc(PH.desk.alt) + '" fetchpriority="high">' +
       '<div class="steep" id="steep" role="img" aria-label="3분 타이머: 차가 우러나는 동안 팀별 에이전트가 일을 끝내는 장면">' +
@@ -2354,8 +2355,8 @@ function vWorkshop(){
   return '<section class="hero lite">' +
     '<div class="hero-copy"><p class="eyebrow">Workshops</p><h1 class="h1 one" style="font-size:clamp(30px,3.2vw,46px)">차 한 잔에 에이전트 하나</h1>' +
     '<p class="lead ol">듣고 끝나는 강의가 아니라, 각자 파트너 에이전트를 만들어 돌아가요.</p>' +
-    pathChips([['1','CHA&amp;I 살롱','시작','#w-evening'],['2','블렌드 · 브루','넓히기','#w-office'],['3','티 파티','100명까지','#w-party'],['4','퍼스트 플러시','임원','#w-private']]) +
-    '<div class="btns"><a class="btn btn-lime" href="#contact">워크샵 문의</a><a class="btn btn-line" href="#proposal">제안서 받기</a></div></div>' +
+    pathChips([['1','CHA&amp;I 살롱','시작','#w-evening'],['2','블렌드 · 브루','넓히기','#w-office'],['3','티 파티','100명','#w-party']]) +
+    '<div class="btns"><a class="btn btn-lime" href="#contact">CHA&amp;I 문의</a><a class="btn btn-line" href="#proposal">제안서 받기</a></div></div>' +
     ph('fWorkshop', 1600, '', true) +
   '</section>' +
   '<section style="padding:56px 0"><div class="wrap">' +
@@ -2420,7 +2421,7 @@ function flowSection(){
   '</div></section>';
 }
 /* 워크샵 카드: 사진 위 · 제목 한 줄 · 한 줄 소개 · 핵심 정보 한 줄 (Airbnb·Maven식 세로 카드, R17) */
-var WHOOK = {evening:'네 잔의 차와 파트너 에이전트', office:'찻잎을 섞듯, 내 일에 AI를 섞는 여섯 시간', outdoor:'하루를 진하게 우려 팀 과제 하나를 끝까지', party:'백 명이 한자리에, 조마다 에이전트 하나', private:'대표·임원진만 모이는 닫힌 찻자리'};
+var WHOOK = {evening:'네 잔의 차와 파트너 에이전트', office:'내 일에 AI를 섞는 반나절', outdoor:'하루를 진하게, 팀 과제 끝까지', party:'백 명이 한자리에, 조마다 하나', private:'대표·임원진만 모이는 닫힌 찻자리'};
 var WLEN = {evening:'4시간', office:'6시간', outdoor:'8시간', party:'4시간', private:'4~5시간'};
 var WWHEN = {evening:'저녁', office:'반나절', outdoor:'하루', party:'40~100명', private:'프라이빗'};
 /* 워크샵 한눈 비교표 — 숫자는 크게, 글은 짧게, 사진과 강사 얼굴로 구분 */
@@ -2509,7 +2510,7 @@ function vWDetail(w){
       '<h2 class="h3">' + esc(w.title) + '</h2>' +
       '<dl><dt>시간</dt><dd>' + esc(w.hours) + '</dd><dt>인원</dt><dd>' + esc(w.size) + '</dd><dt>장소</dt><dd>' + esc(w.place) + '</dd><dt>도구</dt><dd>' + esc(w.tools) + '</dd><dt>비용</dt><dd>' + (sale(w.id) ? '<b>' + priceTxt(sale(w.id)) + '</b> / ' + esc(sale(w.id).unit) + ' (부가세 포함)' + (sale(w.id).head ? '<br><span class="muted" style="font-weight:500">' + esc(headLine(sale(w.id))) + '</span>' : '') + (sale(w.id).company ? '<br><span class="muted" style="font-weight:500">처음 함께하는 회사는 첫 회 10% 할인 (상담 시 적용)</span>' : '') : '구성에 따라 견적') + '</dd></dl>' +
       (sale(w.id) ? (bigTicket(sale(w.id)) ? '<a class="btn btn-lime" href="#contact?type=' + w.id + '">견적 받기</a><a class="btn btn-line" href="' + buyHref(w.id) + '">카드로 결제</a>' : '<a class="btn btn-lime" href="' + buyHref(w.id) + '">결제하기</a><a class="btn btn-line" href="#contact?type=' + w.id + '">이 워크샵 문의하기</a>') : '<a class="btn btn-lime" href="#contact?type=' + w.id + '">' + (w.quote ? '견적 받기' : '이 워크샵 문의하기') + '</a>') +
-      (w.quote ? '<a class="btn btn-line btn-sm" href="#workshop">팀 워크샵(20명 이상) 보기</a>' : '<a class="btn btn-line btn-sm" href="#contact">워크샵 문의</a>') +
+      (w.quote ? '<a class="btn btn-line btn-sm" href="#workshop">팀 워크샵(20명 이상) 보기</a>' : '<a class="btn btn-line btn-sm" href="#contact">CHA&amp;I 문의</a>') +
       '<p class="muted" style="margin:0;font-size:13px">제안서가 먼저 필요하면 <a href="#proposal">제안서 받기</a>에서 바로 받아 보세요.</p>' +
     '</aside>' +
   '</div></section>';
@@ -2602,16 +2603,17 @@ function clsCard(x){
     '<p class="cls-who">' + av + '<span>' + esc(x.nm) + '</span></p></div></article>';
 }
 function vClass(){
-  var step = function(n, t, d){ return '<li><span>' + n + '</span><b>' + t + '</b><p>' + d + '</p></li>'; };
+  var step = function(n, t, d){ return '<li><span>' + n + '</span><b class="ol">' + t + '</b><p class="ol">' + d + '</p></li>'; };
   return '<section class="section tight"><div class="wrap">' +
-    '<p class="eyebrow">CHA&amp;I Class</p><h1 class="h1" style="font-size:clamp(34px,5vw,58px)">CHA&amp;I 클래스</h1>' +
-    '<p class="h2" style="font-size:clamp(22px,2.8vw,32px);margin-top:14px">주제 한 줄과 1~2분 목소리면 충분해요. 당신의 노하우가 강의가 돼요.</p>' +
-    '<p class="lead" style="margin-top:14px;max-width:720px">가르칠 것은 있는데 강의로 만들 방법을 모르거나, 외주 견적이 부담됐던 분을 위해 만들었어요. 기획·커리큘럼과 대본부터 강의 영상, 키트, 판매 페이지까지 CHA&amp;I가 같이 만들어요.</p>' +
+    '<p class="eyebrow">CHA&amp;I Class</p><h1 class="h1 one" style="font-size:clamp(34px,5vw,58px)">CHA&amp;I 클래스</h1>' +
+    '<p class="h2 one" style="font-size:clamp(22px,2.8vw,32px);margin-top:14px">당신의 노하우가 강의가 돼요.</p>' +
+    '<p class="lead ol" style="margin-top:14px">주제 한 줄과 1~2분 목소리면, 기획부터 판매 페이지까지 같이 만들어요.</p>' +
+    pathChips([['1','주제 한 줄','인터뷰','#cls-process'],['2','목소리 1~2분','녹음','#cls-process'],['3','1강 샘플','확정','#cls-samples']]) +
     '<div class="btns" style="margin-top:24px"><a class="btn btn-lime" href="#learn?t=make">강의 제작 상담</a><a class="btn btn-line" href="#cls-samples">완성된 1강 보기</a></div>' +
   '</div></section>' +
   '<section class="section tight" id="cls-samples"><div class="wrap">' +
     '<div class="sec-head"><div><p class="eyebrow">Made with CHA&amp;I</p><h2 class="h2 one">카메라 없이, 목소리 하나로 완성한 1강</h2></div></div>' +
-    '<p class="lead" style="margin:-6px 0 16px">세 분의 첫 강의를 그대로 올렸어요. 주제도 목소리도 다른데, 셋 다 카메라 앞에 서지 않았어요. 눌러서 끝까지 보세요.</p>' +
+    '<p class="lead ol" style="margin:-6px 0 16px">세 분의 첫 강의예요. 셋 다 카메라 앞에 서지 않았어요.</p>' +
     '<ul class="cls-facts"><li><b>0번</b><span>얼굴 촬영</span></li><li><b>3명</b><span>강사 · 주제 셋</span></li><li><b>100%</b><span>강사 본인 목소리</span></li></ul>' +
     '<div class="cls-grid">' + CLASS.map(clsCard).join('') + '</div>' +
   '</div></section>' +
@@ -2622,25 +2624,25 @@ function vClass(){
       '<ul class="cls-got"><li><b>강의 영상 10편</b><span>하루 15분, 본인 목소리</span></li><li><b>키트 10가지</b><span>강마다 바로 쓰는 파일</span></li><li><b>판매 상세페이지</b><span>사이트에 그대로 올림</span></li><li><b>움직이는 대표 이미지</b><span>목록·공유용 가로·세로</span></li></ul>' +
     '</div></div>' +
   '</div></section>' +
-  '<section class="section tight"><div class="wrap">' +
+  '<section class="section tight" id="cls-process"><div class="wrap">' +
     '<div class="sec-head"><div><p class="eyebrow">Process</p><h2 class="h2 one">이렇게 만들어요</h2></div></div>' +
     '<ol class="cls-steps">' +
-      step('01', '인터뷰', '무엇을, 누구에게 가르칠지 이야기해요. 이미 있는 자료가 있으면 같이 봐요.') +
-      step('02', '기획·커리큘럼', '수강생이 마지막에 손에 쥘 결과부터 정하고, 강 단위로 나눠요.') +
-      step('03', '대본', '강사님 말투로 대본을 써요. 확인하고 고친 뒤에 다음으로 가요.') +
-      step('04', '목소리 1~2분 받기', '강의 전체를 녹음하실 필요 없어요. 1~2분 분량의 목소리만 직접 녹음해 보내 주시면, 그 목소리로 강의 전체를 만들어요.') +
-      step('05', '1강 샘플·템플릿 확정', '보내 주신 목소리로 1강을 먼저 만들어요. 목소리 톤, 화면 이미지 스타일, 강의 내용을 같이 검수하고 템플릿을 확정해요.') +
-      step('06', '전체 제작·판매 페이지', '확정한 템플릿으로 나머지 강을 만들고, 키트·숙제와 판매 상세페이지, 대표 이미지까지 드려요.') +
+      step('01', '인터뷰', '무엇을, 누구에게 가르칠지 정해요') +
+      step('02', '기획·커리큘럼', '수강생이 얻을 결과부터 강 단위로') +
+      step('03', '대본', '강사님 말투로 쓰고 같이 고쳐요') +
+      step('04', '목소리 1~2분', '휴대폰 녹음 1~2분이면 충분해요') +
+      step('05', '1강 샘플', '톤·화면·내용 검수 후 템플릿 확정') +
+      step('06', '전체 제작', '나머지 강, 키트, 판매 페이지까지') +
     '</ol>' +
   '</div></section>' +
   '<section class="section tight"><div class="wrap">' +
     '<div class="sec-head"><div><p class="eyebrow">Why</p><h2 class="h2 one">보통의 강의 제작과 무엇이 다른가요</h2></div></div>' +
-    '<div class="cls-cmp"><div><p class="cls-cmp-h">보통의 외주 제작</p><ul><li>촬영·편집은 해 주지만, 기획과 대본은 강사 몫이에요</li><li>스튜디오 촬영 일정을 잡고, 카메라 앞에 서야 해요</li><li>한 편마다 촬영·편집 비용이 붙어요</li><li>1시간 분량에 보통 몇 주가 걸려요</li></ul></div>' +
-    '<div class="on"><p class="cls-cmp-h">CHA&amp;I 클래스</p><ul><li>주제 한 줄로 시작해요. 기획·커리큘럼·대본을 같이 써요</li><li>얼굴 촬영도 전체 녹음도 없이, 1~2분 목소리만으로 만들어요</li><li>1강 샘플로 톤과 스타일을 먼저 맞춰요</li><li>팔 수 있게 판매 상세페이지와 대표 이미지까지 드려요</li></ul></div></div>' +
+    '<div class="cls-cmp"><div><p class="cls-cmp-h">보통의 외주 제작</p><ul><li class="ol">기획·대본은 강사 몫</li><li class="ol">스튜디오에서 카메라 앞에 서기</li><li class="ol">편마다 촬영·편집 비용</li><li class="ol">1시간 분량에 몇 주</li></ul></div>' +
+    '<div class="on"><p class="cls-cmp-h">CHA&amp;I 클래스</p><ul><li class="ol">주제 한 줄에서 기획·대본까지 같이</li><li class="ol">얼굴 촬영 없이, 목소리 1~2분</li><li class="ol">1강 샘플로 톤·스타일 먼저 확정</li><li class="ol">판매 페이지·대표 이미지까지</li></ul></div></div>' +
   '</div></section>' +
   '<section class="section tight"><div class="wrap">' +
-    '<div class="cls-fit"><div><p class="cls-cmp-h">이런 분께 맞아요</p><ul class="cls-for"><li>전문 지식이나 노하우는 있는데, 강의로 만들어 본 적이 없는 분</li><li>강의를 만들고 싶었지만 제작 비용과 시간이 부담됐던 분</li><li>카메라 앞에 서는 게 어렵거나, 촬영할 시간이 없는 분</li><li>구성원 교육 과정을 빠르게 만들어야 하는 회사·기관 담당자</li></ul></div>' +
-    '<div><p class="cls-cmp-h">이런 분께는 맞지 않아요</p><ul class="cls-for"><li>얼굴이 나오는 스튜디오 촬영 강의가 꼭 필요한 분</li><li>가르칠 내용 없이 강의만 대신 만들어 주길 바라는 분</li><li>1~2분 목소리 녹음도 직접 하기 어려운 분</li></ul></div></div>' +
+    '<div class="cls-fit"><div><p class="cls-cmp-h">이런 분께 맞아요</p><ul class="cls-for"><li class="ol">노하우는 있는데 강의는 처음인 분</li><li class="ol">제작 비용·시간이 부담됐던 분</li><li class="ol">카메라 앞이 어렵거나 촬영할 시간이 없는 분</li><li class="ol">사내 교육 과정을 빨리 만들어야 하는 담당자</li></ul></div>' +
+    '<div><p class="cls-cmp-h">이런 분께는 맞지 않아요</p><ul class="cls-for"><li class="ol">얼굴이 나오는 스튜디오 강의가 꼭 필요한 분</li><li class="ol">가르칠 내용 없이 대신 만들어 주길 바라는 분</li><li class="ol">1~2분 녹음도 직접 하기 어려운 분</li></ul></div></div>' +
   '</div></section>' +
   '<section class="section tight"><div class="wrap" style="max-width:880px">' +
     '<div class="sec-head"><div><p class="eyebrow">FAQ</p><h2 class="h2 one">자주 묻는 질문</h2></div></div>' +
@@ -2654,8 +2656,8 @@ function vClass(){
     ].map(function(q){ return '<details class="qa"><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>'; }).join('') + '</div>' +
   '</div></section>' +
   '<section class="section" style="text-align:center"><div class="wrap" style="max-width:720px">' +
-    '<h2 class="h2">가르칠 것이 있다면, 강의는 같이 만들어요.</h2>' +
-    '<p class="lead" style="margin-top:12px">주제 한 줄과 연락처만 남겨 주세요. 샘플처럼 만들 수 있을지 먼저 이야기하고, 목소리 녹음 방법도 안내해 드려요. 1강 샘플로 톤과 스타일을 같이 정한 뒤에 나머지를 만들어요.</p>' +
+    '<h2 class="h2 one">당신의 첫 강의, 같이 만들어요.</h2>' +
+    '<p class="lead ol" style="margin-top:12px">주제 한 줄만 남겨 주세요. 1강 샘플부터 시작해요.</p>' +
     '<div class="btns" style="justify-content:center;margin-top:22px"><a class="btn btn-lime" href="#learn?t=make">강의 제작 상담</a></div>' +
   '</div></section>';
 }
@@ -2835,7 +2837,7 @@ function bizRows(){
 function policyTokens(html){
   var rows = bizRows();
   var biz = rows.length ? '<table class="ptbl kv"><tbody>' + rows.map(function(r){ return '<tr><th scope="row">' + r[0] + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</tbody></table>' : '<p>사업자 정보는 웹사이트 하단에서 확인할 수 있어요.</p>';
-  var contact = OPERATOR.email || OPERATOR.phone ? '<p class="pcontact">' + [contactMail(), OPERATOR.phone ? esc(OPERATOR.phone) : ''].filter(Boolean).join(' · ') + '</p>' : '<p class="pcontact"><a href="#contact">워크샵 문의</a> 페이지로 연락해 주세요.</p>';
+  var contact = OPERATOR.email || OPERATOR.phone ? '<p class="pcontact">' + [contactMail(), OPERATOR.phone ? esc(OPERATOR.phone) : ''].filter(Boolean).join(' · ') + '</p>' : '<p class="pcontact"><a href="#contact">CHA&amp;I 문의</a> 페이지로 연락해 주세요.</p>';
   var cpo = (OPERATOR.cpo ? '<p>개인정보 보호책임자: ' + esc(OPERATOR.cpo) + (OPERATOR.cpoDept ? ' (' + esc(OPERATOR.cpoDept) + ')' : '') + '</p>' : '') + contact;
   var vendors = VENDORS.length
     ? '<p>원활한 업무를 위해 아래와 같이 처리를 맡기고 있어요. 맡긴 업체가 개인정보를 안전하게 처리하는지 계약으로 정하고 관리·감독해요. 국외 이전은 개인정보 보호법 제28조의8제1항제3호(계약 이행을 위한 처리위탁·보관)에 따르며, 원치 않으면 아래 연락처로 이전 거부를 요청할 수 있어요. 다만 이 경우 해당 서비스 이용이 어려울 수 있어요.</p><table class="ptbl"><thead><tr><th scope="col">받는 곳</th><th scope="col">맡기는 일</th><th scope="col">항목</th><th scope="col">국가·시기·방법</th><th scope="col">보유 기간</th></tr></thead><tbody>' + VENDORS.map(function(v){ return '<tr><td>' + esc(v.name) + '</td><td>' + esc(v.task) + '</td><td>' + esc(v.items) + '</td><td>' + esc([v.country, v.when, v.how].filter(Boolean).join(' · ')) + '</td><td>' + esc(v.period) + '</td></tr>'; }).join('') + '</tbody></table>'
@@ -3610,6 +3612,11 @@ function estimate(id, n){
   }
   return {total: it.price * n, n:n, each:it.price};
 }
+/* 문의 유형: 강의 제작 + CHA&I 워크샵을 한 줄로 (R21) */
+var CTYPES = [['make','강사·개인','강의 제작 상담','내 강의를 CHA&amp;I 클래스로','#learn?t=make'],['evening','4시간 · 20~30명','','네 잔의 차와 파트너 에이전트'],['office','6시간 · 10~30명','','내 일에 AI를 섞는 반나절'],['outdoor','8시간 · 20~40명','','팀 과제 하나를 끝까지'],['party','4시간 · 40~100명','','조마다 에이전트 하나'],['private','임원 4~12명','','대표·임원진만, 따로 견적']];
+function ctypes(cur){
+  return '<nav class="ltypes" aria-label="문의 유형">' + CTYPES.map(function(x){ var w = x[2] ? null : wById(x[0]); if(!x[2] && !w) return ''; var nm = x[2] || w.badge, href = x[4] || '#contact?type=' + x[0]; return '<a href="' + href + '"' + (x[0] === cur ? ' aria-current="page"' : '') + '><small>' + x[1] + '</small><b>' + esc(nm) + '</b><span>' + x[3] + '</span></a>'; }).join('') + '</nav>';
+}
 function vContact(q){
   var type = (q.match(/type=([^&]+)/) || [])[1] || '';
   var L = savedLead() || {};
@@ -3619,8 +3626,9 @@ function vContact(q){
   if(/from=find/.test(q)){ try { fd = JSON.parse(sessionStorage.getItem('chai_find') || 'null'); } catch(e){} }
   return '<section class="ct-hero">' + ph('teapot', 1800, '', true) + '<div class="wrap"><p class="eyebrow" style="color:var(--lime)">Let&#39;s have tea</p><p class="h2 one" style="color:#fff">차 한 잔 하면서 이야기 나눠요.</p></div></section>' +
   '<section class="section tight"><div class="wrap" style="max-width:880px">' +
-    '<p class="eyebrow">Contact</p><h1 class="h1" style="font-size:clamp(32px,4.6vw,52px)">워크샵 문의</h1>' +
-    '<p class="lead" style="margin:16px 0 12px">아는 만큼만 적어 주세요. 확인하는 대로 연락드리고, 확정되면 출강 3일 전에 사전 진단 폼을 따로 보내 드려요.</p>' +
+    '<p class="eyebrow">Contact</p><h1 class="h1 one" style="font-size:clamp(30px,4.4vw,50px)">CHA&amp;I 문의</h1>' + ctypes(wById(type) ? type : '') +
+    '<h2 class="h2 one" style="font-size:clamp(22px,2.6vw,30px);margin:0">' + (wById(type) ? esc(wById(type).badge) + ' 문의' : 'CHA&amp;I 워크샵 문의') + '</h2>' +
+    '<p class="lead" style="margin:12px 0 12px">아는 만큼만 적어 주세요. 확인하는 대로 연락드려요.</p>' +
     '<p style="margin:0 0 32px;display:flex;flex-wrap:wrap;gap:0 18px"><a class="lnk" href="#proposal">제안서만 먼저 받고 싶다면 → 제안서 받기</a><a class="lnk" href="#find">어떤 워크샵이 맞을지 모르겠다면 → 2분 찾기</a></p>' + (fd ? '<p class="fd-from">2분 찾기에서 고른 답을 아래 ‘하고 싶은 이야기’에 옮겨 놨어요. 고쳐도 돼요.</p>' : '') + (sz ? '<p class="fd-from">연말·연초 시즌 문의예요. 희망 시기만 적어 주시면 맞는 구성을 제안해 드려요.</p>' : '') +
     '<form class="form" data-form="contact" novalidate>' +
       '<label class="field">회사명 *<input name="company" required autocomplete="organization"' + v('company') + '><span class="err">회사명을 입력해 주세요</span></label>' +
@@ -3633,7 +3641,7 @@ function vContact(q){
       '<label class="field full">장소<select name="place"><option value="">아직 모르겠어요</option><option' + (fd && fd.place === 'in' ? ' selected' : '') + '>우리 회사 공간에서</option><option' + (fd && fd.place === 'out' ? ' selected' : '') + '>외부 장소를 연결해 주세요</option></select></label>' +
       '<fieldset class="field full" style="border:0;padding:0;margin:0"><legend style="margin-bottom:8px">참가자 직무 (여러 개 선택)</legend><div class="chips">' + ['기획·PM','마케팅','영업·CS','HR','재무·총무','개발','경영진'].map(function(x){ return '<label><input type="checkbox" name="role" value="' + x + '">' + x + '</label>'; }).join('') + '</div></fieldset>' +
       '<label class="field full">외부 AI 서비스(Claude 등) 사내 접속<select name="access"><option value="">잘 모르겠어요</option><option' + (fd && fd.access === 'yes' ? ' selected' : '') + '>가능해요</option><option' + (fd && fd.access === 'no' ? ' selected' : '') + '>막혀 있어요</option><option>일부만 가능해요</option></select></label>' +
-      '<label class="field full">하고 싶은 이야기<textarea name="msg" placeholder="교육 목적, 예산 범위, 리트리트 희망 지역 등">' + (fd ? esc('[2분 찾기]\n' + fd.txt) : (sz ? '[연말·연초 시즌 문의]\n' : '')) + '</textarea><small class="hint">건강 정보, 주민등록번호 같은 민감한 정보는 적지 말아 주세요. 차·다과 관련 유의 사항은 일정이 확정된 뒤 따로 여쭤볼게요.</small></label>' +
+      '<label class="field full">하고 싶은 이야기<textarea name="msg" placeholder="교육 목적, 예산 범위, 희망 장소 등">' + (fd ? esc('[2분 찾기]\n' + fd.txt) : (sz ? '[연말·연초 시즌 문의]\n' : '')) + '</textarea><small class="hint">건강 정보, 주민등록번호 같은 민감한 정보는 적지 말아 주세요. 차·다과 관련 유의 사항은 일정이 확정된 뒤 따로 여쭤볼게요.</small></label>' +
       '<label class="full check"><input type="checkbox" name="proposal" checked><span>제안서도 함께 받을게요 (내부 검토용)</span></label>' +
       CONSENT +
       '<div class="full"><button class="btn btn-lime" type="submit">문의 보내기</button></div>' +
@@ -3644,7 +3652,7 @@ function bindContact(){
   var f = $('form[data-form="contact"]');
   bindForm(f, function(){
     var d = new FormData(f), ts = f.elements.type;
-    var data = {_item:(f.elements.type.value || ''), kind:'워크샵 문의', company:d.get('company'), name:d.get('name'), email:d.get('email'), phone:d.get('phone') || '', program:ts.options[ts.selectedIndex].text, size:d.get('size') ? d.get('size') + '명' : '', when:d.get('when') || '', place:d.get('place') || '', estimate:(function(){ var e = estimate(d.get('type'), d.get('size')); return !e ? '' : e.quote || e.over ? '상담 후 견적' : d.get('size') ? won(e.total) : ''; })(), roles:d.getAll('role').join(', '), access:d.get('access') || '모름', proposal:d.get('proposal') ? '예' : '아니요', msg:d.get('msg') || ''};
+    var data = {_item:(f.elements.type.value || ''), kind:'CHA&I 워크샵 문의 · ' + ((wById(f.elements.type.value) || {}).badge || '미정'), company:d.get('company'), name:d.get('name'), email:d.get('email'), phone:d.get('phone') || '', program:ts.options[ts.selectedIndex].text, size:d.get('size') ? d.get('size') + '명' : '', when:d.get('when') || '', place:d.get('place') || '', estimate:(function(){ var e = estimate(d.get('type'), d.get('size')); return !e ? '' : e.quote || e.over ? '상담 후 견적' : d.get('size') ? won(e.total) : ''; })(), roles:d.getAll('role').join(', '), access:d.get('access') || '모름', proposal:d.get('proposal') ? '예' : '아니요', msg:d.get('msg') || ''};
     sendLead(data).then(function(sent){
       var withP = data.proposal === '예';
       if(sent){ openDialog('<h2>문의를 받았어요</h2><p style="margin:0">' + esc(data.email) + '로 확인하는 대로 연락드릴게요.</p>' + (withP ? proposalBox() : '') + '<button type="button" class="btn btn-line" data-close>닫기</button>'); return; }
@@ -3656,9 +3664,10 @@ function bindContact(){
 
 /* ===== 온라인 강의 문의: 수강·기수·단체·패키지 (R21) =====
    워크샵 문의와 따로 받아요. 유형마다 묻는 것과 메일 제목이 달라요. #learn?t=course|cohort|group|package[&c=강의id] */
-var LEARN_ORDER = ['make','course','cohort','group','package'];
+/* 화면에 보이는 유형은 make 하나. course·cohort·group·package는 옛 주소용으로만 남김 */
+var LEARN_ORDER = ['make'];
 var LEARN = {
-  make: {nm:'강의 제작 상담', who:'강사·기관', line:'내 강의를 CHA&amp;I 클래스로 만들기', h:'강의 제작 상담', lead:'가르치고 싶은 주제와 지금 준비된 것을 알려 주세요. 샘플처럼 만들 수 있을지 먼저 이야기하고, 견적과 목소리 녹음 방법을 안내해 드려요.', btn:'제작 상담 보내기',
+  make: {nm:'강의 제작 상담', who:'강사·개인', line:'내 강의를 CHA&amp;I 클래스로 만들기', h:'강의 제작 상담', lead:'가르치고 싶은 주제와 지금 준비된 것만 알려 주세요.', btn:'제작 상담 보내기',
     purpose:'강의 제작 상담, 견적 전달', items:'필수: 성함, 이메일, 강의 주제 · 선택: 연락처, 수강 대상, 준비된 것, 희망 시기, 문의 내용'},
   course: {nm:'수강 문의', who:'개인', line:'혼자 듣는 VOD·라이브 강의', h:'온라인 강의 수강 문의', lead:'듣고 싶은 강의와 궁금한 점을 남겨 주세요. 가격과 오픈 일정이 정해지면 가장 먼저 답해 드려요.', btn:'수강 문의 보내기',
     purpose:'수강 상담, 강의 안내', items:'필수: 성함, 이메일, 관심 강의 · 선택: 궁금한 점, 질문 내용'},
@@ -3728,19 +3737,18 @@ function learnNotice(L){
 }
 function vLearn(q){
   var t = (q.match(/(?:^|&)t=([a-z]+)/) || [])[1], cid = (q.match(/(?:^|&)c=([a-z0-9-]+)/) || [])[1] || '';
-  if(!LEARN[t]) t = 'course';
+  if(!LEARN[t]) t = 'make';
   var L = LEARN[t];
-  return '<section class="ct-hero">' + ph('desk2', 1800, '', true) + '<div class="wrap"><p class="eyebrow" style="color:var(--lime)">Online</p><p class="h2 one" style="color:#fff">어떤 방식으로 함께할지 골라 주세요.</p></div></section>' +
+  return '<section class="ct-hero">' + ph('teapot', 1800, '', true) + '<div class="wrap"><p class="eyebrow" style="color:var(--lime)">Let&#39;s have tea</p><p class="h2 one" style="color:#fff">차 한 잔 하면서 이야기 나눠요.</p></div></section>' +
   '<section class="section tight"><div class="wrap" style="max-width:880px">' +
-    '<p class="eyebrow">Online contact</p><h1 class="h1 one" style="font-size:clamp(30px,4.4vw,50px)">온라인 강의 문의</h1>' +
-    '<nav class="ltypes" aria-label="문의 유형">' + LEARN_ORDER.map(function(k){ var x = LEARN[k]; return '<a href="#learn?t=' + k + (cid && k === 'course' ? '&c=' + cid : '') + '"' + (k === t ? ' aria-current="page"' : '') + '><small>' + x.who + '</small><b>' + x.nm + '</b><span>' + x.line + '</span></a>'; }).join('') + '</nav>' +
+    '<p class="eyebrow">Contact</p><h1 class="h1 one" style="font-size:clamp(30px,4.4vw,50px)">CHA&amp;I 문의</h1>' + (LEARN_ORDER.indexOf(t) >= 0 ? ctypes(t) : '') +
+    '' +
     '<h2 class="h2 one" style="font-size:clamp(22px,2.6vw,30px);margin:0">' + L.h + '</h2>' +
     '<p class="lead" style="margin:12px 0 28px">' + L.lead + '</p>' +
     '<form class="form" data-form="learn" data-t="' + t + '" novalidate>' + learnFields(t, cid) + learnNotice(L) +
       '<div class="full"><button class="btn btn-lime" type="submit">' + L.btn + '</button></div>' +
     '</form>' +
-    '<p class="muted" style="margin:28px 0 0;font-size:14px">현장 워크샵을 찾으신다면 <a class="lnk" href="#contact">워크샵 문의</a>로 남겨 주세요.</p>' +
-  '</div></section>';
+      '</div></section>';
 }
 function bindLearn(){
   var f = $('form[data-form="learn"]'); if(!f) return;
