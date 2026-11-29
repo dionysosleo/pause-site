@@ -1440,6 +1440,60 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
 .cls-cases:has(.cls-case-s){display:grid;grid-template-columns:1fr 1fr;gap:18px}.cls-case.cls-case-s{grid-template-columns:1fr;align-items:start;gap:14px;padding:14px}.cls-case-s h3{font-size:17px;margin:2px 0 10px}.cls-case-s .cls-topic{margin:0}.cls-case-s .cls-got{gap:8px}.cls-case-s .cls-got li{padding:9px 12px}.cls-case-s .cls-got b{font-size:14px}.cls-case-s .cls-got span{font-size:12.5px}.cls-case-s>div:last-child{padding:0 6px 6px}@media (max-width:900px){.cls-cases:has(.cls-case-s){grid-template-columns:1fr}}
 .lf-badge{position:absolute;left:1.2cqw;top:1.2cqw;font-size:1.9cqw;font-weight:700;background:rgba(38,49,61,.85);color:#fff;padding:.4cqw 1.4cqw;border-radius:999px}.lf-slides img{opacity:0;animation:lfSlide 12s infinite}.lf-slides img:first-child{opacity:1}.lf-cut{display:grid}.lf-cut i,.lf-subs i{grid-area:1/1;font-style:normal;opacity:0;animation:lfSlide 12s infinite}.lf-subs{display:grid}.lf-subs i{display:block}@keyframes lfSlide{0%{opacity:0}3%,25%{opacity:1}28%,100%{opacity:0}}@media (prefers-reduced-motion:reduce){.lf-slides img,.lf-cut i,.lf-subs i{animation:none}.lf-slides img:not(:first-child),.lf-cut i:not(:first-child),.lf-subs i:not(:first-child){opacity:0}.lf-slides img:first-child,.lf-cut i:first-child,.lf-subs i:first-child{opacity:1}}
 .lf-subs2 i{animation:lfHalf 8s infinite}@keyframes lfHalf{0%{opacity:0}3%,47%{opacity:1}50%,100%{opacity:0}}@media (prefers-reduced-motion:reduce){.lf-subs2 i{animation:none}}
+
+/* CHA&I 클래스 제작 흐름 (신청 → 완료) */
+.cfm{display:block;margin-top:26px;max-width:620px;text-decoration:none;color:inherit}
+.cfm ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.cfm li{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.cfm li::before{content:'';position:absolute;top:13px;left:50%;width:100%;height:2px;background:#D5DCD5}
+.cfm li:last-child::before{display:none}
+.cfm i{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid #667866;color:#667866;font-style:normal;font-family:'Pretendard','Noto Sans KR',sans-serif;font-variant-numeric:lining-nums;font-size:13px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center}
+.cfm li:first-child i,.cfm li.ck i{background:#667866;color:#fff}
+.cfm span{font-size:13.5px;font-weight:700;white-space:nowrap;color:#26313D}
+.cfm:hover span{color:#667866}
+.cls-cta{margin-top:28px}.cls-cta .btns{margin-top:0}
+.cls-cta.c{text-align:center}.cls-cta.c .btns{justify-content:center}
+.cls-cta-n{margin:12px 0 0;font-size:13.5px;color:#646C74}
+.cfl-ph{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 14px;margin-bottom:14px}
+.cfl-ph span{text-align:center;font-size:12.5px;font-weight:700;color:#4A5460;background:#F4F6F3;border-radius:999px;padding:6px 10px}
+.cfl-ph span.ck{background:#667866;color:#fff}
+.cfl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.cfl li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.cfl li::before{content:'';position:absolute;top:19px;left:50%;width:calc(100% + 14px);height:2px;background:#D5DCD5}
+.cfl li:last-child::before{display:none}
+.cfl i{position:relative;z-index:1;flex:none;width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid #667866;color:#667866;font-style:normal;font-family:'Pretendard','Noto Sans KR',sans-serif;font-variant-numeric:lining-nums;font-size:16px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center}
+.cfl li.ck i{background:#667866;color:#fff;box-shadow:0 0 0 6px #E6EAE3}
+.cfl-b{margin-top:14px;width:100%;flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;border:1px solid rgba(38,49,61,.1);border-radius:18px;padding:18px 14px}
+.cfl li.ck .cfl-b{border-color:#667866;background:#F4F6F2}
+.cfl-b b{font-size:17px;letter-spacing:-.02em;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cfl-b em{font-style:normal;font-size:11.5px;font-weight:800;color:#fff;background:#667866;border-radius:999px;padding:3px 9px}
+.cfl-b p{margin:0;font-size:14px;line-height:1.6;color:#4A5460;flex:1}
+.cfl-who{font-size:12px;font-weight:700;color:#4A5460;background:#F4F6F3;border-radius:999px;padding:4px 10px}
+@media (max-width:900px){
+  .cfl-ph{display:none}
+  .cfl{grid-template-columns:minmax(0,1fr);gap:0}
+  .cfl li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px;align-items:start;text-align:left;padding-bottom:14px}
+  .cfl li::before{top:40px;left:19px;width:2px;height:100%}
+  .cfl-b{margin-top:0;align-items:flex-start;padding:14px 16px}
+  .cfl-b b{flex-direction:row;align-items:center;gap:8px}
+}
+@media (max-width:520px){.cfm span{font-size:12px}.cfm i{width:26px;height:26px;font-size:12px}.cfm li::before{top:12px}}
+
+/* 상단 메뉴 메가 드롭다운 (마우스를 올리면 아래로 펼쳐짐, 900px 초과에서만) */
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;box-shadow:0 24px 40px -24px rgba(30,42,54,.18);border-top:1px solid rgba(38,49,61,.06);overflow:hidden;max-height:0;opacity:0;visibility:hidden;pointer-events:none;transition:max-height .38s cubic-bezier(.2,.7,.2,1),opacity .25s ease,visibility 0s linear .38s}
+.mega.open{max-height:420px;opacity:1;visibility:visible;pointer-events:auto;transition:max-height .42s cubic-bezier(.2,.7,.2,1),opacity .2s ease}
+.mega-in{display:none;max-width:var(--max);margin:0 auto;padding:34px 24px 40px;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.mega-in.on{display:grid}
+.mega-c p{margin:0 0 16px;font-size:13.5px;font-weight:500;color:#8A9098}
+.mega-c a{display:block;width:max-content;max-width:100%;padding:7px 0;font-size:16.5px;font-weight:700;color:#26313D;text-decoration:none;letter-spacing:-.02em;opacity:0;transform:translateY(-8px)}
+.mega.open .mega-in.on .mega-c a{animation:megaIn .36s cubic-bezier(.2,.7,.2,1) forwards}
+.mega-c a:hover,.mega-c a:focus-visible{color:#667866}
+.mega-c:nth-child(1) a{animation-delay:.04s}.mega-c:nth-child(2) a{animation-delay:.09s}.mega-c:nth-child(3) a{animation-delay:.14s}.mega-c:nth-child(4) a{animation-delay:.19s}
+@keyframes megaIn{to{opacity:1;transform:none}}
+.gnb li{position:static}
+.gnb li.mm-on > a{color:var(--green)}
+@media (max-width:900px){.mega{display:none}}
+@media (prefers-reduced-motion:reduce){.mega,.mega.open{transition:none}.mega-c a{opacity:1;transform:none}.mega.open .mega-in.on .mega-c a{animation:none}}
 </style>
 </head>
 <body>
@@ -1449,11 +1503,11 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
   <div class="hbar">
     <a class="logo" href="#intro" aria-label="CHA&amp;I 소개"><i aria-hidden="true"></i><b>CHA<span class="amp">&amp;</span>I</b></a>
     <ul class="gnb" id="gnb">
-      <li><a href="#workshop" data-nav="workshop">CHA&amp;I 워크샵</a></li>
-      <li><a href="#class" data-nav="class">CHA&amp;I 클래스</a></li>
-      <li><a href="#intro" data-nav="intro">CHA&amp;I 소개</a></li>
-      <li><a href="#team" data-nav="team">강사</a></li>
-      <li><a href="#day" data-nav="day">현장</a></li>
+      <li data-mm="workshop"><a href="#workshop" data-nav="workshop" aria-haspopup="true" aria-expanded="false">CHA&amp;I 워크샵</a></li>
+      <li data-mm="class"><a href="#class" data-nav="class" aria-haspopup="true" aria-expanded="false">CHA&amp;I 클래스</a></li>
+      <li data-mm="intro"><a href="#intro" data-nav="intro" aria-haspopup="true" aria-expanded="false">CHA&amp;I 소개</a></li>
+      <li data-mm="team"><a href="#team" data-nav="team" aria-haspopup="true" aria-expanded="false">강사</a></li>
+      <li data-mm="day"><a href="#day" data-nav="day" aria-haspopup="true" aria-expanded="false">현장</a></li>
     </ul>
     <div class="hutil">
       <a class="hauth" data-auth href="#login">로그인</a>
@@ -1461,6 +1515,13 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
       <a class="btn btn-lime btn-sm" id="hdCta" href="#contact">CHA&amp;I 문의</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" id="burger"><span class="sr">메뉴</span><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="#0E0E0E" stroke-width="2"/></svg></button>
     </div>
+  </div>
+  <div class="mega" id="mega" aria-hidden="true">
+    <div class="mega-in" data-mm-p="workshop"><div class="mega-c"><p>워크샵 고르기</p><a href="#workshop">모든 워크샵</a><a href="#find">2분 만에 워크샵 찾기</a><a href="#season">연말·연초 찻자리</a></div><div class="mega-c"><p>인원·시간별</p><a href="#w-evening">CHA&amp;I 살롱 · 4시간</a><a href="#w-office">CHA&amp;I 블렌드 · 반나절</a><a href="#w-outdoor">CHA&amp;I 브루 · 하루</a><a href="#w-party">CHA&amp;I 인퓨전 · 대규모</a><a href="#w-private">CHA&amp;I 퍼스트클래스 · 임원</a></div><div class="mega-c"><p>도입 준비</p><a href="#contact">워크샵 문의</a><a href="#proposal">제안서 받기</a><a href="#brief">한 장 요약</a></div></div>
+    <div class="mega-in" data-mm-p="class"><div class="mega-c"><p>강의 제작</p><a href="#class">CHA&amp;I 클래스</a><a href="#learn?t=make">강의 제작 신청하기</a></div><div class="mega-c"><p>무료 온라인 강의</p><a href="#c-claude-1010">클로드 10+10</a><a href="#c-vibe-1010">바이브코딩 10+10</a></div><div class="mega-c"><p>내 강의</p><a href="#my">내 학습</a></div></div>
+    <div class="mega-in" data-mm-p="intro"><div class="mega-c"><p>CHA&amp;I</p><a href="#intro">CHA&amp;I 소개</a><a href="#home">한눈에 보기</a></div><div class="mega-c"><p>더 알아보기</p><a href="#notes">읽을거리</a><a href="#brief">한 장 요약</a></div><div class="mega-c"><p>함께하기</p><a href="#contact">CHA&amp;I 문의</a></div></div>
+    <div class="mega-in" data-mm-p="team"><div class="mega-c"><p>강사</p><a href="#team">강사 전체</a></div><div class="mega-c"><p>함께하는 사람</p><a href="#t-han">한성희 · AI COACH</a><a href="#t-jun">이준혁 · AGENT BUILDER</a><a href="#t-lee">이유진 · TEA DIRECTOR</a></div></div>
+    <div class="mega-in" data-mm-p="day"><div class="mega-c"><p>현장</p><a href="#day">현장 기록</a></div><div class="mega-c"><p>읽을거리</p><a href="#notes">읽을거리 모아 보기</a></div></div>
   </div>
   <nav class="mnav" id="mnav" aria-label="모바일 메뉴">
     <a href="#workshop">CHA&amp;I 워크샵</a><a href="#class">CHA&amp;I 클래스</a><a href="#intro">CHA&amp;I 소개</a><a href="#team">강사</a><a href="#day">현장 기록</a><a href="#notes">읽을거리</a><a href="#contact">CHA&amp;I 문의</a><a data-auth href="#login">로그인</a><a data-lang href="/en" hreflang="en" lang="en">English</a>
@@ -2673,14 +2734,38 @@ function clsGenre(x){
     '<ul class="cls-got">' + x.got.map(function(g){ return '<li><b class="ol">' + esc(g[0]) + '</b><span class="ol">' + esc(g[1]) + '</span></li>'; }).join('') + '</ul>' +
   '</div></div>';
 }
+/* CHA&I 클래스 제작 흐름: 신청 → 인터뷰 → 자료 전달 → 1강 샘플 → 제작 → 완료 */
+var CLS_FLOW = [
+  ['신청', '상담 폼에 강의 주제와 가진 자료를 알려 주세요', '강사님'],
+  ['인터뷰', '무엇을, 누구에게 가르칠지 정하고 커리큘럼을 잡아요', '함께'],
+  ['자료 전달', '대본 또는 전자책과 1분 목소리 샘플을 보내 주세요', '강사님'],
+  ['1강 샘플', '톤·화면·내용을 같이 검수하고 템플릿을 확정해요', '함께'],
+  ['제작', '나머지 강, 키트, 판매 페이지까지 만들어요', 'CHA&I'],
+  ['완료', '완성된 강의를 전달하고 판매를 시작해요', '강사님']
+];
+var CLS_PHASE = [['준비', 0, 3], ['확인', 3, 4], ['제작 · 완료', 4, 6]];
+function clsFlowMini(){
+  return '<a class="cfm" href="#cls-process" aria-label="강의 제작 순서 자세히 보기"><ol>' + CLS_FLOW.map(function(s, i){
+    return '<li' + (i === 3 ? ' class="ck"' : '') + '><i aria-hidden="true">' + (i + 1) + '</i><span>' + esc(s[0]) + '</span></li>';
+  }).join('') + '</ol></a>';
+}
+function clsFlow(){
+  return '<div class="cfl-ph" aria-hidden="true">' + CLS_PHASE.map(function(p){ return '<span style="grid-column:' + (p[1] + 1) + ' / ' + (p[2] + 1) + '"' + (p[0] === '확인' ? ' class="ck"' : '') + '>' + esc(p[0]) + '</span>'; }).join('') + '</div>' +
+    '<ol class="cfl">' + CLS_FLOW.map(function(s, i){
+      return '<li' + (i === 3 ? ' class="ck"' : '') + '><i aria-hidden="true">' + (i + 1) + '</i><div class="cfl-b"><b>' + esc(s[0]) + (i === 3 ? '<em>여기서 확정</em>' : '') + '</b><p>' + esc(s[1]) + '</p><span class="cfl-who">' + esc(s[2]) + '</span></div></li>';
+    }).join('') + '</ol>';
+}
+function clsCta(center){
+  return '<div class="cls-cta' + (center ? ' c' : '') + '"><div class="btns"><a class="btn btn-lime" href="#learn?t=make">강의 제작 신청하기 <span aria-hidden="true">→</span></a><a class="btn btn-line" href="#cls-samples">완성된 1강 보기</a></div>' +
+    '<p class="cls-cta-n">신청하면 인터뷰 일정부터 잡아요 · 비용은 인터뷰 뒤 견적으로 안내해요</p></div>';
+}
 function vClass(){
   var step = function(n, t, d){ return '<li><span>' + n + '</span><b class="ol">' + t + '</b><p class="ol">' + d + '</p></li>'; };
   return '<section class="section tight"><div class="wrap">' +
     '<p class="eyebrow">CHA&amp;I Class</p><h1 class="h1 one" style="font-size:clamp(34px,5vw,58px)">CHA&amp;I 클래스</h1>' +
     '<p class="h2 one" style="font-size:clamp(22px,2.8vw,32px);margin-top:14px">써 둔 대본과 전자책, 이제 강의로.</p>' +
     '<p class="lead ol" style="margin-top:14px">가진 대본·전자책·자료로, 촬영 없이 바로 판매할 강의를 만들어요.</p>' +
-    pathChips([['1','자료 보내기','대본·전자책','#cls-process'],['2','1강 샘플','확인','#cls-samples'],['3','전체 제작','판매 시작','#cls-process']]) +
-    '<div class="btns" style="margin-top:24px"><a class="btn btn-lime" href="#learn?t=make">강의 제작 상담</a><a class="btn btn-line" href="#cls-samples">완성된 1강 보기</a></div>' +
+    clsFlowMini() + clsCta() +
   '</div></section>' +
   '<section class="section tight" id="cls-samples"><div class="wrap">' +
     '<div class="sec-head"><div><p class="eyebrow">Made with CHA&amp;I</p><h2 class="h2 one">써 둔 내용이 강의가 된 1강</h2></div></div>' +
@@ -2694,40 +2779,33 @@ function vClass(){
     '<div class="cls-cases">' + CLS_GENRES.map(clsGenre).join('') + '</div>' +
   '</div></section>' +
   '<section class="section tight" id="cls-process"><div class="wrap">' +
-    '<div class="sec-head"><div><p class="eyebrow">Process</p><h2 class="h2 one">이렇게 만들어요</h2></div></div>' +
-    '<ol class="cls-steps">' +
-      step('01', '인터뷰', '무엇을, 누구에게 가르칠지 정해요') +
-      step('02', '기획·커리큘럼', '수강생이 얻을 결과부터 강 단위로') +
-      step('03', '대본', '강사님 말투로 쓰고 같이 고쳐요') +
-      step('04', '목소리 녹음', '녹음 방법을 안내하고 톤을 함께 맞춰요') +
-      step('05', '1강 샘플', '톤·화면·내용 검수 후 템플릿 확정') +
-      step('06', '전체 제작', '나머지 강, 키트, 판매 페이지까지') +
-    '</ol>' +
+    '<div class="sec-head"><div><p class="eyebrow">Process</p><h2 class="h2 one">이렇게 만들어요</h2></div><p class="lead">신청부터 완료까지 여섯 단계예요. 1강 샘플을 함께 확인한 뒤에 전체 제작에 들어가요.</p></div>' +
+    clsFlow() +
   '</div></section>' +
   '<section class="section tight"><div class="wrap">' +
     '<div class="sec-head"><div><p class="eyebrow">Why</p><h2 class="h2 one">보통의 강의 제작과 무엇이 다른가요</h2></div></div>' +
-    '<div class="cls-cmp"><div><p class="cls-cmp-h">보통의 외주 제작</p><ul><li class="ol">대본이 있어도 촬영부터 다시</li><li class="ol">스튜디오에서 카메라 앞에 서기</li><li class="ol">편마다 촬영·편집 비용</li><li class="ol">1시간 분량에 몇 주</li></ul></div>' +
-    '<div class="on"><p class="cls-cmp-h">CHA&amp;I 클래스</p><ul><li class="ol">가진 대본·전자책 그대로 시작</li><li class="ol">카메라 앞에 서지 않고 내 목소리로</li><li class="ol">1강 샘플로 톤·스타일 먼저 확정</li><li class="ol">판매 페이지·대표 이미지까지</li></ul></div></div>' +
+    '<div class="cls-cmp"><div><p class="cls-cmp-h">보통의 외주 제작</p><ul><li class="ol">대본이 있어도 촬영부터 다시</li><li class="ol">스튜디오에서 카메라 앞에 서기</li><li class="ol">스튜디오·촬영·편집으로 높은 제작비</li><li class="ol">다 만든 뒤에야 결과 확인</li><li class="ol">1시간 분량에 몇 주</li></ul></div>' +
+    '<div class="on"><p class="cls-cmp-h">CHA&amp;I 클래스</p><ul><li class="ol">가진 대본·전자책 그대로 시작</li><li class="ol">카메라 앞에 서지 않고 내 목소리로</li><li class="ol">촬영 없이 합리적인 제작비</li><li class="ol">1강 샘플로 톤·스타일 먼저 확정</li><li class="ol">판매 페이지·대표 이미지까지</li></ul></div></div>' +
   '</div></section>' +
   '<section class="section tight"><div class="wrap">' +
     '<div class="cls-fit"><div><p class="cls-cmp-h">이런 분께 맞아요</p><ul class="cls-for"><li class="ol">대본·전자책은 있는데 강의로 못 만든 분</li><li class="ol">당장 강의를 열어야 하는 분</li><li class="ol">카메라 앞이 어렵거나 촬영할 시간이 없는 분</li><li class="ol">사내 교육 과정을 빨리 만들어야 하는 담당자</li></ul></div>' +
-    '<div><p class="cls-cmp-h">이런 분께는 맞지 않아요</p><ul class="cls-for"><li class="ol">얼굴이 나오는 스튜디오 강의가 꼭 필요한 분</li><li class="ol">가르칠 내용이 아직 없는 분</li><li class="ol">1~2분 녹음도 직접 하기 어려운 분</li></ul></div></div>' +
+    '<div><p class="cls-cmp-h">이런 분께는 맞지 않아요</p><ul class="cls-for"><li class="ol">얼굴이 나오는 스튜디오 강의가 꼭 필요한 분</li><li class="ol">가르칠 내용이 아직 없는 분</li><li class="ol">1분 녹음도 직접 하기 어려운 분</li></ul></div></div>' +
   '</div></section>' +
   '<section class="section tight"><div class="wrap" style="max-width:880px">' +
     '<div class="sec-head"><div><p class="eyebrow">FAQ</p><h2 class="h2 one">자주 묻는 질문</h2></div></div>' +
     '<div class="faq">' + [
       ['얼굴이 나오지 않아도 되나요?', '네. 샘플 강의 세 편 모두 얼굴 촬영 없이 강사 본인 목소리와 화면으로 만들었어요. 얼굴이 나오길 원하시면 상담 때 말씀해 주세요.'],
-      ['목소리는 어떻게 준비하나요?', '1~2분 분량만 직접 녹음해서 보내 주시면 돼요. 강의 전체를 녹음하실 필요는 없어요. 휴대폰으로도 되고, 읽을 문장과 녹음 방법은 안내해 드려요. 받은 목소리는 본인 동의를 받아 그 강의를 만드는 데에만 써요.'],
+      ['목소리는 어떻게 준비하나요?', '1분 분량만 직접 녹음해서 보내 주시면 돼요. 강의 전체를 녹음하실 필요는 없어요. 휴대폰으로도 되고, 읽을 문장과 녹음 방법은 안내해 드려요. 받은 목소리는 본인 동의를 받아 그 강의를 만드는 데에만 써요.'],
       ['결과가 마음에 안 들면요?', '나머지 강을 만들기 전에 1강 샘플로 목소리 톤, 화면 스타일, 강의 내용을 같이 검수해요. 템플릿을 확정한 뒤에 전체 제작을 시작해요.'],
       ['강의는 누구 것인가요?', '강의와 대본은 강사님 것이에요. 원하는 플랫폼이나 회사 교육에 직접 쓰실 수 있어요. 자세한 조건은 상담 때 함께 정해요.'],
       ['비용과 기간은 어떻게 되나요?', '강의 분량과 이미 있는 자료에 따라 달라서, 상담 후 견적으로 안내해 드려요.'],
-      ['무엇을 준비하면 되나요?', '강의 대본이나 전자책, PPT 같은 자료와 1~2분 목소리 녹음이면 돼요. 자료가 정리돼 있을수록 더 빨라요.']
+      ['무엇을 준비하면 되나요?', '강의 대본이나 전자책, PPT 같은 자료와 1분 목소리 샘플이면 돼요. 자료가 정리돼 있을수록 더 빨라요.']
     ].map(function(q){ return '<details class="qa"><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>'; }).join('') + '</div>' +
   '</div></section>' +
   '<section class="section" style="text-align:center"><div class="wrap" style="max-width:720px">' +
     '<h2 class="h2 one">써 둔 내용, 이번엔 강의로.</h2>' +
-    '<p class="lead ol" style="margin-top:12px">대본이나 전자책을 보내 주세요. 1강 샘플부터 만들어 드려요.</p>' +
-    '<div class="btns" style="justify-content:center;margin-top:22px"><a class="btn btn-lime" href="#learn?t=make">강의 제작 상담</a></div>' +
+    '<p class="lead ol" style="margin-top:12px">대본 또는 전자책과 1분 목소리 샘플을 보내 주세요. 1강을 먼저 만들고, 전체 강의로 이어가요.</p>' +
+    clsCta(true) +
   '</div></section>';
 }
 function vOnline(){
@@ -3767,7 +3845,7 @@ function learnFields(t, cid){
     lfield('강의 주제', 'topic', {req:1, full:1, ph:'예: 신입 영업사원을 위한 첫 미팅 대화법', err:'강의 주제를 적어 주세요'}),
     lfield('수강 대상', 'target', {ph:'예: 입사 1년 차 직장인'}),
     lfield('희망 시기', 'when', {select:[['','선택해 주세요'],'한 달 안','2~3개월 안','시기는 아직 몰라요']}),
-    lfield('지금 준비된 것 (여러 개 선택)', 'ready', {full:1, chips:['강의 대본','전자책','자료·PPT','목차','예전 강의 녹화본','목소리 1~2분 녹음']}),
+    lfield('지금 준비된 것 (여러 개 선택)', 'ready', {full:1, chips:['강의 대본','전자책','자료·PPT','목차','예전 강의 녹화본','목소리 1분 샘플']}),
     lfield('하고 싶은 이야기', 'msg', {full:1, area:1, ph:'예: 회사 신입 교육용으로 5강 정도 생각하고 있어요'})
   ]).join('');
   if(t === 'course') return person.concat([
@@ -3931,6 +4009,39 @@ function animViz(){
   els.forEach(function(v){ v.setAttribute('data-obs','1'); io.observe(v); });
 }
 new MutationObserver(function(){ koFix(); animViz(); revealGrids(); pathify(app); }).observe(document.getElementById('app'), {childList:true});
+/* 상단 메뉴 메가 드롭다운: 마우스를 올리거나 키보드로 들어오면 펼치고, 헤더를 벗어나면 닫음 */
+(function(){
+  var hd = document.querySelector('.hd'), mega = document.getElementById('mega'); if(!hd || !mega) return;
+  var lis = [].slice.call(document.querySelectorAll('#gnb li[data-mm]')), timer = null, cur = '';
+  var wide = function(){ return window.matchMedia('(min-width:901px)').matches; };
+  function open(k){
+    if(!wide()) return; clearTimeout(timer);
+    if(cur === k && mega.classList.contains('open')) return;
+    cur = k;
+    [].forEach.call(mega.querySelectorAll('.mega-in'), function(p){ p.classList.toggle('on', p.getAttribute('data-mm-p') === k); });
+    lis.forEach(function(li){ var on = li.getAttribute('data-mm') === k; li.classList.toggle('mm-on', on); li.firstElementChild.setAttribute('aria-expanded', on ? 'true' : 'false'); });
+    mega.classList.remove('open'); void mega.offsetWidth; mega.classList.add('open'); mega.setAttribute('aria-hidden', 'false');
+  }
+  function close(){
+    cur = ''; mega.classList.remove('open'); mega.setAttribute('aria-hidden', 'true');
+    lis.forEach(function(li){ li.classList.remove('mm-on'); li.firstElementChild.setAttribute('aria-expanded', 'false'); });
+  }
+  function later(){ clearTimeout(timer); timer = setTimeout(close, 160); }
+  lis.forEach(function(li){
+    var k = li.getAttribute('data-mm');
+    li.addEventListener('mouseenter', function(){ open(k); });
+    li.firstElementChild.addEventListener('focus', function(){ open(k); });
+  });
+  hd.addEventListener('mouseleave', later);
+  mega.addEventListener('mouseenter', function(){ clearTimeout(timer); });
+  [].forEach.call(document.querySelectorAll('.hutil a, .hutil button, .logo'), function(el){ el.addEventListener('mouseenter', later); el.addEventListener('focus', close); });
+  hd.addEventListener('focusout', function(e){ if(!hd.contains(e.relatedTarget)) close(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && mega.classList.contains('open')){ var li = lis.filter(function(l){ return l.classList.contains('mm-on'); })[0]; close(); if(li) li.firstElementChild.focus({preventScroll:true}); } });
+  mega.addEventListener('click', function(e){ if(e.target.closest('a')) close(); });
+  document.getElementById('gnb').addEventListener('click', function(e){ if(e.target.closest('a')) close(); });
+  window.addEventListener('scroll', function(){ if(mega.classList.contains('open') && !hd.matches(':hover')) close(); }, {passive:true});
+})();
+
 renderBiz();
 authUI();
 if(HASH_MODE) window.addEventListener('hashchange', route);
