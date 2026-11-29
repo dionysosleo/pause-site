@@ -1442,8 +1442,8 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
 .lf-subs2 i{animation:lfHalf 8s infinite}@keyframes lfHalf{0%{opacity:0}3%,47%{opacity:1}50%,100%{opacity:0}}@media (prefers-reduced-motion:reduce){.lf-subs2 i{animation:none}}
 
 /* CHA&I 클래스 제작 흐름 (신청 → 완료) */
-.cfm{display:block;margin-top:26px;max-width:620px;text-decoration:none;color:inherit}
-.cfm ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.cfm{display:block;margin-top:26px;max-width:600px;text-decoration:none;color:inherit}
+.cfm ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .cfm li{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .cfm li::before{content:'';position:absolute;top:13px;left:50%;width:100%;height:2px;background:#D5DCD5}
 .cfm li:last-child::before{display:none}
@@ -1454,10 +1454,10 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
 .cls-cta{margin-top:28px}.cls-cta .btns{margin-top:0}
 .cls-cta.c{text-align:center}.cls-cta.c .btns{justify-content:center}
 .cls-cta-n{margin:12px 0 0;font-size:13.5px;color:#646C74}
-.cfl-ph{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 14px;margin-bottom:14px}
+.cfl-ph{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 14px;margin-bottom:14px}
 .cfl-ph span{text-align:center;font-size:12.5px;font-weight:700;color:#4A5460;background:#F4F6F3;border-radius:999px;padding:6px 10px}
 .cfl-ph span.ck{background:#667866;color:#fff}
-.cfl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.cfl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .cfl li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
 .cfl li::before{content:'';position:absolute;top:19px;left:50%;width:calc(100% + 14px);height:2px;background:#D5DCD5}
 .cfl li:last-child::before{display:none}
@@ -1494,6 +1494,56 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
 .gnb li.mm-on > a{color:var(--green)}
 @media (max-width:900px){.mega{display:none}}
 @media (prefers-reduced-motion:reduce){.mega,.mega.open{transition:none}.mega-c a{opacity:1;transform:none}.mega.open .mega-in.on .mega-c a{animation:none}}
+
+/* 읽을거리 허브 */
+.nchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.nchips button,.nchips a{font:inherit;font-size:14.5px;font-weight:700;padding:9px 16px;border-radius:999px;border:1.5px solid #E3E7E3;background:#fff;color:#26313D;cursor:pointer;text-decoration:none;transition:border-color .2s,background .2s,color .2s}
+.nchips button span{color:#8A9098;font-weight:600;margin-left:2px}
+.nchips button[aria-pressed="true"]{background:#26313D;border-color:#26313D;color:#fff}.nchips button[aria-pressed="true"] span{color:rgba(255,255,255,.7)}
+.nchips a{border-style:dashed}.nchips button:hover,.nchips a:hover{border-color:#667866}
+.nfeat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:#fff;border:1px solid rgba(38,49,61,.08);border-radius:24px;overflow:hidden;text-decoration:none;color:#26313D;transition:box-shadow .3s,border-color .3s}
+.nfeat:hover{border-color:#667866;box-shadow:0 18px 40px rgba(30,42,54,.08)}
+.nf-ph{position:relative;min-height:340px;background:#F1F3F1}.nf-ph .photo,.nf-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nf-b{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:12px}
+.nf-lab{margin:0;align-self:flex-start;font-size:12.5px;font-weight:800;color:#fff;background:#667866;border-radius:999px;padding:4px 11px}
+.nf-b h2{margin:0;font-size:clamp(22px,2.4vw,28px);line-height:1.35;letter-spacing:-.02em}
+.nf-l{margin:0;font-size:15.5px;line-height:1.7;color:#4A5460}
+.nf-sum{list-style:none;margin:4px 0 0;padding:14px 16px;background:#F4F6F2;border-radius:14px;display:grid;gap:8px}
+.nf-sum li{position:relative;padding-left:16px;font-size:14px;line-height:1.55;color:#26313D}
+.nf-sum li::before{content:'';position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#667866}
+.nf-go{margin-top:auto;font-weight:700;color:#667866}
+.nc-m{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:12.5px;color:#8A9098}
+.nc-m .nm-t{font-weight:800;color:#667866}
+.ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.ncard{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(38,49,61,.08);border-radius:20px;overflow:hidden;text-decoration:none;color:#26313D;transition:border-color .3s,box-shadow .3s}
+.ncard:hover{border-color:#667866;box-shadow:0 14px 30px rgba(30,42,54,.07)}
+.nc-ph{position:relative;aspect-ratio:16/10;background:#F1F3F1}.nc-ph .photo,.nc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nc-b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px}
+.nc-b h3{margin:0;font-size:18px;line-height:1.45;letter-spacing:-.02em}
+.nc-l{margin:0;font-size:14.5px;line-height:1.6;color:#4A5460;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nempty{margin:18px 0 0;color:#646C74}
+.nsrc{margin:12px 0 0;font-size:12px;color:#8A9098}
+.nres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.nres a{position:relative;display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid rgba(38,49,61,.1);border-radius:20px;padding:22px 22px 24px;text-decoration:none;color:#26313D;transition:border-color .3s,transform .3s}
+.nres a:hover{border-color:#667866;transform:translateY(-2px)}
+.nr-tag{align-self:flex-start;font-size:12px;font-weight:800;color:#4A5460;background:#F4F6F3;border-radius:999px;padding:4px 10px}
+.nres b{font-size:18px;letter-spacing:-.02em}.nres p{margin:0;font-size:14.5px;line-height:1.6;color:#4A5460;padding-right:24px}
+.nr-go{position:absolute;right:20px;bottom:20px;color:#667866;font-weight:700}
+.nprog{position:fixed;left:0;right:0;top:0;height:3px;z-index:60;pointer-events:none}.nprog i{display:block;height:100%;background:#667866;transform:scaleX(0);transform-origin:0 50%}
+.artc-bc{margin:0 0 14px;font-size:14px;color:#8A9098;display:flex;gap:8px;align-items:center}.artc-bc a{color:#667866;font-weight:700;text-decoration:none}
+.artc-m{margin:0 0 24px}
+.artc-sum{margin:0 0 26px;padding:20px 22px;background:#F4F6F2;border:1px solid #DDE3DC;border-radius:16px}
+.artc-sum p{margin:0 0 10px!important;font-size:14px!important;font-weight:800;color:#667866!important}
+.artc-sum ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15.5px;line-height:1.6;color:#26313D}
+.artc-toc{margin:0 0 30px;padding:16px 20px;border-left:3px solid #667866;background:#fff}
+.artc-toc p{margin:0 0 8px!important;font-size:13px!important;font-weight:800;color:#8A9098!important}
+.artc-toc ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}.artc-toc a{color:#26313D;text-decoration:none}.artc-toc a:hover{color:#667866;text-decoration:underline}
+.artc h2[id]{scroll-margin-top:90px}
+.artc-share{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 20px;border:1px solid rgba(38,49,61,.1);border-radius:16px;background:#fff}
+.artc-share b{font-size:15.5px}.artc-share p{margin:4px 0 0!important;font-size:14px!important;color:#646C74!important}
+.artc-next{margin-top:22px;padding:clamp(22px,3vw,32px);border-radius:20px;background:#F4F6F2}
+.artc-next h2{margin:6px 0 16px!important;font-size:clamp(20px,2.2vw,24px)!important}.artc-next .btns{margin-top:0}
+@media (max-width:900px){.nfeat{grid-template-columns:minmax(0,1fr)}.nf-ph{min-height:0;aspect-ratio:16/9}.ngrid,.nres{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -2085,10 +2135,10 @@ function route(){
   else if(h === 'my'){ page('my'); app.innerHTML = vMy(); bindMy(); }
   else if(h.indexOf('enroll') === 0){ page('my'); app.innerHTML = vEnroll(); bindEnroll(h.split('?')[1] || ''); }
   else if((m = h.match(/^p-(.+)$/)) && cById(m[1])){ page('my'); app.innerHTML = vPlay(m[1]); bindPlay(m[1]); }
-  else if(h === 'notes'){ page('day'); app.innerHTML = vNotes(); }
+  else if(h === 'notes'){ page('day'); app.innerHTML = vNotes(); bindNotes(); }
   else if(h === 'find'){ page('contact'); app.innerHTML = vFind(); bindFind(); }
   else if(h === 'season'){ page('workshop'); app.innerHTML = vSeason(); }
-  else if((m = h.match(/^n-(.+)$/)) && nById(m[1])){ page('day'); app.innerHTML = vNote(nById(m[1])); }
+  else if((m = h.match(/^n-(.+)$/)) && nById(m[1])){ page('day'); app.innerHTML = vNote(nById(m[1])); bindNote(); }
   else if(h.indexOf('review') === 0){ page('contact'); app.innerHTML = vReview(h.split('?')[1] || ''); bindReview(); }
   else if(h.indexOf('contact') === 0){ page('contact'); app.innerHTML = vContact(h.split('?')[1] || ''); bindContact(); }
   else { page(''); app.innerHTML = '<section class="section"><div class="wrap"><h1 class="h2">페이지를 찾을 수 없어요</h1><p class="lead" style="margin-top:12px"><a href="#home">홈으로 가기</a></p></div></section>'; }
@@ -2439,7 +2489,7 @@ function vWorkshop(){
   return '<section class="hero lite">' +
     '<div class="hero-copy"><p class="eyebrow">Workshops</p><h1 class="h1 one" style="font-size:clamp(30px,3.2vw,46px)">차 한 잔에 에이전트 하나</h1>' +
     '<p class="lead ol">듣고 끝나는 강의가 아니라, 각자 파트너 에이전트를 만들어 돌아가요.</p>' +
-    pathChips([['1','CHA&amp;I 살롱','시작','#w-evening'],['2','블렌드 · 브루','넓히기','#w-office'],['3','인퓨전','100명','#w-party']]) +
+    pathChips([['1','CHA&amp;I 살롱','시작','#w-evening'],['2','블렌드','반나절','#w-office'],['3','브루','하루','#w-outdoor'],['4','인퓨전','100명','#w-party']]) +
     '<div class="btns"><a class="btn btn-lime" href="#contact">CHA&amp;I 문의</a><a class="btn btn-line" href="#proposal">제안서 받기</a></div></div>' +
     ph('fWorkshop', 1600, '', true) +
   '</section>' +
@@ -2734,30 +2784,29 @@ function clsGenre(x){
     '<ul class="cls-got">' + x.got.map(function(g){ return '<li><b class="ol">' + esc(g[0]) + '</b><span class="ol">' + esc(g[1]) + '</span></li>'; }).join('') + '</ul>' +
   '</div></div>';
 }
-/* CHA&I 클래스 제작 흐름: 신청 → 인터뷰 → 자료 전달 → 1강 샘플 → 제작 → 완료 */
+/* CHA&I 클래스 제작 흐름: 주제·대본 → 목소리 톤 → 강의 이미지 → 1강 동영상 초안 → 전체 제작 */
 var CLS_FLOW = [
-  ['신청', '상담 폼에 강의 주제와 가진 자료를 알려 주세요', '강사님'],
-  ['인터뷰', '무엇을, 누구에게 가르칠지 정하고 커리큘럼을 잡아요', '함께'],
-  ['자료 전달', '대본 또는 전자책과 1분 목소리 샘플을 보내 주세요', '강사님'],
-  ['1강 샘플', '톤·화면·내용을 같이 검수하고 템플릿을 확정해요', '함께'],
-  ['제작', '나머지 강, 키트, 판매 페이지까지 만들어요', 'CHA&I'],
-  ['완료', '완성된 강의를 전달하고 판매를 시작해요', '강사님']
+  ['주제·대본 확정', '무엇을 가르칠지 정하고, 가진 대본·전자책으로 강의 대본을 확정해요', '함께', '주제·대본'],
+  ['목소리 톤 확정', '1분 목소리 샘플로 강의에 쓸 목소리 톤을 맞춰요', '함께', '목소리 톤'],
+  ['강의 이미지 확정', '강의 화면 스타일과 대표 이미지를 정해요', '함께', '강의 이미지'],
+  ['1강 동영상 초안 확정', '1강을 동영상으로 먼저 만들어 톤·화면·내용을 같이 검수해요', '함께', '1강 초안'],
+  ['전체 강의 제작', '확정한 1강을 기준으로 나머지 강, 키트, 판매 페이지까지 만들어요', 'CHA&I', '전체 제작']
 ];
-var CLS_PHASE = [['준비', 0, 3], ['확인', 3, 4], ['제작 · 완료', 4, 6]];
+var CLS_PHASE = [['하나씩 확정', 0, 3], ['1강 확인', 3, 4], ['전체 제작', 4, 5]];
 function clsFlowMini(){
   return '<a class="cfm" href="#cls-process" aria-label="강의 제작 순서 자세히 보기"><ol>' + CLS_FLOW.map(function(s, i){
-    return '<li' + (i === 3 ? ' class="ck"' : '') + '><i aria-hidden="true">' + (i + 1) + '</i><span>' + esc(s[0]) + '</span></li>';
+    return '<li' + (i === 3 ? ' class="ck"' : '') + '><i aria-hidden="true">' + (i + 1) + '</i><span>' + esc(s[3]) + '</span></li>';
   }).join('') + '</ol></a>';
 }
 function clsFlow(){
-  return '<div class="cfl-ph" aria-hidden="true">' + CLS_PHASE.map(function(p){ return '<span style="grid-column:' + (p[1] + 1) + ' / ' + (p[2] + 1) + '"' + (p[0] === '확인' ? ' class="ck"' : '') + '>' + esc(p[0]) + '</span>'; }).join('') + '</div>' +
+  return '<div class="cfl-ph" aria-hidden="true">' + CLS_PHASE.map(function(p){ return '<span style="grid-column:' + (p[1] + 1) + ' / ' + (p[2] + 1) + '"' + (p[0] === '1강 확인' ? ' class="ck"' : '') + '>' + esc(p[0]) + '</span>'; }).join('') + '</div>' +
     '<ol class="cfl">' + CLS_FLOW.map(function(s, i){
       return '<li' + (i === 3 ? ' class="ck"' : '') + '><i aria-hidden="true">' + (i + 1) + '</i><div class="cfl-b"><b>' + esc(s[0]) + (i === 3 ? '<em>여기서 확정</em>' : '') + '</b><p>' + esc(s[1]) + '</p><span class="cfl-who">' + esc(s[2]) + '</span></div></li>';
     }).join('') + '</ol>';
 }
 function clsCta(center){
   return '<div class="cls-cta' + (center ? ' c' : '') + '"><div class="btns"><a class="btn btn-lime" href="#learn?t=make">강의 제작 신청하기 <span aria-hidden="true">→</span></a><a class="btn btn-line" href="#cls-samples">완성된 1강 보기</a></div>' +
-    '<p class="cls-cta-n">신청하면 인터뷰 일정부터 잡아요 · 비용은 인터뷰 뒤 견적으로 안내해요</p></div>';
+    '<p class="cls-cta-n">신청하면 주제·대본부터 함께 정해요 · 비용은 상담 뒤 견적으로 안내해요</p></div>';
 }
 function vClass(){
   var step = function(n, t, d){ return '<li><span>' + n + '</span><b class="ol">' + t + '</b><p class="ol">' + d + '</p></li>'; };
@@ -2779,7 +2828,7 @@ function vClass(){
     '<div class="cls-cases">' + CLS_GENRES.map(clsGenre).join('') + '</div>' +
   '</div></section>' +
   '<section class="section tight" id="cls-process"><div class="wrap">' +
-    '<div class="sec-head"><div><p class="eyebrow">Process</p><h2 class="h2 one">이렇게 만들어요</h2></div><p class="lead">신청부터 완료까지 여섯 단계예요. 1강 샘플을 함께 확인한 뒤에 전체 제작에 들어가요.</p></div>' +
+    '<div class="sec-head"><div><p class="eyebrow">Process</p><h2 class="h2 one">이렇게 만들어요</h2></div><p class="lead">다섯 단계로 하나씩 확정하며 만들어요. 1강 동영상 초안을 함께 확인한 뒤에 전체 제작에 들어가요.</p></div>' +
     clsFlow() +
   '</div></section>' +
   '<section class="section tight"><div class="wrap">' +
@@ -3076,7 +3125,7 @@ function bindBrief(){
 var LEAD_CONFIG = { endpoint: 'https://script.google.com/macros/s/AKfycbznjt7abxus2cE7sAse9CBHc6JzKfrYzUArrwLGUFwMfaYk4YkSanxEbp8voRDcYoaPbA/exec', proposalUrl: '' };
 /* ===== 읽을거리: 기업 교육 담당자를 위한 짧은 글. 숫자는 출처 원문 그대로 (chaand-ops/docs/design-notes-sources.md) ===== */
 var ARTICLES = [
-  {id:'after-training', date:'2026. 11. 28.', photo:'fTable', title:'AI 교육은 왜 끝나고 나면 사라질까', lead:'교육 날의 열기가 다음 주 업무로 이어지지 않는 이유와, 담당자가 미리 넣어 둘 수 있는 세 가지 장치를 정리했어요.',
+  {id:'after-training', topic:'교육 설계', sum:['교육에서 배운 것 가운데 업무로 옮겨지는 비율은 30%에 못 미쳐요 (ATD)','그날 손에 남는 결과물과 같은 테이블의 리더가 다음 주 사용을 바꿔요','다음 날·2주·30일·90일, 끝난 뒤의 날짜를 계약할 때 함께 정해 두세요'], date:'2026. 11. 28.', photo:'fTable', title:'AI 교육은 왜 끝나고 나면 사라질까', lead:'교육 날의 열기가 다음 주 업무로 이어지지 않는 이유와, 담당자가 미리 넣어 둘 수 있는 세 가지 장치를 정리했어요.',
    body:[
      ['p','교육이 끝난 다음 주, 배운 것을 실제 일에 쓰는 사람은 생각보다 적어요. 미국 인재개발협회(ATD)는 교육에서 배운 것 가운데 업무에 실제로 옮겨지는 비율이 30%에 못 미친다고 정리해요. AI 교육도 다르지 않아요. MIT의 2025년 보고서는 기업의 생성형 AI 시도 대부분이 측정할 수 있는 성과로 이어지지 못했고, 그 원인으로 도구보다 배움의 격차를 꼽았어요.'],
      ['h','1. 교육 날 손에 남는 것을 정해 두세요'],
@@ -3088,7 +3137,7 @@ var ARTICLES = [
      ['p','CHA&I 워크샵은 이 세 가지를 기본으로 넣어 두었어요. 1인 1에이전트를 그날 완성하고, 다음 날 1쪽 리포트와 2주 약속 카드, 30일·90일 점검으로 이어 가요.']
    ],
    src:[['ATD, Practical Learning Transfer Techniques','https://www.td.org/insights/practical-learning-transfer-techniques-to-bridge-learning-to-performance'],['MIT NANDA, The GenAI Divide (2025)',''],['BCG, AI at Work 2025','']]},
-  {id:'checklist', date:'2026. 11. 28.', photo:'fWorkshop', title:'AI 워크샵을 고를 때 담당자가 확인할 다섯 가지', lead:'제안서 몇 장을 나란히 놓고 고를 때, 프로그램 이름보다 먼저 물어보면 좋은 질문들이에요.',
+  {id:'checklist', topic:'워크샵 고르기', sum:['업무에 AI를 쓰는 직장인은 56%, 능숙하게 쓰는 사람은 13.6%예요 (대한상공회의소)','실습 재료가 실제 업무인지, 손을 쓰는 시간이 충분한지부터 보세요','보안 확인 절차와 끝난 뒤의 일정이 제안서에 적혀 있는지 확인하세요'], date:'2026. 11. 28.', photo:'fWorkshop', title:'AI 워크샵을 고를 때 담당자가 확인할 다섯 가지', lead:'제안서 몇 장을 나란히 놓고 고를 때, 프로그램 이름보다 먼저 물어보면 좋은 질문들이에요.',
    body:[
      ['p','대한상공회의소 조사에서 업무에 생성형 AI를 쓴다는 직장인은 56%였지만, 능숙하게 쓴다는 사람은 13.6%에 그쳤어요. 많이들 써 보긴 했지만 일을 바꿀 만큼 쓰지는 못하고 있다는 뜻이에요. 워크샵을 고를 때는 이 간격을 좁혀 주는지를 봐야 해요.'],
      ['h','1. 실습 재료가 우리 회사의 실제 업무인가요?'],
@@ -3131,21 +3180,68 @@ document.addEventListener('submit', function(e){
     openDialog('<h2>구독이 잠시 안 되고 있어요</h2><p style="margin:0">' + mailTarget() + '로 “한 잔 레터 구독”이라고 보내 주시면 챙겨 둘게요.</p><button type="button" class="btn btn-line" data-close>닫기</button>');
   });
 }, true);
+/* ===== 읽을거리: 토스피드(이 주의 콘텐츠·주제 키워드·시리즈) · 삼쩜삼(핵심 요약·읽는 시간) · 플렉스(데이터 인사이트·끝의 다음 걸음) 벤치마킹 ===== */
+var NOTE_RES = [
+  ['결재용 한 장 요약', '결재권자에게 바로 올릴 수 있게 워크샵을 한 장에 담았어요', '#brief', '한 장'],
+  ['기업 제안서 받기', '구성·진행표·강사 소개가 담긴 제안서를 메일로 받아요', '#proposal', 'PDF'],
+  ['2분 만에 워크샵 찾기', '질문 다섯 개로 우리 팀에 맞는 워크샵을 골라요', '#find', '2분']
+];
+function nRead(n){ var c = 0; n.body.forEach(function(b){ c += b[1].length; }); return Math.max(1, Math.round(c / 500)); }
+function nMeta(n){ return '<span class="nm-t">' + esc(n.topic || '읽을거리') + '</span><span>' + esc(n.date) + '</span><span>' + nRead(n) + '분 읽기</span>'; }
+function nCard(n){ return '<a class="ncard" href="#n-' + n.id + '" data-topic="' + esc(n.topic || '') + '"><div class="nc-ph">' + ph(n.photo, 900) + '</div><div class="nc-b"><p class="nc-m">' + nMeta(n) + '</p><h3 class="ol">' + esc(n.title) + '</h3><p class="nc-l">' + esc(n.lead) + '</p></div></a>'; }
 function vNotes(){
-  return '<section class="section"><div class="wrap">' +
+  var topics = []; ARTICLES.forEach(function(n){ if(n.topic && topics.indexOf(n.topic) < 0) topics.push(n.topic); });
+  var top = ARTICLES[0], rest = ARTICLES.slice(1);
+  return '<section class="section tight nhub"><div class="wrap">' +
     '<div class="sec-head"><div><p class="eyebrow">Notes</p><h1 class="h2 one">읽을거리</h1></div><p class="lead">기업 교육 담당자를 위해 짧게 정리한 글이에요. 숫자는 출처 원문 그대로 옮겨요.</p></div>' +
-    '<div class="wlist nlist">' + ARTICLES.map(function(n){ return '<a class="wcard2" href="#n-' + n.id + '"><div class="wc-ph">' + ph(n.photo, 900) + '</div><div class="wc-body"><p class="wc-cat">' + esc(n.date) + '</p><h2 class="wc-title">' + esc(n.title) + '</h2><p class="nl-lead">' + esc(n.lead) + '</p></div></a>'; }).join('') + '</div>' +
+    '<div class="nchips" role="group" aria-label="주제"><button type="button" aria-pressed="true" data-t="">전체 <span>' + ARTICLES.length + '</span></button>' + topics.map(function(x){ return '<button type="button" aria-pressed="false" data-t="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '<a href="#nh-data">숫자로 보기</a></div>' +
+    '<a class="nfeat" href="#n-' + top.id + '" data-topic="' + esc(top.topic || '') + '"><div class="nf-ph">' + ph(top.photo, 1400) + '</div><div class="nf-b"><p class="nf-lab">이번 주의 글</p><h2 class="ol">' + esc(top.title) + '</h2><p class="nf-l">' + esc(top.lead) + '</p>' +
+      (top.sum ? '<ul class="nf-sum">' + top.sum.map(function(s){ return '<li class="ol">' + esc(s) + '</li>'; }).join('') + '</ul>' : '') +
+      '<p class="nc-m">' + nMeta(top) + '</p><span class="nf-go">읽어 보기 <span aria-hidden="true">→</span></span></div></a>' +
+    '<div class="ngrid" id="ngrid">' + rest.map(nCard).join('') + '</div>' +
+    '<p class="nempty" id="nEmpty" hidden>이 주제의 글을 준비하고 있어요.</p>' +
+  '</div></section>' +
+  '<section class="section tight paper" id="nh-data"><div class="wrap">' +
+    '<div class="sec-head"><div><p class="eyebrow">Series · 숫자로 보기</p><h2 class="h2 one">숫자로 보는 AI 교육</h2></div><p class="lead">국내외 조사에서 담당자가 알아 두면 좋은 숫자 다섯 개를 골랐어요.</p></div>' +
+    '<div class="notes">' + NOTES.map(function(x){ return '<article class="note"><span class="nn">' + x.n + '</span><h3 class="ol">' + esc(x.h) + '</h3>' + viz(x.v) + '<p class="nf ol">' + esc(x.c) + '</p><p class="nd"><span class="ol">' + esc(x.d) + '</span></p><p class="nsrc">출처 · ' + esc(x.src) + '</p></article>'; }).join('') + '</div>' +
+  '</div></section>' +
+  '<section class="section tight"><div class="wrap">' +
+    '<div class="sec-head"><div><p class="eyebrow">Toolkit</p><h2 class="h2 one">바로 쓰는 자료</h2></div><p class="lead">읽고 나서 바로 다음 걸음을 뗄 수 있게 준비했어요.</p></div>' +
+    '<div class="nres">' + NOTE_RES.map(function(r){ return '<a href="' + r[2] + '"><span class="nr-tag">' + esc(r[3]) + '</span><b class="ol">' + esc(r[0]) + '</b><p class="ol">' + esc(r[1]) + '</p><span class="nr-go" aria-hidden="true">→</span></a>'; }).join('') + '</div>' +
   '</div></section>' + newsBox();
 }
+function bindNotes(){
+  var bs = $$('.nchips button'), cards = $$('.nhub [data-topic]'), empty = $('#nEmpty');
+  bs.forEach(function(b){ b.addEventListener('click', function(){
+    var t = b.getAttribute('data-t'), shown = 0;
+    bs.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    cards.forEach(function(c){ var on = !t || c.getAttribute('data-topic') === t; c.hidden = !on; if(on) shown++; });
+    if(empty) empty.hidden = shown > 0;
+  }); });
+}
 function vNote(n){
-  return '<article class="section artc"><div class="wrap" style="max-width:720px">' +
-    '<p class="muted" style="margin:0 0 14px;font-size:14px"><a href="#notes">읽을거리</a> · ' + esc(n.date) + '</p>' +
-    '<h1 class="h1" style="font-size:clamp(28px,4vw,42px)">' + esc(n.title) + '</h1><p class="lead" style="margin:14px 0 26px">' + esc(n.lead) + '</p>' +
+  var k = 0, toc = n.body.filter(function(b){ return b[0] === 'h'; });
+  var others = ARTICLES.filter(function(x){ return x.id !== n.id; }).slice(0, 2);
+  return '<div class="nprog" aria-hidden="true"><i id="nProg"></i></div>' +
+  '<article class="section artc"><div class="wrap" style="max-width:720px">' +
+    '<p class="artc-bc"><a href="#notes">읽을거리</a><span aria-hidden="true">›</span>' + esc(n.topic || '') + '</p>' +
+    '<h1 class="h1" style="font-size:clamp(28px,4vw,42px)">' + esc(n.title) + '</h1><p class="lead" style="margin:14px 0 14px">' + esc(n.lead) + '</p>' +
+    '<p class="nc-m artc-m">' + nMeta(n) + '<span>CHA&amp;I 에디터</span></p>' +
     '<div class="artc-ph">' + ph(n.photo, 1600, '', true) + '</div>' +
-    n.body.map(function(b){ return b[0] === 'h' ? '<h2>' + esc(b[1]) + '</h2>' : '<p>' + esc(b[1]) + '</p>'; }).join('') +
+    (n.sum ? '<aside class="artc-sum"><p>핵심 요약</p><ol>' + n.sum.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></aside>' : '') +
+    (toc.length > 2 ? '<nav class="artc-toc" aria-label="목차"><p>목차</p><ol>' + toc.map(function(b, i){ return '<li><a href="#sec-' + (i + 1) + '">' + esc(b[1].replace(/^\d+\.\s*/, '')) + '</a></li>'; }).join('') + '</ol></nav>' : '') +
+    n.body.map(function(b){ return b[0] === 'h' ? '<h2 id="sec-' + (++k) + '" tabindex="-1">' + esc(b[1]) + '</h2>' : '<p>' + esc(b[1]) + '</p>'; }).join('') +
     '<aside class="artc-src"><h2>출처</h2><ul>' + n.src.map(function(x){ return '<li>' + (x[1] ? '<a href="' + x[1] + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>' : esc(x[0])) + '</li>'; }).join('') + '</ul></aside>' +
-    '<div class="btns" style="margin-top:30px"><a class="btn btn-lime" href="#workshop">워크샵 보기</a><a class="btn btn-line" href="#notes">다른 글 보기</a></div>' +
-  '</div></article>' + newsBox();
+    '<div class="artc-share"><div><b>결재권자·팀에 보내 보세요</b><p>링크 하나로 이 글을 그대로 전할 수 있어요.</p></div><button class="btn btn-line btn-sm" type="button" id="nCopy">링크 복사</button></div>' +
+    '<div class="artc-next"><p class="eyebrow">Next step</p><h2 class="ol">읽은 내용을 우리 팀에 맞춰 보고 싶다면</h2><div class="btns"><a class="btn btn-lime" href="#find">2분 만에 워크샵 찾기</a><a class="btn btn-line" href="#brief">한 장 요약 보기</a></div></div>' +
+  '</div></article>' +
+  (others.length ? '<section class="section tight"><div class="wrap" style="max-width:1040px"><div class="sec-head"><div><p class="eyebrow">More</p><h2 class="h2 one">함께 읽으면 좋은 글</h2></div></div><div class="ngrid">' + others.map(nCard).join('') + '</div></div></section>' : '') + newsBox();
+}
+function bindNote(){
+  var bar = $('#nProg'), art = $('.artc');
+  var upd = function(){ if(!bar || !document.body.contains(bar)){ window.removeEventListener('scroll', upd); return; } var r = art.getBoundingClientRect(), h = r.height - window.innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, Math.max(0, -r.top / h)) : 1) + ')'; };
+  window.addEventListener('scroll', upd, {passive:true}); upd();
+  var c = $('#nCopy'); if(c) c.addEventListener('click', function(){ var u = location.href; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function(){ toast('링크를 복사했어요'); }).catch(function(){ window.prompt('이 링크를 복사해 주세요', u); }); });
 }
 /* ===== 후기 남기기 (워크샵 끝에 QR로 열기: /review?w=evening) — 비공개 저장, 관리자가 확인 후 공개 ===== */
 function vReview(q){
