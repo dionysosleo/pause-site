@@ -1569,7 +1569,7 @@ var W = [
    make:['One shared work agent per table','Table demos and a collection of your company’s use cases','A department promise for the next 90 days'],
    opt:'Assistant facilitators join to match your headcount. We send a results report the next day.',
    tl:[['13:00','Welcome tea','Pick today’s tea at the tea bar and receive your first cup (Bayu)',1],['13:20','Opening','Watch an agent finish a task in the three minutes tea takes to brew (Simon)'],['13:50','Form tables','Sit in tables of six and choose one task to hand over'],['14:20','Build table agents','Facilitators move between tables to build and fix with you (Leo)'],['15:30','Tea break','Rest with a cup of seasonal tea',1],['15:50','Table demos','Each table introduces its agent in three minutes'],['16:40','Last cup','Share a last cup and write one line on what to hand over next',1],['17:00','End','Results report delivered the next day']]},
-  {id:'private', kind:'Private · executives', hours:'Choose: half day (4–5 h) · overnight retreat · three 1:1 sessions', badge:'Private · executives', quote:true, title:'CHA&I First Flush — The Leader’s First Cup', sub:'A closed tea table for CEOs and executives only. Instead of watching someone else’s demo, each leader builds their own agent from their own work, and over four cups of tea the group sets the company’s AI principles together. Who attended and what was said stays in the room',
+  {id:'private', kind:'Private · executives', hours:'Choose: half day (4–5 h) · overnight retreat · three 1:1 sessions', badge:'Private · executives', quote:true, title:'CHA&I First Class — The Leader’s First Cup', sub:'A closed tea table for CEOs and executives only. Instead of watching someone else’s demo, each leader builds their own agent from their own work, and over four cups of tea the group sets the company’s AI principles together. Who attended and what was said stays in the room',
    photos:['fTable','teapot','fLounge'], more:['fSetting','teaPour','fSweets','teaCup'], who:['lee','han','jun'], size:'4–12 people · CEOs and executives', place:'Your executive meeting room, a hanok or a private tea room — we can arrange the venue', tools:'One agent per person, set up in advance from a short interview · one facilitator for every two or three leaders',
    fit:'When leaders need to try AI themselves before deciding on a company-wide rollout, to open an executive offsite or strategy meeting, or for board, advisory and investor gatherings',
    make:['Your own assistant agent built from your work (report summaries, approval briefings or schedule prep)','A list of your tasks to hand to AI over the next 90 days','A one-page set of company AI principles — where to use it, where not to, and who checks','One first assignment to pass down to your teams'],
@@ -1713,7 +1713,7 @@ var ACT = {
 };
 
 var FAQ_CORP = [
-  ['What’s the minimum group size?','Workshops start at 10 people. For 10–30, choose CHA&I Blend; for 20–40, CHA&I Salon or CHA&I Brew; for 40–100, CHA&I Infusion; for more, see the guide by group size below. During hands-on time, each facilitator looks after 15 people or fewer. Below the minimum, we quote at the minimum. For CEOs and executives only, we quote the private “CHA&I First Flush” separately.'],
+  ['What’s the minimum group size?','Workshops start at 10 people. For 10–30, choose CHA&I Blend; for 20–40, CHA&I Salon or CHA&I Brew; for 40–100, CHA&I Infusion; for more, see the guide by group size below. During hands-on time, each facilitator looks after 15 people or fewer. Below the minimum, we quote at the minimum. For CEOs and executives only, we quote the private “CHA&I First Class” separately.'],
   ['Is it okay if we’ve never used AI?','Yes. A pre-session video three days before levels the starting line, and on the day you can ask questions 1:1 at every table.'],
   ['External AI access is blocked at our company.','Three days before, we check access with your security officer. If it’s blocked, we run the session with training accounts and public material.'],
   ['What happens to the agents after the workshop?','We provide the setup and usage guide as documents. Everyone can move their agent to their own account or company tools and keep using it, and we check in together at 30 and 90 days.'],
@@ -1730,7 +1730,7 @@ var FAQ_CORP = [
   ['Will our internal data leave the company?','Hands-on work can use sample documents shaped like your real ones instead of confidential files. We decide which AI service to use together with your security contact 3 days before.']
 ];
 var SIZES = [
-  ['Execs 4–12','CHA&I First Flush · Private','Half day / overnight / three 1:1s','One agent each, 1:1 facilitation · custom quote'],
+  ['Execs 4–12','CHA&I First Class · Private','Half day / overnight / three 1:1s','One agent each, 1:1 facilitation · custom quote'],
   ['10–40 people','CHA&I Salon · CHA&I Blend · CHA&I Brew','4 hours / 6 hours / 8 hours','One each + a team agent'],
   ['40–100 people','CHA&I Infusion · AI Tea Lounge','4 hours / 2 hours','Agent per table / 5-minute try-out'],
   ['100–400 people','Companion AI × tea talk + representatives’ workshop','60–90 minutes','Live demo for all, hands-on practice for 20–30 representatives']
@@ -1740,7 +1740,7 @@ var PROGS = [
   ['CHA&I Blend','10–30 people · 6 hours','A half day for teams blending AI into their work'],
   ['CHA&I Brew','20–40 people · 8 hours','Year-end or quarterly team workshop. A full day, brewed strong, to finish one team project'],
   ['CHA&I Infusion','40–100 people · 4 hours','A whole department in one room. Tables of six each build and demo one agent'],
-  ['CHA&I First Flush · Private','4–12 people · CEOs and executives','A closed tea table for CEOs and executives. One agent each, prepared from a pre-interview, and the company’s AI principles set together. Custom quote'],
+  ['CHA&I First Class · Private','4–12 people · CEOs and executives','A closed tea table for CEOs and executives. One agent each, prepared from a pre-interview, and the company’s AI principles set together. Custom quote'],
   ['AI Tea Lounge','20–100 people · 2 hours','Conferences and town halls. A tea bar and a 5-minute “name your agent” experience'],
   ['Companion AI × Tea Talk','30–400 people · 60–90 minutes','Company-wide events. Stories of tea and a talk on companion AI'],
   ['Four-season program','20–30 people · quarterly','An annual program. Each season, check in on your agents and add one more task']
@@ -1869,7 +1869,7 @@ function vSeason(){
   buySteps() + newsBox();
 }
 /* 인원별 고르기: 상품 카드 + 인원 선택 (R8) */
-var PCARD = [['CHA&I Salon','4 hours','20–30 people','Four teas, one partner agent','#w-evening'],['CHA&I Blend','6 hours','10–30 people','For teams that can’t clear a full day','#w-office'],['CHA&I Brew','8 hours','20–40 people','Finish one team project','#w-outdoor'],['AI Tea Lounge','2 hours','20–100 people','5-min conference experience','#contact'],['Tea talk','60–90 minutes','30–400 people','Company events, tea and AI','#contact'],['Four-season program','Quarterly','20–30 people','Seasonal agent check-ins','#program'],['CHA&I First Flush','4–5 hours','4–12 · executives','Execs only · custom quote','#w-private'],['CHA&I Infusion','4 hours','40–100 people','Tables of 6, one agent each','#w-party']];
+var PCARD = [['CHA&I Salon','4 hours','20–30 people','Four teas, one partner agent','#w-evening'],['CHA&I Blend','6 hours','10–30 people','For teams that can’t clear a full day','#w-office'],['CHA&I Brew','8 hours','20–40 people','Finish one team project','#w-outdoor'],['AI Tea Lounge','2 hours','20–100 people','5-min conference experience','#contact'],['Tea talk','60–90 minutes','30–400 people','Company events, tea and AI','#contact'],['Four-season program','Quarterly','20–30 people','Seasonal agent check-ins','#program'],['CHA&I First Class','4–5 hours','4–12 · executives','Execs only · custom quote','#w-private'],['CHA&I Infusion','4 hours','40–100 people','Tables of 6, one agent each','#w-party']];
 var PSIZE = [['Execs 4–12','Private',[6]],['10–40 people','One each + a team agent',[0,1,2]],['40–100 people','Agent per table · 5-minute try-out',[7,3]],['100–400 people','Demo · reps practice',[4,3]]];
 function sizeSection(full){
   var on = PSIZE[1][2];
@@ -2303,7 +2303,7 @@ function vHome(){
   '<section class="section"><div class="wrap split">' +
     '<div style="display:flex;flex-direction:column;gap:18px">' +
       '<p class="eyebrow">For HR</p><h2 class="h2 one" style="font-size:clamp(24px,2.4vw,32px)">Salon, half-day, full-day, and executive private</h2>' +
-      '<p class="lead">There are five workshops. Start with CHA&amp;I Salon (4 hours); when one team reworks the same task, CHA&amp;I Blend (half day, 6 hours); to finish a team project, CHA&amp;I Brew (full day, 8 hours); for 40–100 people in one room, CHA&amp;I Infusion (4 hours); and for CEOs and executives only, CHA&amp;I First Flush. Any of them can continue with a 90-day follow-up.</p>' +
+      '<p class="lead">There are five workshops. Start with CHA&amp;I Salon (4 hours); when one team reworks the same task, CHA&amp;I Blend (half day, 6 hours); to finish a team project, CHA&amp;I Brew (full day, 8 hours); for 40–100 people in one room, CHA&amp;I Infusion (4 hours); and for CEOs and executives only, CHA&amp;I First Class. Any of them can continue with a 90-day follow-up.</p>' +
       '<div class="btns"><a class="btn btn-lime" href="#workshop">Compare workshops</a><a class="btn btn-line" href="#class">See CHA&amp;I Class</a></div>' +
     '</div>' + ph('laptops', 1200) +
   '</div></section>';
@@ -2382,7 +2382,7 @@ var PLANS = {
   office:{tag:'Half day', name:'CHA&I Blend', big:'6 hours', sub:'13:00~19:00', best:'To change team work', f:['10–30 people','Your office','Tea breaks + a closing cup','A team work agent']},
   outdoor:{tag:'Full day', name:'CHA&I Brew', big:'8 hours', sub:'09:30~17:30', best:'To finish a team project', f:['20–40 people','Your or outside venue','Morning tea + afternoon tea','One team project finished']},
   party:{tag:'Large group', name:'CHA&I Infusion', big:'4 hours', sub:'13:00~17:00', best:'A whole department at once', f:['40–100 people · tables of 6','Your auditorium or outside venue','Welcome tea + tea break','Agent per table']},
-  private:{tag:'Private', name:'CHA&I First Flush', big:'4–5 hours', sub:'Half day · retreat · 1:1', best:'Executives only', f:['4–12 · executives','Exec room · hanok · tea room','One agent each · 1:1 help','Confidential · custom quote']},
+  private:{tag:'Private', name:'CHA&I First Class', big:'4–5 hours', sub:'Half day · retreat · 1:1', best:'Executives only', f:['4–12 · executives','Exec room · hanok · tea room','One agent each · 1:1 help','Confidential · custom quote']},
 };
 function planCards(){
   return '<div class="plans">' + W.map(function(w){ var p = PLANS[w.id]; if(!p) return ''; var hi = p.tag === 'Signature';
