@@ -13,6 +13,7 @@ const BK = require('../_backup.js');
 const PGA = require('../_pg');
 const PRICE = require('../_price.js');
 const BR = require('../_brief.js');
+const NEWS = require('../_news.js');
 /* 상품 분야: 카탈로그 환불 기준 문구로 나눔 */
 const catOf = id => { const r = String((CATALOG[id] || {}).refund || ''); return /기업/.test(r) ? 'biz' : /살롱|원데이/.test(r) ? 'salon' : /기수|라이브|정기/.test(r) ? 'cohort' : /VOD/.test(r) ? 'vod' : 'etc'; };
 
@@ -54,19 +55,19 @@ async function notifyOpen(courseId) {
 }
 
 /* 권한: 'all' 이면 전부. 화면·작업마다 필요한 권한 */
-const PERM_READ = { voices: 'courses', brief: 'dash', funnel: 'dash', dashboard: 'dash', orders: 'orders', orders_csv: 'orders', members: 'members', member: 'members', companies: 'companies', company: 'companies', courses: 'courses', shipments: 'ship', logs: 'logs', leads: 'leads', coupons: 'coupons', admins: 'admins', backups: 'admins', launch: 'admins', kits: 'courses' };
+const PERM_READ = { voices: 'courses', brief: 'dash', funnel: 'dash', dashboard: 'dash', orders: 'orders', orders_csv: 'orders', members: 'members', member: 'members', companies: 'companies', company: 'companies', courses: 'courses', shipments: 'ship', logs: 'logs', leads: 'leads', coupons: 'coupons', admins: 'admins', backups: 'admins', launch: 'admins', kits: 'courses', news: 'news' };
 const PERM_ACT = { refund: 'refund', cancel_waiting: 'refund', order_manual: 'refund', pg_sync: 'orders', order_memo: 'orders', grant: 'members', revoke: 'members',
   company_create: 'companies', company_admin: 'companies', seat_add: 'companies', company_invite: 'companies', company_assign: 'companies', company_unassign: 'companies', company_remove: 'companies',
   course_open: 'courses', lesson_save: 'courses', lesson_delete: 'courses', lesson_publish: 'courses', voice_save: 'courses', voice_delete: 'courses', media_upload: 'courses', video_init: 'courses', video_status: 'courses', kit_upload: 'courses', kit_save: 'courses', kit_delete: 'courses',
-  shipped: 'ship', lead_update: 'leads', coupon_save: 'coupons', coupon_toggle: 'coupons', admin_save: 'admins', admin_remove: 'admins', convert_self: 'admins', staff_reset: 'admins', pw_changed: 'self', backup_now: 'admins', backup_get: 'admins', purge_test: 'admins' };
+  shipped: 'ship', lead_update: 'leads', coupon_save: 'coupons', coupon_toggle: 'coupons', admin_save: 'admins', admin_remove: 'admins', convert_self: 'admins', staff_reset: 'admins', pw_changed: 'self', backup_now: 'admins', backup_get: 'admins', purge_test: 'admins', news_save: 'news', news_delete: 'news', news_test: 'news', news_send: 'news' };
 const PRESETS = {
   owner:   { label: '대표 (전체 권한)', perms: ['all'] },
-  biz:     { label: '기업강의 관리자', perms: ['dash', 'companies', 'leads', 'members', 'orders', 'coupons'] },
+  biz:     { label: '기업강의 관리자', perms: ['dash', 'companies', 'leads', 'members', 'orders', 'coupons', 'news'] },
   content: { label: '강의 관리자', perms: ['courses'] },
   ops:     { label: '운영·발송', perms: ['orders', 'ship', 'members', 'leads'] },
   finance: { label: '정산·환불', perms: ['dash', 'orders', 'refund', 'coupons', 'logs'] }
 };
-const PERM_NAMES = { dash: '대시보드', orders: '주문 보기', refund: '환불·직접 등록', members: '회원', companies: '기업', leads: '문의 접수함', courses: '강의·키트', ship: '키트 발송', coupons: '할인 코드', logs: '작업 기록', admins: '권한·백업·출시 점검' };
+const PERM_NAMES = { dash: '대시보드', orders: '주문 보기', refund: '환불·직접 등록', members: '회원', companies: '기업', leads: '문의 접수함', courses: '강의·키트', ship: '키트 발송', coupons: '할인 코드', logs: '작업 기록', news: '한 잔 레터', admins: '권한·백업·출시 점검' };
 
 const READ = {
   /* 전환 퍼널 (익명 이벤트): 최근 N일 · 이벤트별 건수와 상품별 견적·결제 클릭 */
@@ -77,6 +78,13 @@ const READ = {
     const by = {}, items = {};
     rows.forEach(r => { by[r.name] = (by[r.name] || 0) + 1; if (r.item && (r.name === 'quote_click' || r.name === 'buy_click')) { const k = r.item; items[k] = items[k] || { quote: 0, buy: 0 }; items[k][r.name === 'quote_click' ? 'quote' : 'buy']++; } });
     return { days, by, items };
+  },
+  /* 한 잔 레터: 호 목록 + 지금 보내면 받을 사람 수 */
+  async news(q) {
+    const id = int(q.id);
+    if (id > 0) { const [n] = await get('news_issues?select=*&id=eq.' + id); if (!n) throw new Error('BAD_ID'); return { issue: n }; }
+    const [issues, R] = await Promise.all([get('news_issues?select=id,subject,status,total,sent,failed,created_by,created_at,updated_at,sent_at&order=id.desc&limit=100'), NEWS.recipients()]);
+    return { issues, audience: { total: R.list.length, members: R.fromMembers, subs: R.fromSubs, suppressed: R.suppressed }, mailReady: MAIL.ready(), quiet: NEWS.quietHour() };
   },
   async voices() { return { voices: await get('testimonials?select=*&order=sort,id') }; },
   /* 데일리 브리핑: 지난 날은 저장된 것(없으면 만들어 저장), 오늘은 지금까지 실시간 */
@@ -525,6 +533,54 @@ const ACT = {
     if (st.length) { const lm = await get('lesson_media?select=lesson_id&video_id=eq.' + enc(id)); for (const x of lm) await write('PATCH', 'lessons?id=eq.' + x.lesson_id + '&duration_s=eq.0', { duration_s: st.length }, 'return=minimal'); }
     return st;
   },
+  /* 한 잔 레터: 저장 · 지우기(보내기 전만) · 나에게 테스트 · 보내기(한 번에 25명씩, 화면이 이어서 부름) */
+  async news_save(b) {
+    const subject = String(b.subject || '').trim().slice(0, 200), html = String(b.html || ''), pre = String(b.preheader || '').trim().slice(0, 200) || null;
+    if (!subject || html.length < 50 || html.length > 250000) throw new Error('BAD_REQUEST');
+    const id = int(b.id), row = { subject: NEWS.subjectOf(subject), preheader: pre, html, updated_at: new Date().toISOString() };
+    if (id > 0) {
+      const [n] = await get('news_issues?select=status&id=eq.' + id); if (!n) throw new Error('BAD_ID'); if (n.status !== 'draft') throw new Error('NEWS_LOCKED');
+      await write('PATCH', 'news_issues?id=eq.' + id, row); return { id };
+    }
+    const [n] = await write('POST', 'news_issues', Object.assign(row, { created_by: b._by })); return { id: n.id };
+  },
+  async news_delete(b) {
+    const id = int(b.id); if (!(id > 0)) throw new Error('BAD_REQUEST');
+    const [n] = await get('news_issues?select=status&id=eq.' + id); if (!n) throw new Error('BAD_ID'); if (n.status !== 'draft') throw new Error('NEWS_LOCKED');
+    await write('DELETE', 'news_issues?id=eq.' + id); return {};
+  },
+  async news_test(b) {
+    const id = int(b.id), to = NEWS.norm(b.to || b._by); if (!(id > 0) || !NEWS.okEmail(to)) throw new Error('BAD_REQUEST');
+    if (!MAIL.ready()) throw new Error('MAIL_NOT_SET');
+    const [n] = await get('news_issues?select=*&id=eq.' + id); if (!n) throw new Error('BAD_ID');
+    const html = NEWS.fill(n.html, to), m = await MAIL.sendNews(to, '[테스트] ' + n.subject, html, NEWS.textOf(html), NEWS.unsubUrl(to));
+    if (!m.sent) throw new Error('MAIL_FAIL'); return { to };
+  },
+  async news_send(b) {
+    const id = int(b.id); if (!(id > 0)) throw new Error('BAD_REQUEST');
+    if (!MAIL.ready()) throw new Error('MAIL_NOT_SET');
+    if (NEWS.quietHour()) throw new Error('QUIET_HOURS');
+    const [n] = await get('news_issues?select=*&id=eq.' + id); if (!n) throw new Error('BAD_ID');
+    if (n.status === 'sent') return { sent: n.sent, failed: n.failed, left: 0, total: n.total, done: true };
+    const R = await NEWS.recipients();
+    const done = new Set((await get('news_sends?select=email&issue_id=eq.' + id + '&limit=100000')).map(x => x.email));
+    const todo = R.list.filter(e => !done.has(e));
+    if (n.status === 'draft') await write('PATCH', 'news_issues?id=eq.' + id, { status: 'sending', total: R.list.length });
+    let sent = 0, failed = 0; const started = Date.now();
+    for (const e of todo.slice(0, 25)) {
+      if (Date.now() - started > 8000) break;   // 함수 시간 안에서 끝내고 다음 호출로 넘김
+      const html = NEWS.fill(n.html, e), m = await MAIL.sendNews(e, n.subject, html, NEWS.textOf(html), NEWS.unsubUrl(e));
+      await S.rest('POST', 'news_sends', { issue_id: id, email: e, status: m.sent ? 'sent' : 'failed' }, 'resolution=ignore-duplicates,return=minimal');
+      if (m.sent) sent++; else failed++;
+    }
+    const c = await get('news_sends?select=email,status&issue_id=eq.' + id + '&limit=100000'), got = new Set(c.map(x => x.email));
+    const totSent = c.filter(x => x.status === 'sent').length, totFail = c.filter(x => x.status === 'failed').length;
+    const left = R.list.filter(e => !got.has(e)).length;
+    const patch = { sent: totSent, failed: totFail, total: Math.max(R.list.length, totSent + totFail) };
+    if (!left) Object.assign(patch, { status: 'sent', sent_at: new Date().toISOString() });
+    await write('PATCH', 'news_issues?id=eq.' + id, patch);
+    return { sent: totSent, failed: totFail, left, total: patch.total, done: !left, batch: sent + failed };
+  },
   async shipped(b) {
     const id = /^[A-Za-z0-9_-]{6,64}$/.test(String(b.orderId || '')) ? b.orderId : ''; if (!id) throw new Error('BAD_REQUEST');
     await write('PATCH', 'orders?id=eq.' + enc(id), b.undo ? { shipped_at: null, ship_tracking: null } : { shipped_at: new Date().toISOString(), ship_tracking: String(b.tracking || '').trim().slice(0, 80) || null });
@@ -558,7 +614,7 @@ module.exports = async (req, res) => {
       if (['member', 'orders_csv', 'leads', 'members'].includes(q.r)) await S.log(u, 'view_' + q.r, q.id || q.q || null, null, ip);
       return S.send(res, 200, Object.assign({ ok: true }, await fn(q)));
     }
-    const b = await S.readJson(req, 32000) || {}, fn = ACT[b.action];
+    const b = await S.readJson(req, 300000) || {}, fn = ACT[b.action];
     if (!fn) return S.send(res, 400, { ok: false, code: 'BAD_ACTION' });
     if (PERM_ACT[b.action] !== 'self' && !S.can(A, PERM_ACT[b.action] || 'admins')) return S.send(res, 403, { ok: false, code: 'NO_PERM' });
     b._uid = u.id; b._by = u.email; b._staff = !!A.staff; b._legacy = !!A.legacy;
@@ -568,13 +624,14 @@ module.exports = async (req, res) => {
       const keep = Object.assign({}, b); delete keep.action;
       if (keep.refundAccount) keep.refundAccount = '(환불 계좌 받음, 저장 안 함)';
       delete keep.password;
+      if (keep.html) keep.html = '(본문 ' + String(keep.html).length + '자)';
       await S.log(u, b.action, b.orderId || b.userId || b.enrollmentId || b.companyId || b.courseId || b.code || b.email || b.id || null, keep, ip);
     }
     return S.send(res, 200, Object.assign({ ok: true }, out));
   } catch (e) {
     const m = String(e && e.message || '');
     if (e && e.pg) return S.send(res, 402, { ok: false, code: String(e.pg.code || 'PG_REJECTED').slice(0, 60), message: String(e.pg.message || '').slice(0, 200) });
-    if (/^(BAD_REQUEST|BAD_ID|NOT_REFUNDABLE|TOO_MUCH|NO_MEMBER|NO_SEATS|SEAT_EXPIRED|BUNNY_NOT_SET|VBANK_REFUND|SELF|LAST_OWNER|STORAGE|EMAIL_TAKEN|AUTH_CREATE|NO_CONSENT)$/.test(m)) return S.send(res, 400, { ok: false, code: m });
+    if (/^(BAD_REQUEST|BAD_ID|NOT_REFUNDABLE|TOO_MUCH|NO_MEMBER|NO_SEATS|SEAT_EXPIRED|BUNNY_NOT_SET|VBANK_REFUND|SELF|LAST_OWNER|STORAGE|EMAIL_TAKEN|AUTH_CREATE|NO_CONSENT|NEWS_LOCKED|MAIL_NOT_SET|MAIL_FAIL|QUIET_HOURS)$/.test(m)) return S.send(res, 400, { ok: false, code: m });
     console.error('admin', m);
     return S.send(res, 500, { ok: false, code: 'SERVER' });
   }

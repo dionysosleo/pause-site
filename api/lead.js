@@ -19,6 +19,26 @@ async function toSheet(payload) {
 }
 module.exports = async (req, res) => {
   const out = (code, s) => { res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); res.status(code).end(s); };
+  /* 한 잔 레터 수신거부: 메일의 링크(GET)는 확인 화면, 버튼·원클릭(POST)은 바로 처리. 서명된 링크만 받음 */
+  const qq = req.query || {};
+  if (qq.unsub) {
+    const N = require('./_news.js'), email = N.decodeEmail(qq.unsub), okSig = N.okEmail(email) && N.verify(email, qq.t);
+    const page = (title, body) => { res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Robots-Tag', 'noindex');
+      return res.status(okSig ? 200 : 400).end('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + title + ' · CHA&amp;I</title></head><body style="margin:0;background:#F3F1EC;font-family:\'Apple SD Gothic Neo\',\'Noto Sans KR\',sans-serif;color:#26313D"><div style="max-width:480px;margin:12vh auto;background:#fff;border-radius:20px;padding:36px 30px;line-height:1.7"><p style="letter-spacing:.2em;margin:0 0 18px">CHA&amp;I</p><h1 style="font-size:21px;margin:0 0 10px">' + title + '</h1>' + body + '</div></body></html>'); };
+    if (!okSig) return page('링크를 확인할 수 없어요', '<p style="margin:0">메일에 있는 수신거부 링크를 다시 눌러 주세요. 계속 안 되면 help@chaandai.com으로 “수신거부”라고 보내 주시면 바로 멈출게요.</p>');
+    const masked = email.replace(/^(.{2}).*(@.*)$/, '$1***$2');
+    if (req.method === 'GET') return page('한 잔 레터 수신거부', '<p style="margin:0 0 18px">' + masked + ' 주소로 가는 한 잔 레터와 소식 메일을 멈출까요?</p><form method="post"><button type="submit" style="font:inherit;font-weight:700;background:#26313D;color:#fff;border:0;border-radius:999px;padding:12px 22px;cursor:pointer">수신거부하기</button></form><p style="font-size:13px;color:#7A828A;margin:16px 0 0">주문·환불처럼 거래에 꼭 필요한 안내 메일은 계속 가요.</p>');
+    if (req.method !== 'POST') return out(405, 'method');
+    try {
+      await S.rest('POST', 'news_suppress?on_conflict=email', { email, source: 'link' }, 'resolution=merge-duplicates,return=minimal');
+      const pr = await S.rest('GET', 'profiles?select=id&email=eq.' + encodeURIComponent(email));
+      for (const p of (pr.ok ? pr.data : [])) {
+        await S.rest('PATCH', 'profiles?id=eq.' + p.id, { marketing_ok: false, marketing_at: new Date().toISOString() }, 'return=minimal');
+        await S.rest('POST', 'consents', { user_id: p.id, kind: 'marketing', version: 'unsubscribe-link', agreed: false }, 'return=minimal');
+      }
+    } catch (e) { console.error('unsub', e && e.message); return page('잠시 처리가 안 되고 있어요', '<p style="margin:0">help@chaandai.com으로 “수신거부”라고 보내 주시면 바로 멈출게요.</p>'); }
+    return page('수신거부했어요', '<p style="margin:0">' + masked + ' 주소로는 이제 한 잔 레터와 소식 메일을 보내지 않아요. 다시 받고 싶으면 사이트 읽을거리에서 언제든 구독할 수 있어요.</p>');
+  }
   if (req.method !== 'POST') return out(405, 'method');
   if (!S.sameOrigin(req)) return out(403, 'origin');
   const d = await S.readJson(req, 40000);
@@ -56,6 +76,7 @@ module.exports = async (req, res) => {
     const est = parseInt(String(d.estimate || '').replace(/[^0-9]/g, ''), 10);
     const r = await S.rest('POST', 'leads', { amount: est > 0 && est < 1e10 ? est : null, kind, company: clip(d.company, 120) || null, name: clip(d.name, 80) || null, email, phone: clip(d.phone, 40).replace(/[^0-9+]/g, '') || null, page: clip(d.page, 300) || null, detail }, 'return=representation');
     if (r.ok && r.data[0]) id = r.data[0].id; else console.error('lead insert', r.status, r.text);
+    if (kind === '뉴스레터 구독') await S.rest('DELETE', 'news_suppress?email=eq.' + encodeURIComponent(email), undefined, 'return=minimal');
   } catch (e) { console.error('lead db', e && e.message); }
   const pub = {}; Object.keys(d).forEach(k => { if (k.charAt(0) !== '_') pub[k] = d[k]; });
   const sheetOk = await toSheet(Object.assign(pub, { email, id: id ? 'L' + id : '' }));
