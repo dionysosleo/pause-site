@@ -144,6 +144,20 @@
       "company": true,
       "note": "20명 기준, 묶음 10% 할인을 적용한 금액이에요. 20명보다 적어도 20명 기준으로 진행하고, 인원이 더 많으면 상담 후 금액을 맞춰 드려요."
     },
+    "claude-1010": {
+      "name": "클로드 10+10 (무료)",
+      "cat": "online",
+      "price": 0,
+      "free": true,
+      "label": "10강 + 키트 10가지",
+      "unit": "1인 수강권",
+      "qtyMax": 1,
+      "period": "",
+      "refund": "VOD 온라인 강의",
+      "company": false,
+      "label_en": "10 lessons + 10 kits",
+      "grants": "ai-onboard"
+    },
     "ai-onboard": {
       "name": "AI 입사식 키트: 클로드 세팅 + 나의 AI 파트너 (얼리버드)",
       "cat": "online",

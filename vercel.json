@@ -3,6 +3,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/c-ai-onboard",
+      "destination": "/c-claude-1010",
+      "permanent": true
+    },
+    {
+      "source": "/en/c-ai-onboard",
+      "destination": "/en/c-claude-1010",
+      "permanent": true
+    },
+    {
       "source": "/c-agent-vod",
       "destination": "/c-agent-team",
       "permanent": true
