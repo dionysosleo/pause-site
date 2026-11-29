@@ -1,29 +1,19 @@
 {
 "ko": {
 "/w-evening": {
-"t": "차를 우리고, AI를 키우다",
+"t": "CHA&I 살롱 — 차를 우리고, AI를 키우다",
 "d": "한 시간에 한 잔, 네 잔의 차를 우리며 나와 일과 관계를 돌아보고, AI를 나의 파트너로 세워 보는 저녁. 처음 CHA&I를 만나는 가장 기본 프로그램이에요",
 "i": "img/field/tea-setting.jpg"
 },
 "/w-office": {
-"t": "사무실에서 보내는 오후 반나절 워크샵",
-"d": "오전 업무를 마치고 귀사 교육장으로. 저녁 전까지 팀이 쓸 에이전트 하나를 만들고, 마무리는 차 한 잔과 시연이에요",
+"t": "반나절 워크샵",
+"d": "오전 업무를 마치고 귀사 교육장으로. 여섯 시간 동안 팀이 쓸 에이전트 하나를 만들고, 마무리는 차 한 잔과 시연이에요",
 "i": "img/u/laptops-1600.webp"
 },
 "/w-outdoor": {
-"t": "숲에서 보내는 하루 워크샵",
-"d": "사무실을 벗어나 서울 근교·강원 숲속 교육장에서 하루. 오전엔 걷고 차를 마시고, 낮엔 팀이 쓸 에이전트를 만들고, 오후엔 숲속 티 세션으로 닫아요",
-"i": "img/u/birch-1600.webp"
-},
-"/w-club": {
-"t": "찻자리 클럽 · 한 시즌",
-"d": "같은 사람들이 4개월 동안 한 달에 한 번 모여요. 매달 계절 차 한 잔과 함께 각자의 에이전트를 한 단계씩 키우고, 사이 기간은 온라인으로 이어요",
-"i": "img/field/tea-lounge.jpg"
-},
-"/w-salon": {
-"t": "차와 술 사이 — CHA&I 살롱",
-"d": "매달 하나의 인문학 질문을 차와 우리 술, 그리고 AI와 함께 묻는 저녁. 차가 우러나는 기다림과 술이 익는 시간 곁에서, 빠르게 답하는 AI 시대에 사람다움이 무엇인지 이야기해요",
-"i": "img/field/tea-sweets.jpg"
+"t": "하루 워크샵",
+"d": "하루를 통째로 비워 팀 과제 하나를 끝까지. 아침 차 한 잔으로 열고, 낮엔 팀이 쓸 에이전트를 만들고, 오후 찻자리와 시연으로 닫아요",
+"i": "img/field/tea-workshop.jpg"
 },
 "/w-private": {
 "t": "리더의 찻자리 — 프라이빗 세션",
@@ -53,29 +43,19 @@
 },
 "en": {
 "/w-evening": {
-"t": "Steep the tea, grow the AI",
+"t": "CHA&I Salon — Brew Tea, Grow AI",
 "d": "An evening of four cups — one every hour — to reflect on yourself, your work and your relationships, and to set up AI as your partner. Our core progra",
 "i": "/img/field/tea-setting.jpg"
 },
 "/w-office": {
-"t": "An afternoon half-day workshop at your office",
-"d": "Finish the morning’s work and come to your training room. Before dinner, build one agent the team will use, then wrap up with a cup of tea and a demo",
+"t": "Half-day workshop",
+"d": "After the morning’s work, come to your training room. In six hours the team builds one agent it will use, and we close with a cup of tea and a demo",
 "i": "img/u/laptops-1600.webp"
 },
 "/w-outdoor": {
-"t": "A forest day workshop",
-"d": "Leave the office for a forest venue near Seoul or in Gangwon. Walk and drink tea in the morning, build the team’s agent during the day, and close with",
-"i": "img/u/birch-1600.webp"
-},
-"/w-club": {
-"t": "Tea Table Club · One season",
-"d": "The same group meets once a month for four months. Each month, over a cup of seasonal tea, everyone grows their agent one step further, and the time i",
-"i": "/img/field/tea-lounge.jpg"
-},
-"/w-salon": {
-"t": "Between Tea and Spirits — the CHA&I Salon",
-"d": "An evening that asks one humanities question each month, together with tea, Korean traditional spirits and AI. Beside the wait for tea to steep and th",
-"i": "/img/field/tea-sweets.jpg"
+"t": "Full-day workshop",
+"d": "Clear the whole day to finish one team project. Open with a morning cup, build the team’s agent through the day, and close with an afternoon tea and d",
+"i": "/img/field/tea-workshop.jpg"
 },
 "/w-private": {
 "t": "The Leaders’ Tea Table — a private session",
