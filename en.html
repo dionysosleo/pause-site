@@ -1436,6 +1436,8 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
 .cls-hero:has(.cg-stage),.cls-hero:has(.lf){display:flex;flex-direction:column;min-height:0!important;padding-bottom:70px}.cls-hero:has(.lf) .cls-tag{align-self:flex-start}.cls-hero:has(.cg-stage) .cls-tag{align-self:flex-start}.cg-stage{margin-top:22px;display:grid;gap:12px}.cg-two{grid-template-columns:1fr 1fr}.cg-m,.cg-one{position:relative;border-radius:12px;overflow:hidden;background:#1D262F;box-shadow:0 14px 30px rgba(0,0,0,.3)}.cg-stage video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.cg-two .cg-m,.cg-two .cg-m video,.cg-two .cg-cmp{aspect-ratio:4/3;height:auto}.cg-tall{grid-template-columns:1fr 1fr;max-width:300px}.cg-tall .cg-m,.cg-tall .cg-m video{aspect-ratio:9/16}.cg-cap{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:700;background:rgba(38,49,61,.82);color:#fff;padding:4px 10px;border-radius:999px}.cg-stage .cg-cmp{position:relative}.cg-stage .cg-cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none}
 @media (max-width:560px){.cg-two{grid-template-columns:1fr}.cg-tall{grid-template-columns:1fr 1fr}}
 .lf{margin-top:22px;container-type:inline-size;position:relative;aspect-ratio:16/9;background:#F7F2EA;border-radius:12px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.3);color:#26313D;display:flex;flex-direction:column;padding:3.2cqw 4cqw 0}.lf-real{padding:0;background:#1D262F}.lf-real video{width:100%;height:100%;object-fit:cover;display:block}.lf-top{display:flex;justify-content:space-between;font-size:2.4cqw;color:#8A7A66}.lf-top span:last-child{color:#C46F5E}.lf-ttl{margin:1.6cqw 0 0!important;font-size:4.4cqw;font-weight:800;letter-spacing:-.02em}.lf-media{flex:1;min-height:0;display:flex;gap:2cqw;margin:2.2cqw 0 7cqw;justify-content:center}.lf-m{position:relative;border-radius:1.4cqw;overflow:hidden;background:#1D262F;flex:1}.lf-m video,.lf-m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.lf-1 .lf-m{flex:0 1 auto;aspect-ratio:16/9;height:100%}.lf-2 .lf-m{flex:0 1 auto;aspect-ratio:4/3;height:100%}.lf-v .lf-m{flex:0 1 auto;height:100%;aspect-ratio:4/5}.lf-v .lf-tall{aspect-ratio:9/16}.lf-sub{position:absolute;left:0;right:0;bottom:0;margin:0!important;background:#1D1D1B;color:#fff;font-size:2.4cqw;text-align:center;padding:1.4cqw 2cqw}.lf .cg-cmp b{font-size:2cqw;top:1cqw;padding:.3cqw 1.2cqw}.lf .cg-l{left:1cqw}.lf .cg-r{right:1cqw}.lf .cg-cmp img{filter:none}
+.cls-hero.cls-hero-s{display:block;min-height:0!important;padding:20px 22px 22px}.cg-row{display:flex;justify-content:space-between;align-items:center;gap:10px}.cg-chip{font-size:12.5px;font-weight:700;color:#C3C9CF}.cls-hero-s .lf{margin-top:14px}.cls-case-s{padding:16px;gap:24px}.cls-case-s h3{margin:4px 0 12px}.cls-case-s .cls-got li{padding:11px 14px}
+.cls-cases:has(.cls-case-s){display:grid;grid-template-columns:1fr 1fr;gap:18px}.cls-case.cls-case-s{grid-template-columns:1fr;align-items:start;gap:14px;padding:14px}.cls-case-s h3{font-size:17px;margin:2px 0 10px}.cls-case-s .cls-topic{margin:0}.cls-case-s .cls-got{gap:8px}.cls-case-s .cls-got li{padding:9px 12px}.cls-case-s .cls-got b{font-size:14px}.cls-case-s .cls-got span{font-size:12.5px}.cls-case-s>div:last-child{padding:0 6px 6px}@media (max-width:900px){.cls-cases:has(.cls-case-s){grid-template-columns:1fr}}
 </style>
 <style>/* 영어판: 영어 문장이 한글보다 길어 한 줄 원칙(R6)·기호 정렬(R13)을 지키도록 글자를 조금 줄임 */
 html[lang="en"] .ol,html[lang="en"] .pf{font-size:.86em;letter-spacing:-.01em}
@@ -2638,10 +2640,6 @@ var CLS_GENRES = [
    cls:'Photo Retouching Class · Lesson 2', sec:'01 · Light and color', ttl:'Light first, color last', sub:'Change the order and the same photo becomes a new one.',
    topic:'Photo-led', h:'We put the retouching screen and before-and-after photos inside the lesson',
    got:[['Course video','The retouching process on screen'],['Before-and-after photo sets','Side-by-side comparisons'],['Preset and checklist kit','Files you can apply right away'],['Sales page','Built around photos']]},
-  {k:'portrait', ex:1, tag:'Course with portraits', t1:'Inside the lesson screen,', t2:'people and light', chip:'Lighting video + portrait',
-   cls:'Profile Photo Class · Lesson 4', sec:'03 · Bringing in light', ttl:'Bringing light to the face', sub:'Set the softbox at 45 degrees and the shadows soften.',
-   topic:'Video + portraits', h:'We put lighting setups and portrait before-and-afters inside the lesson',
-   got:[['Course video','On-set footage + your voice'],['Portrait before and after','What light and retouching change'],['Lighting layout card','A diagram to copy right away'],['Sales page','Built around portraits']]},
   {k:'beauty', ex:1, tag:'Beauty course', t1:'Inside the lesson screen,', t2:'hands to follow', chip:'Vertical demo video',
    cls:'Color Makeup Class · Lesson 1', sec:'02 · Swatching', ttl:'Find the color that fits your skin', sub:'Swatch on the inner wrist; it is close to your face tone.',
    topic:'Vertical-video-led', h:'We fit vertical demo videos into the lesson screen',
@@ -2657,16 +2655,13 @@ function clsVis(x){
   var m;
   if(x.k === 'video') m = '<div class="lf-media lf-1"><div class="lf-m">' + clsVid('video-edit') + '</div></div>';
   else if(x.k === 'photo') m = '<div class="lf-media lf-2"><div class="lf-m">' + clsVid('photo-grade') + '</div>' + clsBA('photo-before', 'photo-after') + '</div>';
-  else if(x.k === 'portrait') m = '<div class="lf-media lf-v"><div class="lf-m lf-tall">' + clsVid('portrait-light') + '</div>' + clsBA('portrait-before', 'portrait-after') + '</div>';
   else m = '<div class="lf-media lf-v"><div class="lf-m lf-tall">' + clsVid('beauty-swatch') + '</div><div class="lf-m lf-tall">' + clsVid('beauty-close') + '</div></div>';
   return '<div class="lf" aria-hidden="true"><div class="lf-top"><span>' + esc(x.cls) + '</span><span>' + esc(x.sec) + '</span></div><p class="lf-ttl">' + esc(x.ttl) + '</p>' + m + '<p class="lf-sub">' + esc(x.sub) + '</p></div>';
 }
 function clsGenre(x){
-  return '<div class="cls-case"><div class="cls-hero"><span class="cls-sweep" aria-hidden="true"></span>' +
-    '<p class="cls-tag">' + esc(x.tag) + (x.ex ? ' · Example' : '') + '</p>' +
-    '<p class="cls-ttl">' + esc(x.t1) + '<br><span>' + esc(x.t2) + '</span></p>' +
-    '<p class="cls-by">CHA&amp;I Class</p>' + clsVis(x) +
-    '<p class="cls-chip">' + esc(x.chip) + '</p></div><div>' +
+  return '<div class="cls-case cls-case-s"><div class="cls-hero cls-hero-s">' +
+    '<div class="cg-row"><p class="cls-tag">' + esc(x.tag) + (x.ex ? ' · Example' : '') + '</p><p class="cg-chip">' + esc(x.chip) + '</p></div>' +
+    clsVis(x) + '</div><div>' +
     '<p class="cls-topic">' + (x.ex ? 'Example · ' : '') + esc(x.topic) + '</p><h3 class="ol">' + esc(x.h) + '</h3>' +
     '<ul class="cls-got">' + x.got.map(function(g){ return '<li><b class="ol">' + esc(g[0]) + '</b><span class="ol">' + esc(g[1]) + '</span></li>'; }).join('') + '</ul>' +
   '</div></div>';
@@ -2688,7 +2683,7 @@ function vClass(){
   '</div></section>' +
   '<section class="section tight"><div class="wrap">' +
     '<div class="sec-head"><div><p class="eyebrow">Genres</p><h2 class="h2 one">Any genre, we can make it</h2></div></div>' +
-    '<p class="lead ol" style="margin:-6px 0 18px">From standard courses to video, photos, portraits and beauty, we build them right into the lesson screen.</p>' +
+    '<p class="lead ol" style="margin:-6px 0 18px">From standard courses to video, photos and beauty, we build them right into the lesson screen.</p>' +
     '<div class="cls-cases">' + CLS_GENRES.map(clsGenre).join('') + '</div>' +
   '</div></section>' +
   '<section class="section tight" id="cls-process"><div class="wrap">' +

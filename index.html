@@ -1436,6 +1436,8 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
 .cls-hero:has(.cg-stage),.cls-hero:has(.lf){display:flex;flex-direction:column;min-height:0!important;padding-bottom:70px}.cls-hero:has(.lf) .cls-tag{align-self:flex-start}.cls-hero:has(.cg-stage) .cls-tag{align-self:flex-start}.cg-stage{margin-top:22px;display:grid;gap:12px}.cg-two{grid-template-columns:1fr 1fr}.cg-m,.cg-one{position:relative;border-radius:12px;overflow:hidden;background:#1D262F;box-shadow:0 14px 30px rgba(0,0,0,.3)}.cg-stage video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.cg-two .cg-m,.cg-two .cg-m video,.cg-two .cg-cmp{aspect-ratio:4/3;height:auto}.cg-tall{grid-template-columns:1fr 1fr;max-width:300px}.cg-tall .cg-m,.cg-tall .cg-m video{aspect-ratio:9/16}.cg-cap{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:700;background:rgba(38,49,61,.82);color:#fff;padding:4px 10px;border-radius:999px}.cg-stage .cg-cmp{position:relative}.cg-stage .cg-cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none}
 @media (max-width:560px){.cg-two{grid-template-columns:1fr}.cg-tall{grid-template-columns:1fr 1fr}}
 .lf{margin-top:22px;container-type:inline-size;position:relative;aspect-ratio:16/9;background:#F7F2EA;border-radius:12px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.3);color:#26313D;display:flex;flex-direction:column;padding:3.2cqw 4cqw 0}.lf-real{padding:0;background:#1D262F}.lf-real video{width:100%;height:100%;object-fit:cover;display:block}.lf-top{display:flex;justify-content:space-between;font-size:2.4cqw;color:#8A7A66}.lf-top span:last-child{color:#C46F5E}.lf-ttl{margin:1.6cqw 0 0!important;font-size:4.4cqw;font-weight:800;letter-spacing:-.02em}.lf-media{flex:1;min-height:0;display:flex;gap:2cqw;margin:2.2cqw 0 7cqw;justify-content:center}.lf-m{position:relative;border-radius:1.4cqw;overflow:hidden;background:#1D262F;flex:1}.lf-m video,.lf-m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.lf-1 .lf-m{flex:0 1 auto;aspect-ratio:16/9;height:100%}.lf-2 .lf-m{flex:0 1 auto;aspect-ratio:4/3;height:100%}.lf-v .lf-m{flex:0 1 auto;height:100%;aspect-ratio:4/5}.lf-v .lf-tall{aspect-ratio:9/16}.lf-sub{position:absolute;left:0;right:0;bottom:0;margin:0!important;background:#1D1D1B;color:#fff;font-size:2.4cqw;text-align:center;padding:1.4cqw 2cqw}.lf .cg-cmp b{font-size:2cqw;top:1cqw;padding:.3cqw 1.2cqw}.lf .cg-l{left:1cqw}.lf .cg-r{right:1cqw}.lf .cg-cmp img{filter:none}
+.cls-hero.cls-hero-s{display:block;min-height:0!important;padding:20px 22px 22px}.cg-row{display:flex;justify-content:space-between;align-items:center;gap:10px}.cg-chip{font-size:12.5px;font-weight:700;color:#C3C9CF}.cls-hero-s .lf{margin-top:14px}.cls-case-s{padding:16px;gap:24px}.cls-case-s h3{margin:4px 0 12px}.cls-case-s .cls-got li{padding:11px 14px}
+.cls-cases:has(.cls-case-s){display:grid;grid-template-columns:1fr 1fr;gap:18px}.cls-case.cls-case-s{grid-template-columns:1fr;align-items:start;gap:14px;padding:14px}.cls-case-s h3{font-size:17px;margin:2px 0 10px}.cls-case-s .cls-topic{margin:0}.cls-case-s .cls-got{gap:8px}.cls-case-s .cls-got li{padding:9px 12px}.cls-case-s .cls-got b{font-size:14px}.cls-case-s .cls-got span{font-size:12.5px}.cls-case-s>div:last-child{padding:0 6px 6px}@media (max-width:900px){.cls-cases:has(.cls-case-s){grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -2630,10 +2632,6 @@ var CLS_GENRES = [
    cls:'사진 보정 클래스 · 2강', sec:'01 · 밝기와 색', ttl:'밝기 먼저, 색은 마지막에', sub:'같은 사진도 순서만 바꾸면 다른 한 장이 돼요.',
    topic:'사진 중심', h:'보정 화면과 전후 사진을 강의 안에 넣어요',
    got:[['강의 영상','보정 과정을 화면으로'],['보정 전후 사진 세트','한 장씩 나란히 비교'],['프리셋·체크리스트 키트','바로 적용하는 파일'],['판매 상세페이지','사진 중심으로 구성']]},
-  {k:'portrait', ex:1, tag:'인물 사진이 들어간 강의', t1:'강의 화면 안에,', t2:'사람과 빛', chip:'조명 영상 + 인물 사진',
-   cls:'프로필 사진 클래스 · 4강', sec:'03 · 빛 들이기', ttl:'얼굴에 빛 들이기', sub:'소프트박스를 45도로 두면 그늘이 부드러워져요.',
-   topic:'영상 + 인물 사진', h:'조명 세팅과 인물 사진 전후를 강의 안에 넣어요',
-   got:[['강의 영상','촬영 현장 + 본인 목소리'],['인물 사진 전후','빛과 보정이 바꾸는 것'],['조명 배치 카드','바로 따라 하는 배치도'],['판매 상세페이지','인물 사진으로 구성']]},
   {k:'beauty', ex:1, tag:'뷰티 강의', t1:'강의 화면 안에,', t2:'따라 하는 손', chip:'세로 시연 영상',
    cls:'컬러 메이크업 클래스 · 1강', sec:'02 · 발색 보기', ttl:'내 피부에 맞는 색 찾기', sub:'손목 안쪽에 발라 보면 얼굴 톤과 가까워요.',
    topic:'세로 영상 중심', h:'세로 시연 영상을 강의 화면에 맞춰 넣어요',
@@ -2649,16 +2647,13 @@ function clsVis(x){
   var m;
   if(x.k === 'video') m = '<div class="lf-media lf-1"><div class="lf-m">' + clsVid('video-edit') + '</div></div>';
   else if(x.k === 'photo') m = '<div class="lf-media lf-2"><div class="lf-m">' + clsVid('photo-grade') + '</div>' + clsBA('photo-before', 'photo-after') + '</div>';
-  else if(x.k === 'portrait') m = '<div class="lf-media lf-v"><div class="lf-m lf-tall">' + clsVid('portrait-light') + '</div>' + clsBA('portrait-before', 'portrait-after') + '</div>';
   else m = '<div class="lf-media lf-v"><div class="lf-m lf-tall">' + clsVid('beauty-swatch') + '</div><div class="lf-m lf-tall">' + clsVid('beauty-close') + '</div></div>';
   return '<div class="lf" aria-hidden="true"><div class="lf-top"><span>' + esc(x.cls) + '</span><span>' + esc(x.sec) + '</span></div><p class="lf-ttl">' + esc(x.ttl) + '</p>' + m + '<p class="lf-sub">' + esc(x.sub) + '</p></div>';
 }
 function clsGenre(x){
-  return '<div class="cls-case"><div class="cls-hero"><span class="cls-sweep" aria-hidden="true"></span>' +
-    '<p class="cls-tag">' + esc(x.tag) + (x.ex ? ' · 예시' : '') + '</p>' +
-    '<p class="cls-ttl">' + esc(x.t1) + '<br><span>' + esc(x.t2) + '</span></p>' +
-    '<p class="cls-by">CHA&amp;I 클래스</p>' + clsVis(x) +
-    '<p class="cls-chip">' + esc(x.chip) + '</p></div><div>' +
+  return '<div class="cls-case cls-case-s"><div class="cls-hero cls-hero-s">' +
+    '<div class="cg-row"><p class="cls-tag">' + esc(x.tag) + (x.ex ? ' · 예시' : '') + '</p><p class="cg-chip">' + esc(x.chip) + '</p></div>' +
+    clsVis(x) + '</div><div>' +
     '<p class="cls-topic">' + (x.ex ? '예시 · ' : '') + esc(x.topic) + '</p><h3 class="ol">' + esc(x.h) + '</h3>' +
     '<ul class="cls-got">' + x.got.map(function(g){ return '<li><b class="ol">' + esc(g[0]) + '</b><span class="ol">' + esc(g[1]) + '</span></li>'; }).join('') + '</ul>' +
   '</div></div>';
@@ -2680,7 +2675,7 @@ function vClass(){
   '</div></section>' +
   '<section class="section tight"><div class="wrap">' +
     '<div class="sec-head"><div><p class="eyebrow">Genres</p><h2 class="h2 one">어떤 장르든 맡길 수 있어요</h2></div></div>' +
-    '<p class="lead ol" style="margin:-6px 0 18px">일반 강의부터 영상·사진·인물 사진·뷰티까지, 강의 화면 안에 그대로 넣어 만들어요.</p>' +
+    '<p class="lead ol" style="margin:-6px 0 18px">일반 강의부터 영상·사진·뷰티까지, 강의 화면 안에 그대로 넣어 만들어요.</p>' +
     '<div class="cls-cases">' + CLS_GENRES.map(clsGenre).join('') + '</div>' +
   '</div></section>' +
   '<section class="section tight" id="cls-process"><div class="wrap">' +
