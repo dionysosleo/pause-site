@@ -6,12 +6,12 @@
 "i": "img/field/tea-setting.jpg"
 },
 "/w-office": {
-"t": "반나절 워크샵",
+"t": "CHA&I 블렌드 — 내 일에 AI를 섞다",
 "d": "오전 업무를 마치고 귀사 교육장으로. 여섯 시간 동안 팀이 쓸 에이전트 하나를 만들고, 마무리는 차 한 잔과 시연이에요",
 "i": "img/u/laptops-1600.webp"
 },
 "/w-outdoor": {
-"t": "하루 워크샵",
+"t": "CHA&I 브루 — 하루를 진하게 우려내다",
 "d": "하루를 통째로 비워 팀 과제 하나를 끝까지. 아침 차 한 잔으로 열고, 낮엔 팀이 쓸 에이전트를 만들고, 오후 찻자리와 시연으로 닫아요",
 "i": "img/field/tea-workshop.jpg"
 },
@@ -48,12 +48,12 @@
 "i": "/img/field/tea-setting.jpg"
 },
 "/w-office": {
-"t": "Half-day workshop",
+"t": "CHA&I Blend — Blend AI into Your Work",
 "d": "After the morning’s work, come to your training room. In six hours the team builds one agent it will use, and we close with a cup of tea and a demo",
 "i": "img/u/laptops-1600.webp"
 },
 "/w-outdoor": {
-"t": "Full-day workshop",
+"t": "CHA&I Brew — A Full Day, Brewed Strong",
 "d": "Clear the whole day to finish one team project. Open with a morning cup, build the team’s agent through the day, and close with an afternoon tea and d",
 "i": "/img/field/tea-workshop.jpg"
 },

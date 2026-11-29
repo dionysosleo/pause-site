@@ -1549,13 +1549,13 @@ var W = [
    make:['Words that describe me','My own partner agent','This week’s to-do list','Today’s notes','How to brew a tea bag'],
    opt:'Dinner can be added. Based on the response, it can expand into a half-day or full-day program.',
    tl:[['18:00','Opening · First cup: white tea','Open with humanities stories about tea, and ask “what do I believe I know?” while brewing white tea (Yoojin Lee · Bayu)',1],['18:30','Asking · Agent philosophy','Share the philosophy of seeing AI agents as partners (Sunghee Han · Simon)'],['19:30','Second cup: Da Hong Pao · Relationships','Explore AI and people, and me and others, through the humanities (Yoojin Lee · Bayu)',1],['20:00','Making · Third cup: tea bag','The same tea bag tastes different depending on how you brew it. Brew a tea bag to open the practice (Yoojin Lee · Bayu)',1],['20:15','Partner agent practice','Build your own partner agent from five documents. One laptop per person (Sunghee Han · Simon)'],['21:00','Sharing · Fourth cup: Korean tea','With the last cup, turn today’s question back to yourself (Yoojin Lee · Bayu)',1],['21:10','Tea time · Back and forth','Talk with the agent you built and close with each other’s stories (Together)'],['22:00','End','Leave with today’s notes']]},
-  {id:'office', kind:'Half day · 6 hours', hours:'13:00–19:00 · 6 hours', badge:'Half-day workshop', title:'Half-day workshop', sub:'After the morning’s work, come to your training room. In six hours the team builds one agent it will use, and we close with a cup of tea and a demo',
-   photos:['laptops','teaPour','notes'], more:['fWorkshop','fTable','fSweets','fSetting'], who:['lee','han','jun'], size:'20–30 people', place:'Your office', tools:'Focused on a single tool: Claude',
+  {id:'office', kind:'Half day · 6 hours', hours:'13:00–19:00 · 6 hours', badge:'CHA&I Blend', title:'CHA&I Blend — Blend AI into Your Work', sub:'After the morning’s work, come to your training room. In six hours the team builds one agent it will use, and we close with a cup of tea and a demo',
+   photos:['laptops','teaPour','notes'], more:['fWorkshop','fTable','fSweets','fSetting'], who:['lee','han','jun'], size:'10–30 people', place:'Your office', tools:'Focused on a single tool: Claude',
    fit:'When one team wants to change the same task, or can’t clear a whole day',
    make:['A report or meeting-notes agent the team uses every week','A customer-inquiry draft bot or automated competitor research','Each person’s commitment: “one thing to try in the next two weeks”'],
    opt:'We leave plenty of time for demos and a closing tea, finishing at 19:00.',
    tl:[['13:00','Welcome','Give your agent a name and a tone, say hello, and diagnose what to hand it (Sunghee Han · Simon)'],['13:40','3-minute challenge','Watch an agent finish a task in the three minutes the tea steeps'],['14:20','Onboard a partner','Write a one-page agreement for working together, connect it to your team’s tools, and fix what gets stuck together (Junhyuck Lee · Leo)'],['15:30','Tea break · 20 min','A cup of tea and 1:1 conversations at each table (Yoojin Lee · Bayu)',1],['15:50','Learning from your agent','Ask, learn and refine five times until it’s done'],['17:00','Tasting · Finishing together','Introduce and demo each other’s agents'],['17:40','Closing tea','Share a last cup with colleagues and write your two-week commitment',1],['18:20','Choose the next task','Over a longer tea, we pick the next task to hand over'],['19:00','End','Results report delivered the next day']]},
-  {id:'outdoor', kind:'Full day · 8 hours', hours:'09:30–17:30 · 8 hours', badge:'Full-day workshop', title:'Full-day workshop', sub:'Clear the whole day to finish one team project. Open with a morning cup, build the team’s agent through the day, and close with an afternoon tea and demos',
+  {id:'outdoor', kind:'Full day · 8 hours', hours:'09:30–17:30 · 8 hours', badge:'CHA&I Brew', title:'CHA&I Brew — A Full Day, Brewed Strong', sub:'Clear the whole day to finish one team project. Open with a morning cup, build the team’s agent through the day, and close with an afternoon tea and demos',
    photos:['fWorkshop','laptops','fTable'], more:['fLounge','teaPour','fSweets','fSetting'], who:['lee','han','jun'], size:'20–40 people', place:'Your training room or an outside venue — we can arrange one', tools:'Claude + one team project',
    fit:'When you want a year-end or quarterly team workshop to count as training outcomes, or want to spend a whole day finishing a team project',
    make:['One work agent the whole team uses','Role-specific agents (choose from reports, data or customer support)','The team’s next-90-day commitment'],
@@ -1705,7 +1705,7 @@ var ACT = {
 };
 
 var FAQ_CORP = [
-  ['What’s the minimum group size?','Workshops start at 20 people. For 20–40, choose CHA&I Salon, the half-day or the full-day workshop; for more, see the guide by group size below. Under 20, we quote at the 20-person basis. For CEOs and executives only, we quote the private “Leaders’ Tea Table” separately.'],
+  ['What’s the minimum group size?','Workshops start at 10 people. For 10–30, choose CHA&I Blend; for 20–40, CHA&I Salon or CHA&I Brew; for more, see the guide by group size below. During hands-on time, each facilitator looks after 15 people or fewer. Below the minimum, we quote at the minimum. For CEOs and executives only, we quote the private “Leaders’ Tea Table” separately.'],
   ['Is it okay if we’ve never used AI?','Yes. A pre-session video three days before levels the starting line, and on the day you can ask questions 1:1 at every table.'],
   ['External AI access is blocked at our company.','Three days before, we check access with your security officer. If it’s blocked, we run the session with training accounts and public material.'],
   ['What happens to the agents after the workshop?','We provide the setup and usage guide as documents. Everyone can move their agent to their own account or company tools and keep using it, and we check in together at 30 and 90 days.'],
@@ -1723,14 +1723,14 @@ var FAQ_CORP = [
 ];
 var SIZES = [
   ['Execs 4–12','Leaders’ Tea Table · private','Half day / overnight / three 1:1s','One agent each, 1:1 facilitation · custom quote'],
-  ['20–40 people','CHA&I Salon · half-day workshop · full-day workshop','4 hours / 6 hours / 8 hours','One each + a team agent'],
-  ['40–100 people','Half-day workshop + assistant facilitators · AI Tea Lounge','6 hours / 2 hours','Team-level agents / 5-minute experience'],
+  ['10–40 people','CHA&I Salon · CHA&I Blend · CHA&I Brew','4 hours / 6 hours / 8 hours','One each + a team agent'],
+  ['40–100 people','CHA&I Blend + assistant facilitators · AI Tea Lounge','6 hours / 2 hours','Team-level agents / 5-minute experience'],
   ['100–400 people','Companion AI × tea talk + representatives’ workshop','60–90 minutes','Live demo for all, hands-on practice for 20–30 representatives']
 ];
 var PROGS = [
   ['CHA&I Salon 4 hours','20–30 people · 6–10 pm','Your first CHA&I. Set up your own partner agent over four cups of tea'],
-  ['Half-day workshop','20–30 people · 6 hours','For teams that can’t clear a full day. Up to 80 people with assistant facilitators'],
-  ['Full-day workshop','20–40 people · 8 hours','Year-end or quarterly team workshop. Clear a day to finish one team project'],
+  ['CHA&I Blend','10–30 people · 6 hours','A half day for teams blending AI into their work. Up to 80 with assistant facilitators'],
+  ['CHA&I Brew','20–40 people · 8 hours','Year-end or quarterly team workshop. A full day, brewed strong, to finish one team project'],
   ['Leaders’ Tea Table · private','4–12 people · CEOs and executives','A closed tea table for CEOs and executives. One agent each, prepared from a pre-interview, and the company’s AI principles set together. Custom quote'],
   ['AI Tea Lounge','20–100 people · 2 hours','Conferences and town halls. A tea bar and a 5-minute “name your agent” experience'],
   ['Companion AI × Tea Talk','30–400 people · 60–90 minutes','Company-wide events. Stories of tea and a talk on companion AI'],
@@ -1743,7 +1743,7 @@ function faqSection(){
 /* ===== 2분 워크샵 찾기 (#find): 질문 5개 → 추천 카드 → 견적 요청. 가격은 보여 주지 않음 ===== */
 var FINDQ = [
   {k:'why', q:'What kind of session are you looking for?', hint:'You can pick more than one', multi:1, a:[['ax','Training that puts AI to work'],['team','Time for the team to rest and bond'],['year','A year-end or new-year gathering'],['lead','A session just for executives'],['guest','Hosting clients or partners'],['unsure','Not sure yet']]},
-  {k:'size', q:'How many people will join?', a:[['exec','Execs 4–12'],['s','20–40 people'],['m','40–100 people'],['l','100 or more'],['unsure','Not sure yet']]},
+  {k:'size', q:'How many people will join?', a:[['exec','Execs 4–12'],['s','10–40 people'],['m','40–100 people'],['l','100 or more'],['unsure','Not sure yet']]},
   {k:'time', q:'How much time can you set aside?', a:[['eve','An evening, 3–4 hours'],['half','Afternoon half day'],['day','A full day'],['unsure','Not sure yet']]},
   {k:'place', q:'Where would you like to hold it?', a:[['in','At our office'],['out','Outside training venue'],['unsure','Either is fine']]},
   {k:'access', q:'Can your team reach outside AI tools like Claude at work?', a:[['yes','Available'],['no','Blocked'],['unsure','Not sure']]}
@@ -1860,8 +1860,8 @@ function vSeason(){
   buySteps() + newsBox();
 }
 /* 인원별 고르기: 상품 카드 + 인원 선택 (R8) */
-var PCARD = [['CHA&I Salon','4 hours','20–30 people','Four teas, one partner agent','#w-evening'],['Half-day workshop','6 hours','20–30 people','For teams that can’t clear a full day','#w-office'],['Full-day workshop','8 hours','20–40 people','Finish one team project','#w-outdoor'],['AI Tea Lounge','2 hours','20–100 people','5-min conference experience','#contact'],['Tea talk','60–90 minutes','30–400 people','Company events, tea and AI','#contact'],['Four-season program','Quarterly','20–30 people','Seasonal agent check-ins','#program'],['Leaders’ Tea Table','4–5 hours','4–12 · executives','Execs only · custom quote','#w-private']];
-var PSIZE = [['Execs 4–12','Private',[6]],['20–40 people','One each + a team agent',[0,1,2]],['40–100 people','Team agents · 5-min taste',[1,3]],['100–400 people','Demo · reps practice',[4,3]]];
+var PCARD = [['CHA&I Salon','4 hours','20–30 people','Four teas, one partner agent','#w-evening'],['CHA&I Blend','6 hours','10–30 people','For teams that can’t clear a full day','#w-office'],['CHA&I Brew','8 hours','20–40 people','Finish one team project','#w-outdoor'],['AI Tea Lounge','2 hours','20–100 people','5-min conference experience','#contact'],['Tea talk','60–90 minutes','30–400 people','Company events, tea and AI','#contact'],['Four-season program','Quarterly','20–30 people','Seasonal agent check-ins','#program'],['Leaders’ Tea Table','4–5 hours','4–12 · executives','Execs only · custom quote','#w-private']];
+var PSIZE = [['Execs 4–12','Private',[6]],['10–40 people','One each + a team agent',[0,1,2]],['40–100 people','Team agents · 5-min taste',[1,3]],['100–400 people','Demo · reps practice',[4,3]]];
 function sizeSection(full){
   var on = PSIZE[1][2];
   return '<section class="section paper" id="sizes"><div class="wrap">' +
@@ -2179,7 +2179,7 @@ function vIntro(){
     '<div class="sec-head"><div><p class="eyebrow">At a glance</p><h2 class="h2 one">CHA&amp;I on one page</h2></div></div>' +
     '<dl class="it-grid">' +
       '<div><dt>What</dt><dd><ul class="ddl"><li class="ol">Everyone picks a real task</li><li class="ol">Hands-on agent workshop</li></ul></dd></div>' +
-      '<div><dt>How</dt><dd><ul class="ddl"><li class="ol">CHA&amp;I Salon · 4 hours</li><li class="ol">Half-day workshop · 6 hours</li><li class="ol">Full-day workshop · 8 hours</li><li class="ol">Private · executives</li></ul></dd></div>' +
+      '<div><dt>How</dt><dd><ul class="ddl"><li class="ol">CHA&amp;I Salon · 4 hours</li><li class="ol">CHA&amp;I Blend · 6 hours</li><li class="ol">CHA&amp;I Brew · 8 hours</li><li class="ol">Private · executives</li></ul></dd></div>' +
       '<div><dt>With whom</dt><dd><ul class="ddl"><li class="ol">Yoojin Lee (Bayu)</li><li class="ol">Sunghee Han (Simon)</li><li class="ol">Junhyuck Lee (Leo)</li></ul></dd></div>' +
       '<div><dt>What remains</dt><dd><ul class="ddl"><li class="ol">Team agents</li><li class="ol">Two-week commitment</li><li class="ol">Next-day one-page report</li><li class="ol">90-day check</li></ul></dd></div>' +
     '</dl>' +
@@ -2283,7 +2283,7 @@ function vHome(){
   '<section class="band">' + ph('fWorkshop', 1800) +
     '<div class="wrap"><p class="eyebrow" style="color:var(--lime)">Full day · 8 hours</p><h2 class="h1 one" style="font-size:clamp(32px,5vw,60px)">Clear a day and finish one team project.</h2>' +
     '<p class="lead">Away from messengers and meetings, spend eight hours finishing one team project, then close with demos and a 90-day promise. It works in your training room or an outside venue.</p>' +
-    '<div class="btns" style="margin-top:22px"><a class="btn btn-lime" href="#w-outdoor">See the full-day schedule</a></div></div>' +
+    '<div class="btns" style="margin-top:22px"><a class="btn btn-lime" href="#w-outdoor">See the CHA&amp;I Brew schedule</a></div></div>' +
   '</section>' +
 
   '<section class="section dark"><div class="wrap">' +
@@ -2294,7 +2294,7 @@ function vHome(){
   '<section class="section"><div class="wrap split">' +
     '<div style="display:flex;flex-direction:column;gap:18px">' +
       '<p class="eyebrow">For HR</p><h2 class="h2 one" style="font-size:clamp(24px,2.4vw,32px)">Salon, half-day, full-day, and executive private</h2>' +
-      '<p class="lead">There are four workshops. Start with CHA&amp;I Salon (4 hours); choose the half-day workshop (6 hours) when one team changes the same task, the full-day workshop (8 hours) to finish a team project, and the private session for CEOs and executives only. Either way, you can continue with 90-day follow-up.</p>' +
+      '<p class="lead">There are four workshops. Start with CHA&amp;I Salon (4 hours); when one team reworks the same task, CHA&amp;I Blend (half day, 6 hours); to finish a team project, CHA&amp;I Brew (full day, 8 hours); and for CEOs and executives only, the private session. Any of them can continue with a 90-day follow-up.</p>' +
       '<div class="btns"><a class="btn btn-lime" href="#workshop">Compare the four workshops</a><a class="btn btn-line" href="#class">See CHA&amp;I Class</a></div>' +
     '</div>' + ph('laptops', 1200) +
   '</div></section>';
@@ -2370,8 +2370,8 @@ function vWorkshop(){
 /* 워크샵 비교: SaaS 플랜 카드 (docs/ui-guide.md R8) — 칸마다 한 줄 */
 var PLANS = {
   evening:{tag:'Signature', name:'CHA&I Salon', big:'4 hours', sub:'18:00~22:00', best:'When starting out', f:['20–30 people · tables of 6','Your lounge or room','Four teas · one an hour','One partner agent']},
-  office:{tag:'Half day', name:'Half-day workshop', big:'6 hours', sub:'13:00~19:00', best:'To change team work', f:['20–30 people','Your office','Tea breaks + a closing cup','A team work agent']},
-  outdoor:{tag:'Full day', name:'Full-day workshop', big:'8 hours', sub:'09:30~17:30', best:'To finish a team project', f:['20–40 people','Your or outside venue','Morning tea + afternoon tea','One team project finished']},
+  office:{tag:'Half day', name:'CHA&I Blend', big:'6 hours', sub:'13:00~19:00', best:'To change team work', f:['10–30 people','Your office','Tea breaks + a closing cup','A team work agent']},
+  outdoor:{tag:'Full day', name:'CHA&I Brew', big:'8 hours', sub:'09:30~17:30', best:'To finish a team project', f:['20–40 people','Your or outside venue','Morning tea + afternoon tea','One team project finished']},
   private:{tag:'Private', name:'Leaders’ Tea Table', big:'4–5 hours', sub:'Half day · retreat · 1:1', best:'Executives only', f:['4–12 · executives','Exec room · hanok · tea room','One agent each · 1:1 help','Confidential · custom quote']},
 };
 function planCards(){
@@ -2419,7 +2419,7 @@ function flowSection(){
   '</div></section>';
 }
 /* 워크샵 카드: 사진 위 · 제목 한 줄 · 한 줄 소개 · 핵심 정보 한 줄 (Airbnb·Maven식 세로 카드, R17) */
-var WHOOK = {evening:'Four teas, one partner agent', office:'Six hours, one agent the team will use', outdoor:'Clear a day to finish one team project', private:'A closed tea table for CEOs and executives'};
+var WHOOK = {evening:'Four teas, one partner agent', office:'Six hours of blending AI into your work, like blending tea leaves', outdoor:'A full day, brewed strong, to finish one team project', private:'A closed tea table for CEOs and executives'};
 var WLEN = {evening:'4 hours', office:'6 hours', outdoor:'8 hours', private:'4–5 hours'};
 var WWHEN = {evening:'Evening', office:'Half day', outdoor:'Full day', private:'Private'};
 /* 워크샵 한눈 비교표 — 숫자는 크게, 글은 짧게, 사진과 강사 얼굴로 구분 */
@@ -2520,7 +2520,7 @@ function vProgram(){
     ['Q1 · Spring','Diagnosis and kickoff','team',['Company-wide AI usage survey','First agents in an afternoon office workshop','List of automation candidates by department']],
     ['Q2 · Summer','Role-specific deep dives','laptops',['Afternoon office workshops by role','Each department starts running one agent','Team leads join']],
     ['Q3 · Autumn','Tasting · Showcase','laugh',['Department agent demo day','Sharing good use cases internally','Choosing the next tasks to expand']],
-    ['Q4 · Winter','Year-end review','fWorkshop',['Full-day workshop (8 hours)','One-year results report','Proposal for next year']]
+    ['Q4 · Winter','Year-end review','fWorkshop',['CHA&I Brew (8 hours)','One-year results report','Proposal for next year']]
   ];
   return '<section class="hero lite">' +
     '<div class="hero-copy"><p class="eyebrow">Annual program</p><h1 class="h1 one" style="font-size:clamp(30px,3.2vw,46px)">We partner with one company for a full year</h1>' +
@@ -2545,7 +2545,7 @@ function vProgram(){
     '<div class="mtiles">' + [['Redesigned every quarter','Count how many agents are still in use'],['With your own company’s cases','Good team cases as material'],['In-house champions','1–2 per team help peers'],['Monthly tea session','30 minutes at lunch, together online'],['Coordinator check-in','30 minutes a month to align on progress'],['Online course pass','Review anytime with videos']].map(function(m, i){ return '<div class="mt"><span class="mt-n">' + (i + 1) + '</span><div><b class="ol">' + esc(m[0]) + '</b><p class="ol">' + esc(m[1]) + '</p></div></div>'; }).join('') + '</div>' +
   '</div></section>' +
   '<section class="band" style="min-height:440px">' + ph('fWorkshop', 1800) +
-    '<div class="wrap"><p class="eyebrow" style="color:var(--lime)">Q4 · Review</p><h2 class="h2 one" style="font-size:clamp(26px,3.6vw,46px)">End the year with a full-day review workshop.</h2></div>' +
+    '<div class="wrap"><p class="eyebrow" style="color:var(--lime)">Q4 · Review</p><h2 class="h2 one" style="font-size:clamp(26px,3.6vw,46px)">Close the year with a CHA&amp;I Brew review.</h2></div>' +
   '</section>' +
   '<section class="section"><div class="wrap">' +
     '<div class="sec-head"><div><p class="eyebrow">Compare</p><h2 class="h2">How is this different from a one-off workshop?</h2></div></div>' +
