@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240"><defs><clipPath id="c"><circle cx="120" cy="120" r="118"/></clipPath></defs><circle cx="120" cy="120" r="118" fill="#E6ECF2"/><g clip-path="url(#c)"><path d="M38 250 C40 196 70 172 120 170 C170 172 200 196 202 250 Z" fill="#26313D"/>
+<rect x="100" y="146" width="40" height="30" rx="12" fill="#323F4D"/>
+<path d="M100 160 h40 M100 167 h40" stroke="#1D2731" stroke-width="2" opacity=".5"/><path d="M62 214 C88 200 152 200 178 214 C180 226 160 232 120 232 C80 232 60 226 62 214 Z" fill="#1D2731"/>
+<ellipse cx="78" cy="214" rx="13" ry="10" fill="#F2D7C3"/><ellipse cx="164" cy="210" rx="13" ry="10" fill="#F2D7C3"/><rect x="108" y="128" width="24" height="26" rx="10" fill="#E4BFA6"/>
+<ellipse cx="120" cy="110" rx="34" ry="40" fill="#F2D7C3"/>
+<ellipse cx="86" cy="113" rx="6" ry="9" fill="#F2D7C3"/><ellipse cx="154" cy="113" rx="6" ry="9" fill="#F2D7C3"/>
+<path d="M105 112 h0.1 M135 112 h0.1" stroke="#2A2420" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M119 116 q-3 9 2 11" stroke="#E4BFA6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M110 134 q11 6 22 -1" stroke="#9C4F3F" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="99" cy="126" rx="7" ry="4" fill="#F0A99A" opacity=".45"/><ellipse cx="141" cy="126" rx="7" ry="4" fill="#F0A99A" opacity=".45"/>
+<path d="M84 106 C82 74 100 60 122 60 C146 60 160 74 157 104 C154 90 150 84 144 80 C132 82 114 80 104 74 C98 82 92 92 84 106 Z" fill="#262626"/>
+<path d="M104 74 C118 70 136 70 148 78" stroke="#444" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M97 98 q8 -4 15 -1 M128 97 q8 -3 15 1" stroke="#262626" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g transform="translate(156 46)"><rect x="0" y="0" width="54" height="34" rx="12" fill="#546C5D"/><path d="M14 34 l-4 10 l12 -10z" fill="#546C5D"/><text x="27" y="23" font-family="Georgia,serif" font-size="16" fill="#fff" text-anchor="middle" font-weight="700">AI</text></g></g></svg>
