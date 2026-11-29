@@ -3007,7 +3007,7 @@ function consentBox(){
     '<label class="check"><input type="checkbox" name="c_age" required><span>(Required) I am 14 or older</span></label>' +
     '<label class="check"><input type="checkbox" name="c_terms" required><span>(Required) I agree to the <a href="#terms" target="_blank" rel="noopener">Terms of Service</a></span></label>' +
     '<label class="check"><input type="checkbox" name="c_priv" required><span>(Required) I agree to the <a href="#privacy" target="_blank" rel="noopener">collection and use of personal information</a></span></label>' +
-    '<label class="check"><input type="checkbox" name="c_mk"><span>(Optional) Email me about new courses and offers</span></label>' +
+    '<label class="check"><input type="checkbox" name="c_mk"><span>(Optional) Send me the One Cup Letter (weekly) and news about new courses and offers</span></label>' +
     '<span class="err">Please agree to the required items</span></fieldset>';
 }
 function bindConsent(f){
@@ -3198,7 +3198,7 @@ function myDash(c, u){
       '<li><span class="muted">Name</span><b>' + esc(name) + '</b></li>' +
       '<li><span class="muted">Email</span><b class="ol">' + esc(p.email || u.email) + '</b></li>' +
       '<li><span class="muted">Login method</span><b>' + (LOGIN_BY[p.login_method] || 'Email') + '</b></li>' +
-      '<li><span class="muted">Course and offer emails</span><label class="sw"><input type="checkbox" data-mk' + (p.marketing_ok ? ' checked' : '') + '><i aria-hidden="true"></i><span class="sr">Updates</span></label></li>' +
+      '<li><span class="muted">One Cup Letter & course news email</span><label class="sw"><input type="checkbox" data-mk' + (p.marketing_ok ? ' checked' : '') + '><i aria-hidden="true"></i><span class="sr">Updates</span></label></li>' +
       (p.login_method === 'email' || !p.login_method ? '<li><span class="muted">Password</span><button type="button" class="btn btn-line btn-sm" data-pw>Change</button></li>' : '') +
       '<li><span class="muted">Playback devices ' + dv.length + '/4</span><button type="button" class="btn btn-line btn-sm" data-dev>Admin</button></li>' + '<li><span class="muted">Use as a company or group</span><a class="btn btn-line btn-sm" href="#learn?t=group">Group inquiry</a></li>' + '</ul><p class="my-leave"><button type="button" class="lnk" data-leave>Close account</button></p>';
     myBox(
