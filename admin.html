@@ -108,7 +108,7 @@ var CAT={biz:'기업 워크샵',salon:'살롱·원데이',cohort:'기수·라이
 function catOf(id){var r=String((SHOP[id]||{}).refund||'');return /기업/.test(r)?'biz':/살롱|원데이/.test(r)?'salon':/기수|라이브|정기/.test(r)?'cohort':/VOD/.test(r)?'vod':'etc';}
 var LOGIN={email:'이메일',kakao:'카카오',google:'구글'};
 var SRC={purchase:'직접 구매',company:'회사 배정',grant:'운영자 부여',free:'무료 수강'};
-var MENU=[['home','대시보드','dash'],['orders','주문·환불','orders'],['leads','문의 접수함','leads'],['members','회원','members'],['companies','기업','companies'],['courses','강의·키트','courses'],['voices','후기','courses'],['ship','키트 발송','ship'],['coupons','할인 코드','coupons'],['logs','작업 기록','logs'],['settings','설정','admins']];
+var MENU=[['home','대시보드','dash'],['orders','주문·환불','orders'],['leads','문의 접수함','leads'],['members','회원','members'],['companies','기업','companies'],['courses','강의·키트','courses'],['voices','후기','courses'],['ship','키트 발송','ship'],['coupons','할인 코드','coupons'],['news','한 잔 레터','news'],['logs','작업 기록','logs'],['settings','설정','admins']];
 var PERMS=[];function can(p){return PERMS.indexOf('all')>=0||PERMS.indexOf(p)>=0;}function menu(){return MENU.filter(function(x){return can(x[2]);});}
 function itemName(id){var it=SHOP[id];return it?(it.name||it.label||id):id;}
 function courseName(id){var c=COURSES.find(function(x){return x.id===id;});return c?c.title:id;}
@@ -118,7 +118,7 @@ dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.closest('[d
 function api(r,params){var q=Object.keys(params||{}).map(function(k){return '&'+k+'='+encodeURIComponent(params[k]);}).join('');
   return fetch('/api/admin/data?r='+r+q,{headers:{Authorization:'Bearer '+TOKEN}}).then(function(x){return x.json();});}
 function act(body){return fetch('/api/admin/data',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+TOKEN},body:JSON.stringify(body)}).then(function(x){return x.json();}).then(function(d){
-  if(!d.ok){var M={NO_MEMBER:'그 이메일로 가입한 회원이 없어요. 먼저 회원가입을 부탁해 주세요.',NO_SEATS:'남은 수강권이 없어요.',SEAT_EXPIRED:'이용 기간이 끝난 수강권이에요.',TOO_MUCH:'환불 가능 금액보다 많아요.',NOT_REFUNDABLE:'환불할 수 없는 주문이에요.',BAD_REQUEST:'입력값을 확인해 주세요. (이름·이메일·역할)',BUNNY_NOT_SET:'Bunny Stream이 아직 연결되지 않았어요. Vercel 환경 변수 3개를 넣어 주세요.',MFA_REQUIRED:'2단계 인증이 필요해요. 새로고침해 주세요.',VBANK_REFUND:'환불 받을 은행, 계좌번호, 예금주를 넣어 주세요.',NO_PERM:'이 작업을 할 권한이 없어요.',SELF:'나 자신은 뺄 수 없어요.',LAST_OWNER:'전체 권한 관리자가 한 명은 있어야 해요.',EMAIL_TAKEN:'이미 사이트 회원이나 다른 관리자 계정이 쓰는 이메일이에요. 관리자 전용으로 다른 이메일을 써 주세요. (사이트 회원 이메일을 관리자로 바꾸려면 그 회원이 먼저 탈퇴해야 해요)',AUTH_CREATE:'계정을 만들거나 바꾸지 못했어요. 잠시 뒤 다시 해 주세요.',PW_CHANGE:'먼저 새 비밀번호를 정해 주세요. 새로고침해 주세요.',STORAGE:'저장소에 연결하지 못했어요.',NO_CONSENT:'게시 동의를 받은 후기만 공개할 수 있어요.',PG:'토스에서 취소를 거절했어요. 상점관리자에서 확인해 주세요.'};toast(M[d.code]||('처리하지 못했어요 ('+(d.message||d.code||'')+')'));throw new Error(d.code);}return d;});}
+  if(!d.ok){var M={NO_MEMBER:'그 이메일로 가입한 회원이 없어요. 먼저 회원가입을 부탁해 주세요.',NO_SEATS:'남은 수강권이 없어요.',SEAT_EXPIRED:'이용 기간이 끝난 수강권이에요.',TOO_MUCH:'환불 가능 금액보다 많아요.',NOT_REFUNDABLE:'환불할 수 없는 주문이에요.',BAD_REQUEST:'입력값을 확인해 주세요. (이름·이메일·역할)',BUNNY_NOT_SET:'Bunny Stream이 아직 연결되지 않았어요. Vercel 환경 변수 3개를 넣어 주세요.',MFA_REQUIRED:'2단계 인증이 필요해요. 새로고침해 주세요.',VBANK_REFUND:'환불 받을 은행, 계좌번호, 예금주를 넣어 주세요.',NO_PERM:'이 작업을 할 권한이 없어요.',NEWS_LOCKED:'이미 보내기 시작한 호는 고칠 수 없어요.',MAIL_NOT_SET:'메일 서버가 아직 연결되지 않았어요 (SMTP_USER·SMTP_PASS).',MAIL_FAIL:'메일을 보내지 못했어요. 메일 서버 설정을 확인해 주세요.',QUIET_HOURS:'밤 9시~아침 8시에는 보낼 수 없어요.',SELF:'나 자신은 뺄 수 없어요.',LAST_OWNER:'전체 권한 관리자가 한 명은 있어야 해요.',EMAIL_TAKEN:'이미 사이트 회원이나 다른 관리자 계정이 쓰는 이메일이에요. 관리자 전용으로 다른 이메일을 써 주세요. (사이트 회원 이메일을 관리자로 바꾸려면 그 회원이 먼저 탈퇴해야 해요)',AUTH_CREATE:'계정을 만들거나 바꾸지 못했어요. 잠시 뒤 다시 해 주세요.',PW_CHANGE:'먼저 새 비밀번호를 정해 주세요. 새로고침해 주세요.',STORAGE:'저장소에 연결하지 못했어요.',NO_CONSENT:'게시 동의를 받은 후기만 공개할 수 있어요.',PG:'토스에서 취소를 거절했어요. 상점관리자에서 확인해 주세요.'};toast(M[d.code]||('처리하지 못했어요 ('+(d.message||d.code||'')+')'));throw new Error(d.code);}return d;});}
 /* 필터 막대 공통: 기간(시작·끝 날짜) + 빠른 선택(오늘·7일·30일·이번 달) */
 function kday(off){return new Date(Date.now()+9*3600e3+(off||0)*864e5).toISOString().slice(0,10);}
 function rangeBox(pre){return '<span class="rng"><input type="date" id="'+pre+'F" aria-label="시작일"><span class="muted">~</span><input type="date" id="'+pre+'T" aria-label="끝일"><select id="'+pre+'Q" aria-label="빠른 기간"><option value="">기간 전체</option><option value="0">오늘</option><option value="7">최근 7일</option><option value="30">최근 30일</option><option value="m">이번 달</option></select></span>';}
@@ -595,6 +595,61 @@ V.coupons=function(m){api('coupons').then(function(d){var L=d.coupons,CT=d.cats;
   $$('[data-ce]',m).forEach(function(b){b.onclick=function(){edit(L.find(function(c){return c.code===b.getAttribute('data-ce');}));};});
   $$('[data-ct]',m).forEach(function(b){b.onclick=function(){act({action:'coupon_toggle',code:b.getAttribute('data-ct'),active:b.getAttribute('data-v')==='1'}).then(function(){V.coupons(m);});};});
 });};
+
+/* ── 한 잔 레터: 쓰기 → 미리보기 → 나에게 테스트 → 동의한 분들께 보내기 (수신거부는 링크로 자동) ── */
+var NST={draft:['임시 저장',''],sending:['보내는 중','amber'],sent:['보냄','green']};
+V.news=function(m){api('news').then(function(d){var L=d.issues,A=d.audience;
+  m.innerHTML='<div class="dhead"><div><h1>한 잔 레터</h1><p class="sub" style="margin:0">회원가입 때 소식 메일에 동의한 회원과 구독 칸으로 신청한 분께만 보내요. 수신거부한 주소는 자동으로 빠져요.</p></div><div class="dctl"><button class="btn p" id="nNew">새 호 쓰기</button></div></div>'+
+    '<div class="cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 18px">'+
+      '<div class="card"><div class="small muted">지금 보내면 받는 분</div><div style="font-size:26px;font-weight:800">'+A.total+'명</div></div>'+
+      '<div class="card"><div class="small muted">회원 · 소식 메일 동의</div><div style="font-size:22px;font-weight:700">'+A.members+'</div></div>'+
+      '<div class="card"><div class="small muted">구독 칸 신청</div><div style="font-size:22px;font-weight:700">'+A.subs+'</div></div>'+
+      '<div class="card"><div class="small muted">수신거부</div><div style="font-size:22px;font-weight:700">'+A.suppressed+'</div></div></div>'+
+    (d.mailReady?'':'<p class="tag amber" style="display:block;padding:10px 14px;margin:0 0 14px">메일 서버가 아직 연결되지 않아 보낼 수 없어요. Vercel 환경 변수 SMTP_USER·SMTP_PASS를 넣으면 바로 열려요. (쓰기·미리보기는 지금도 돼요)</p>')+
+    (d.quiet?'<p class="small muted" style="margin:0 0 14px">지금은 밤 9시~아침 8시라 보내기가 잠겨 있어요. (따로 야간 동의를 받지 않은 광고 메일은 이 시간에 보내면 안 돼요)</p>':'')+
+    (L.length?'<div class="tw"><table><thead><tr><th>호 · 제목</th><th>상태</th><th class="num">보냄 / 대상</th><th>만든 날</th><th>보낸 날</th><th></th></tr></thead><tbody>'+L.map(function(n){var st=NST[n.status]||[n.status,''];
+      return '<tr><td><b>#'+n.id+'</b> '+esc(n.subject)+'</td><td>'+tag(st[0],st[1])+'</td><td class="num">'+(n.total!=null?n.sent+' / '+n.total+(n.failed?' <span class="small muted">(실패 '+n.failed+')</span>':''):'-')+'</td><td>'+day(n.created_at)+'</td><td>'+(n.sent_at?dt(n.sent_at):'-')+'</td><td><button class="btn" data-no="'+n.id+'">열기</button></td></tr>';}).join('')+'</tbody></table></div>':'<p class="muted">아직 쓴 호가 없어요. "새 호 쓰기"로 시작해요.</p>');
+  $('#nNew').onclick=function(){newsEdit(m,null,d);};
+  $$('[data-no]',m).forEach(function(b){b.onclick=function(){api('news',{id:b.getAttribute('data-no')}).then(function(x){newsEdit(m,x.issue,d);});};});
+});};
+function newsPreview(html){/* 관리 화면에서도 그림이 보이게 사이트 주소를 상대 경로로 */
+  var h=String(html||'').replace(/https:\/\/www\.chaand\.ai\//g,'/').replace(/\{\{UNSUBSCRIBE\}\}/g,'#').replace(/\{\{BIZNAME\}\}/g,'CHA&amp;I').replace(/\{\{ADDRESS\}\}/g,'');
+  var f=$('#nPrev');if(f)f.srcdoc=h;}
+function newsEdit(m,n,d){n=n||{status:'draft',subject:'',preheader:'',html:''};var lock=n.status!=='draft';
+  m.innerHTML='<div class="dhead"><div><p class="small"><a href="#news" id="nBack">← 한 잔 레터 목록</a></p><h1>'+(n.id?'#'+n.id+' ':'새 호 ')+(lock?tag((NST[n.status]||[''])[0],(NST[n.status]||['',''])[1]):'')+'</h1></div><div class="dctl">'+
+    (lock?'':'<button class="btn" id="nSave">저장</button>')+(n.id?'<button class="btn" id="nTest">나에게 테스트</button>':'')+(n.id&&n.status!=='sent'?'<button class="btn p" id="nSend">'+(n.status==='sending'?'이어서 보내기':'보내기')+'</button>':'')+(n.id&&!lock?'<button class="btn" id="nDel">지우기</button>':'')+'</div></div>'+
+    '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start" class="nwrap">'+
+      '<div class="f">'+
+        '<label>제목 (앞에 “(광고)”가 자동으로 붙어요)<input id="nS" value="'+esc(n.subject)+'"'+(lock?' readonly':'')+' placeholder="예: 🍵 한 잔 레터 #2 | ..."></label>'+
+        '<label>받은편지함 미리보기 문구 (선택)<input id="nP" value="'+esc(n.preheader||'')+'"'+(lock?' readonly':'')+'></label>'+
+        '<label>본문 HTML <span class="small muted">— 파일을 끌어오거나 붙여 넣어요. 그림은 https://www.chaand.ai/img/news/… 주소로 넣어요</span>'+(lock?'':'<input type="file" id="nF" accept=".html,text/html" style="margin:6px 0">')+'<textarea id="nH" rows="18" style="font-family:Menlo,Consolas,monospace;font-size:12px"'+(lock?' readonly':'')+'>'+esc(n.html)+'</textarea></label>'+
+        '<ul class="small muted" style="margin:0;padding-left:18px;line-height:1.8"><li>{{UNSUBSCRIBE}} 자리에 받는 분마다 수신거부 링크가 들어가요. 없으면 맨 아래에 자동으로 붙어요.</li><li>{{BIZNAME}} · {{ADDRESS}}는 사업자 정보 환경 변수(BIZ_NAME·BIZ_ADDRESS)로 채워져요.</li><li>밤 9시~아침 8시에는 보낼 수 없어요. 한 번 보낸 분에게는 같은 호가 다시 가지 않아요.</li></ul>'+
+      '</div>'+
+      '<div><p class="small muted" style="margin:0 0 6px">미리보기</p><iframe id="nPrev" sandbox="" title="미리보기" style="width:100%;height:78vh;border:1px solid #E3E6EA;border-radius:12px;background:#F3F1EC"></iframe></div>'+
+    '</div><div id="nProg"></div>';
+  if(window.innerWidth<900)$('.nwrap').style.gridTemplateColumns='minmax(0,1fr)';
+  newsPreview(n.html);
+  $('#nBack').onclick=function(e){e.preventDefault();V.news(m);};
+  var H=$('#nH');H.oninput=function(){newsPreview(H.value);};
+  if($('#nF'))$('#nF').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){H.value=r.result;newsPreview(H.value);var t=String(r.result).match(/<title>([\s\S]*?)<\/title>/i);if(t&&!$('#nS').value)$('#nS').value=t[1].replace(/^\(광고\)\s*/,'').trim();};r.readAsText(f);};
+  var save=function(){return act({action:'news_save',id:n.id||'',subject:$('#nS').value,preheader:$('#nP').value,html:H.value}).then(function(x){n.id=x.id;return x;});};
+  if($('#nSave'))$('#nSave').onclick=function(){save().then(function(x){toast('저장했어요');api('news',{id:x.id}).then(function(y){newsEdit(m,y.issue,d);});});};
+  if($('#nDel'))$('#nDel').onclick=function(){openDlg('<h3>이 호를 지울까요?</h3><p>아직 보내지 않은 호라 지워도 받은 분은 없어요.</p><div class="acts"><button class="btn" data-close>닫기</button><button class="btn p" id="nDelGo">지우기</button></div>');$('#nDelGo').onclick=function(){act({action:'news_delete',id:n.id}).then(function(){closeDlg();toast('지웠어요');V.news(m);});};};
+  if($('#nTest'))$('#nTest').onclick=function(){openDlg('<h3>테스트 메일 보내기</h3><div class="f"><label>받을 주소<input id="nTo" value="'+esc(ME.email)+'"></label><p class="small muted">제목 앞에 [테스트]가 붙어요. 저장한 내용으로 보내요.</p><div class="acts"><button class="btn" data-close>닫기</button><button class="btn p" id="nTestGo">보내기</button></div></div>');
+    $('#nTestGo').onclick=function(){var go=function(){return act({action:'news_test',id:n.id,to:$('#nTo').value.trim()});};(lock?go():save().then(go)).then(function(x){closeDlg();toast(x.to+'로 보냈어요');});};};
+  if($('#nSend'))$('#nSend').onclick=function(){api('news').then(function(z){var A=z.audience;
+    openDlg('<h3>#'+n.id+' 보내기</h3><p><b>'+A.total+'명</b>에게 보내요. (회원 동의 '+A.members+' · 구독 '+A.subs+' · 수신거부 '+A.suppressed+'명 제외)</p>'+
+      '<ul class="small" style="line-height:1.9;padding-left:18px"><li>제목: '+esc($('#nS').value.indexOf('(광고)')===0?$('#nS').value:'(광고) '+$('#nS').value)+'</li><li>나에게 테스트로 먼저 받아 봤나요?</li><li>보내는 동안 이 화면을 닫지 마세요. 닫혀도 "이어서 보내기"로 남은 분께만 이어서 보내요.</li></ul>'+
+      '<label class="ck"><input type="checkbox" id="nOk"> 내용을 확인했고, 동의한 분들께 보내요</label><div class="acts"><button class="btn" data-close>닫기</button><button class="btn p" id="nGo" disabled>보내기</button></div>');
+    $('#nOk').onchange=function(){$('#nGo').disabled=!this.checked;};
+    $('#nGo').onclick=function(){closeDlg();(lock?Promise.resolve():save()).then(function(){newsRun(m,n,d);});};});};
+}
+function newsRun(m,n,d){var P=$('#nProg');P.innerHTML='<div class="card" style="margin-top:16px"><b>보내는 중…</b> <span id="nPg">준비 중</span><div style="height:8px;background:#EEF0EC;border-radius:99px;margin-top:10px;overflow:hidden"><i id="nBar" style="display:block;height:100%;width:0;background:#546C5D"></i></div></div>';
+  var step=function(){act({action:'news_send',id:n.id}).then(function(x){var pct=x.total?Math.round((x.sent+x.failed)/x.total*100):100;$('#nPg').textContent=(x.sent+x.failed)+' / '+x.total+'명'+(x.failed?' (실패 '+x.failed+')':'');$('#nBar').style.width=pct+'%';
+      if(x.done){toast('다 보냈어요');setTimeout(function(){api('news',{id:n.id}).then(function(y){newsEdit(m,y.issue,d);});},800);return;}
+      if(!x.batch){$('#nPg').textContent+=' · 더 보낼 수 없어서 멈췄어요. 잠시 뒤 "이어서 보내기"를 눌러 주세요.';return;}
+      setTimeout(step,400);}).catch(function(){$('#nPg').textContent+=' · 멈췄어요. "이어서 보내기"로 이어서 보낼 수 있어요.';});};
+  step();}
 
 /* ── 후기·레퍼런스: 공개한 것만 사이트 홈에 보여요 (없으면 사이트에 칸이 안 생김) ── */
 V.voices=function(m){api('voices').then(function(d){var L=d.voices;

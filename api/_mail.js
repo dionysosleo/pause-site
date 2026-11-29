@@ -19,6 +19,15 @@ function wrap(title, rows, body, foot) {
     '<p style="font-size:12px;color:#8A8F96;margin:28px 0 0;border-top:1px solid #E3E6EA;padding-top:14px">이 메일은 거래에 필요한 안내라 수신 동의와 관계없이 보내요. 문의: ' + esc(process.env.SMTP_USER || '') + '<br>CHA&amp;I · <a href="' + SITE + '/terms" style="color:#8A8F96">이용약관</a> · <a href="' + SITE + '/privacy" style="color:#8A8F96">개인정보처리방침</a> · <a href="' + SITE + '/refund" style="color:#8A8F96">취소·환불정책</a></p></div>';
 }
 function text(title, rows, lines) { return [title, ''].concat(rows.map(r => r[0] + ': ' + r[1])).concat([''], lines || []).join('\n'); }
+/* 뉴스레터 한 통: 수신거부 헤더(RFC 8058 원클릭)를 붙여 보냄. 실패 이유를 돌려줌 */
+async function sendNews(to, subject, html, txt, unsubUrl) {
+  if (!ready() || !to) return { skipped: true };
+  try {
+    await transport().sendMail({ from: process.env.MAIL_FROM || ('CHA&I 한 잔 레터 <' + process.env.SMTP_USER + '>'), to, subject, html, text: txt,
+      headers: { 'List-Unsubscribe': '<' + unsubUrl + '>, <mailto:' + process.env.SMTP_USER + '?subject=unsubscribe>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } });
+    return { sent: true };
+  } catch (e) { console.error('news mail', e && e.message); return { sent: false, error: String(e && e.message || '').slice(0, 120) }; }
+}
 async function send(to, subject, html, txt) {
   if (!ready() || !to) return { skipped: true };
   try { await transport().sendMail({ from: process.env.MAIL_FROM || ('CHA&I <' + process.env.SMTP_USER + '>'), to, subject, html, text: txt }); return { sent: true }; }
@@ -70,4 +79,4 @@ function ops(subject, lines, link) {
   const foot = '<p style="margin:16px 0 0"><a href="' + SITE + (link || '/admin') + '">관리자 화면에서 보기</a></p>';
   return send(to, '[CHA&I 운영] ' + subject, wrap(subject, rows, '', foot), text(subject, rows, [SITE + (link || '/admin')]));
 }
-module.exports = { ready, send, orderConfirm, refundDone, companyInvite, courseOpen, leadAck, ops };
+module.exports = { sendNews, ready, send, orderConfirm, refundDone, companyInvite, courseOpen, leadAck, ops };
