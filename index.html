@@ -1884,7 +1884,7 @@ document.addEventListener('click', function(e){
 var app = $('#app');
 function page(name){
   document.body.classList.toggle('sell', name === 'course');
-  var hc = $('#hdCta'), onl = ['online','course','learn','class'].indexOf(name) >= 0; if(hc){ hc.textContent = name === 'class' ? '제작 상담' : onl ? '수강 문의' : '워크샵 문의'; hc.setAttribute('href', name === 'class' ? '#learn?t=make' : onl ? '#learn' : '#contact'); }
+  var hc = $('#hdCta'), onl = ['online','course','learn','class'].indexOf(name) >= 0; if(hc){ hc.textContent = name === 'class' ? '제작 상담' : onl ? '수강 문의' : 'CHA&I 문의'; hc.setAttribute('href', name === 'class' ? '#learn?t=make' : onl ? '#learn' : '#contact'); }
   if(name === 'learn') name = 'class';
   $$('#gnb a').forEach(function(a){ var on = a.getAttribute('data-nav') === name || (name === 'wdetail' && a.getAttribute('data-nav') === 'workshop'); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
 }
@@ -3581,7 +3581,7 @@ function vProposal(){
       '<label class="field">연락처<input name="phone" type="tel" autocomplete="tel"></label>' +
       '<label class="field">예상 인원<input name="size" inputmode="numeric" placeholder="예: 25명"></label>' +
       CONSENT +
-      '<div class="full btns"><button class="btn btn-lime" type="submit">제안서 받기</button><a class="btn btn-line" href="#contact">자세한 워크샵 문의로</a></div>' +
+      '<div class="full btns"><button class="btn btn-lime" type="submit">제안서 받기</button><a class="btn btn-line" href="#contact">자세한 CHA&amp;I 문의로</a></div>' +
     '</form>' +
   '</div></section>';
 }
@@ -3614,8 +3614,9 @@ function estimate(id, n){
 }
 /* 문의 유형: 강의 제작 + CHA&I 워크샵을 한 줄로 (R21) */
 var CTYPES = [['make','강사·개인','강의 제작 상담','내 강의를 CHA&amp;I 클래스로','#learn?t=make'],['evening','4시간 · 20~30명','','네 잔의 차와 파트너 에이전트'],['office','6시간 · 10~30명','','내 일에 AI를 섞는 반나절'],['outdoor','8시간 · 20~40명','','팀 과제 하나를 끝까지'],['party','4시간 · 40~100명','','조마다 에이전트 하나'],['private','임원 4~12명','','대표·임원진만, 따로 견적']];
+function wName(id){ return (PLANS[id] || {}).name || ''; }
 function ctypes(cur){
-  return '<nav class="ltypes" aria-label="문의 유형">' + CTYPES.map(function(x){ var w = x[2] ? null : wById(x[0]); if(!x[2] && !w) return ''; var nm = x[2] || w.badge, href = x[4] || '#contact?type=' + x[0]; return '<a href="' + href + '"' + (x[0] === cur ? ' aria-current="page"' : '') + '><small>' + x[1] + '</small><b>' + esc(nm) + '</b><span>' + x[3] + '</span></a>'; }).join('') + '</nav>';
+  return '<nav class="ltypes" aria-label="문의 유형">' + CTYPES.map(function(x){ var w = x[2] ? null : wById(x[0]); if(!x[2] && !w) return ''; var nm = x[2] || wName(x[0]), href = x[4] || '#contact?type=' + x[0]; return '<a href="' + href + '"' + (x[0] === cur ? ' aria-current="page"' : '') + '><small>' + x[1] + '</small><b>' + esc(nm) + '</b><span>' + x[3] + '</span></a>'; }).join('') + '</nav>';
 }
 function vContact(q){
   var type = (q.match(/type=([^&]+)/) || [])[1] || '';
@@ -3627,7 +3628,7 @@ function vContact(q){
   return '<section class="ct-hero">' + ph('teapot', 1800, '', true) + '<div class="wrap"><p class="eyebrow" style="color:var(--lime)">Let&#39;s have tea</p><p class="h2 one" style="color:#fff">차 한 잔 하면서 이야기 나눠요.</p></div></section>' +
   '<section class="section tight"><div class="wrap" style="max-width:880px">' +
     '<p class="eyebrow">Contact</p><h1 class="h1 one" style="font-size:clamp(30px,4.4vw,50px)">CHA&amp;I 문의</h1>' + ctypes(wById(type) ? type : '') +
-    '<h2 class="h2 one" style="font-size:clamp(22px,2.6vw,30px);margin:0">' + (wById(type) ? esc(wById(type).badge) + ' 문의' : 'CHA&amp;I 워크샵 문의') + '</h2>' +
+    '<h2 class="h2 one" style="font-size:clamp(22px,2.6vw,30px);margin:0">' + (wById(type) ? esc(wName(type)) + ' 문의' : 'CHA&amp;I 워크샵 문의') + '</h2>' +
     '<p class="lead" style="margin:12px 0 12px">아는 만큼만 적어 주세요. 확인하는 대로 연락드려요.</p>' +
     '<p style="margin:0 0 32px;display:flex;flex-wrap:wrap;gap:0 18px"><a class="lnk" href="#proposal">제안서만 먼저 받고 싶다면 → 제안서 받기</a><a class="lnk" href="#find">어떤 워크샵이 맞을지 모르겠다면 → 2분 찾기</a></p>' + (fd ? '<p class="fd-from">2분 찾기에서 고른 답을 아래 ‘하고 싶은 이야기’에 옮겨 놨어요. 고쳐도 돼요.</p>' : '') + (sz ? '<p class="fd-from">연말·연초 시즌 문의예요. 희망 시기만 적어 주시면 맞는 구성을 제안해 드려요.</p>' : '') +
     '<form class="form" data-form="contact" novalidate>' +
@@ -3652,7 +3653,7 @@ function bindContact(){
   var f = $('form[data-form="contact"]');
   bindForm(f, function(){
     var d = new FormData(f), ts = f.elements.type;
-    var data = {_item:(f.elements.type.value || ''), kind:'CHA&I 워크샵 문의 · ' + ((wById(f.elements.type.value) || {}).badge || '미정'), company:d.get('company'), name:d.get('name'), email:d.get('email'), phone:d.get('phone') || '', program:ts.options[ts.selectedIndex].text, size:d.get('size') ? d.get('size') + '명' : '', when:d.get('when') || '', place:d.get('place') || '', estimate:(function(){ var e = estimate(d.get('type'), d.get('size')); return !e ? '' : e.quote || e.over ? '상담 후 견적' : d.get('size') ? won(e.total) : ''; })(), roles:d.getAll('role').join(', '), access:d.get('access') || '모름', proposal:d.get('proposal') ? '예' : '아니요', msg:d.get('msg') || ''};
+    var data = {_item:(f.elements.type.value || ''), kind:'CHA&I 워크샵 문의 · ' + (wName(f.elements.type.value) || '미정'), company:d.get('company'), name:d.get('name'), email:d.get('email'), phone:d.get('phone') || '', program:ts.options[ts.selectedIndex].text, size:d.get('size') ? d.get('size') + '명' : '', when:d.get('when') || '', place:d.get('place') || '', estimate:(function(){ var e = estimate(d.get('type'), d.get('size')); return !e ? '' : e.quote || e.over ? '상담 후 견적' : d.get('size') ? won(e.total) : ''; })(), roles:d.getAll('role').join(', '), access:d.get('access') || '모름', proposal:d.get('proposal') ? '예' : '아니요', msg:d.get('msg') || ''};
     sendLead(data).then(function(sent){
       var withP = data.proposal === '예';
       if(sent){ openDialog('<h2>문의를 받았어요</h2><p style="margin:0">' + esc(data.email) + '로 확인하는 대로 연락드릴게요.</p>' + (withP ? proposalBox() : '') + '<button type="button" class="btn btn-line" data-close>닫기</button>'); return; }

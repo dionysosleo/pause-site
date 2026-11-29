@@ -1892,7 +1892,7 @@ document.addEventListener('click', function(e){
 var app = $('#app');
 function page(name){
   document.body.classList.toggle('sell', name === 'course');
-  var hc = $('#hdCta'), onl = ['online','course','learn','class'].indexOf(name) >= 0; if(hc){ hc.textContent = name === 'class' ? 'Production consult' : onl ? 'Course inquiry' : 'Workshop inquiry'; hc.setAttribute('href', name === 'class' ? '#learn?t=make' : onl ? '#learn' : '#contact'); }
+  var hc = $('#hdCta'), onl = ['online','course','learn','class'].indexOf(name) >= 0; if(hc){ hc.textContent = name === 'class' ? 'Production consult' : onl ? 'Course inquiry' : 'Contact CHA&I'; hc.setAttribute('href', name === 'class' ? '#learn?t=make' : onl ? '#learn' : '#contact'); }
   if(name === 'learn') name = 'class';
   $$('#gnb a').forEach(function(a){ var on = a.getAttribute('data-nav') === name || (name === 'wdetail' && a.getAttribute('data-nav') === 'workshop'); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
 }
@@ -3589,7 +3589,7 @@ function vProposal(){
       '<label class="field">Phone<input name="phone" type="tel" autocomplete="tel"></label>' +
       '<label class="field">Expected group size<input name="size" inputmode="numeric" placeholder="e.g., 25 people"></label>' +
       CONSENT +
-      '<div class="full btns"><button class="btn btn-lime" type="submit">Get the brochure</button><a class="btn btn-line" href="#contact">Go to the detailed workshop inquiry</a></div>' +
+      '<div class="full btns"><button class="btn btn-lime" type="submit">Get the brochure</button><a class="btn btn-line" href="#contact">Go to the full CHA&amp;I inquiry</a></div>' +
     '</form>' +
   '</div></section>';
 }
@@ -3622,8 +3622,9 @@ function estimate(id, n){
 }
 /* 문의 유형: 강의 제작 + CHA&I 워크샵을 한 줄로 (R21) */
 var CTYPES = [['make','Instructors · individuals','Course production consultation','Your course with CHA&amp;I Class','#learn?t=make'],['evening','4 hours · 20–30 people','','Four teas, one partner agent'],['office','6 hours · 10–30 people','','A half day blending AI into your work'],['outdoor','8 hours · 20–40 people','','Finish one team project'],['party','4 hours · 40–100 people','','One agent per table'],['private','Execs 4–12','','Execs only · custom quote']];
+function wName(id){ return (PLANS[id] || {}).name || ''; }
 function ctypes(cur){
-  return '<nav class="ltypes" aria-label="Inquiry type">' + CTYPES.map(function(x){ var w = x[2] ? null : wById(x[0]); if(!x[2] && !w) return ''; var nm = x[2] || w.badge, href = x[4] || '#contact?type=' + x[0]; return '<a href="' + href + '"' + (x[0] === cur ? ' aria-current="page"' : '') + '><small>' + x[1] + '</small><b>' + esc(nm) + '</b><span>' + x[3] + '</span></a>'; }).join('') + '</nav>';
+  return '<nav class="ltypes" aria-label="Inquiry type">' + CTYPES.map(function(x){ var w = x[2] ? null : wById(x[0]); if(!x[2] && !w) return ''; var nm = x[2] || wName(x[0]), href = x[4] || '#contact?type=' + x[0]; return '<a href="' + href + '"' + (x[0] === cur ? ' aria-current="page"' : '') + '><small>' + x[1] + '</small><b>' + esc(nm) + '</b><span>' + x[3] + '</span></a>'; }).join('') + '</nav>';
 }
 function vContact(q){
   var type = (q.match(/type=([^&]+)/) || [])[1] || '';
@@ -3635,7 +3636,7 @@ function vContact(q){
   return '<section class="ct-hero">' + ph('teapot', 1800, '', true) + '<div class="wrap"><p class="eyebrow" style="color:var(--lime)">Let&#39;s have tea</p><p class="h2 one" style="color:#fff">Let’s talk over a cup of tea.</p></div></section>' +
   '<section class="section tight"><div class="wrap" style="max-width:880px">' +
     '<p class="eyebrow">Contact</p><h1 class="h1 one" style="font-size:clamp(30px,4.4vw,50px)">Contact CHA&amp;I</h1>' + ctypes(wById(type) ? type : '') +
-    '<h2 class="h2 one" style="font-size:clamp(22px,2.6vw,30px);margin:0">' + (wById(type) ? esc(wById(type).badge) + ' Contact' : 'CHA&amp;I workshop inquiry') + '</h2>' +
+    '<h2 class="h2 one" style="font-size:clamp(22px,2.6vw,30px);margin:0">' + (wById(type) ? esc(wName(type)) + ' Contact' : 'CHA&amp;I workshop inquiry') + '</h2>' +
     '<p class="lead" style="margin:12px 0 12px">Write only what you know. We will get back to you soon.</p>' +
     '<p style="margin:0 0 32px;display:flex;flex-wrap:wrap;gap:0 18px"><a class="lnk" href="#proposal">Just want the proposal first? → Get the brochure</a><a class="lnk" href="#find">Not sure which workshop fits? → 2-minute finder</a></p>' + (fd ? '<p class="fd-from">We’ve copied your 2-minute finder answers into the message below. Feel free to edit.</p>' : '') + (sz ? '<p class="fd-from">This is a year-end/new-year inquiry. Just tell us your preferred timing and we’ll suggest a format.</p>' : '') +
     '<form class="form" data-form="contact" novalidate>' +
@@ -3660,7 +3661,7 @@ function bindContact(){
   var f = $('form[data-form="contact"]');
   bindForm(f, function(){
     var d = new FormData(f), ts = f.elements.type;
-    var data = {_item:(f.elements.type.value || ''), kind:'CHA&I workshop inquiry · ' + ((wById(f.elements.type.value) || {}).badge || 'Undecided'), company:d.get('company'), name:d.get('name'), email:d.get('email'), phone:d.get('phone') || '', program:ts.options[ts.selectedIndex].text, size:d.get('size') ? d.get('size') + ' people' : '', when:d.get('when') || '', place:d.get('place') || '', estimate:(function(){ var e = estimate(d.get('type'), d.get('size')); return !e ? '' : e.quote || e.over ? 'Quote after consultation' : d.get('size') ? won(e.total) : ''; })(), roles:d.getAll('role').join(', '), access:d.get('access') || 'Unknown', proposal:d.get('proposal') ? 'Yes' : 'No', msg:d.get('msg') || ''};
+    var data = {_item:(f.elements.type.value || ''), kind:'CHA&I workshop inquiry · ' + (wName(f.elements.type.value) || 'Undecided'), company:d.get('company'), name:d.get('name'), email:d.get('email'), phone:d.get('phone') || '', program:ts.options[ts.selectedIndex].text, size:d.get('size') ? d.get('size') + ' people' : '', when:d.get('when') || '', place:d.get('place') || '', estimate:(function(){ var e = estimate(d.get('type'), d.get('size')); return !e ? '' : e.quote || e.over ? 'Quote after consultation' : d.get('size') ? won(e.total) : ''; })(), roles:d.getAll('role').join(', '), access:d.get('access') || 'Unknown', proposal:d.get('proposal') ? 'Yes' : 'No', msg:d.get('msg') || ''};
     sendLead(data).then(function(sent){
       var withP = data.proposal === 'Yes';
       if(sent){ openDialog('<h2>We received your inquiry</h2><p style="margin:0">' + esc(data.email) + ' — we’ll reply to this address once we’ve reviewed it.</p>' + (withP ? proposalBox() : '') + '<button type="button" class="btn btn-line" data-close>Close</button>'); return; }
