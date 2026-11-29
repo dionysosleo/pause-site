@@ -1435,6 +1435,7 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
     <ul class="gnb" id="gnb">
       <li><a href="#workshop" data-nav="workshop">CHA&amp;I 워크샵</a></li>
       <li><a href="#class" data-nav="class">CHA&amp;I 클래스</a></li>
+      <li><a href="#intro" data-nav="intro">CHA&amp;I 소개</a></li>
       <li><a href="#team" data-nav="team">강사</a></li>
       <li><a href="#day" data-nav="day">현장</a></li>
     </ul>
@@ -1446,13 +1447,13 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
     </div>
   </div>
   <nav class="mnav" id="mnav" aria-label="모바일 메뉴">
-    <a href="#workshop">CHA&amp;I 워크샵</a><a href="#class">CHA&amp;I 클래스</a><a href="#team">강사</a><a href="#day">현장 기록</a><a href="#notes">읽을거리</a><a href="#contact">CHA&amp;I 문의</a><a data-auth href="#login">로그인</a><a data-lang href="/en" hreflang="en" lang="en">English</a>
+    <a href="#workshop">CHA&amp;I 워크샵</a><a href="#class">CHA&amp;I 클래스</a><a href="#intro">CHA&amp;I 소개</a><a href="#team">강사</a><a href="#day">현장 기록</a><a href="#notes">읽을거리</a><a href="#contact">CHA&amp;I 문의</a><a data-auth href="#login">로그인</a><a data-lang href="/en" hreflang="en" lang="en">English</a>
   </nav>
 </header>
 
 <main id="app" tabindex="-1"></main>
 
-<nav class="tabbar" id="tabbar" aria-label="빠른 이동"><a href="#intro" data-h="intro"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/></svg></span>소개</a><a href="#workshop" data-h="workshop"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c.83 .642 2.077 1.017 3.5 1c1.423 .017 2.67 -.358 3.5 -1c.83 -.642 2.077 -1.017 3.5 -1c1.423 -.017 2.67 .358 3.5 1"/><path d="M8 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2"/><path d="M12 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2"/><path d="M3 10h14v5a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -6 -6v-5z"/><path d="M16.746 16.726a3 3 0 1 0 .252 -5.555"/></svg></span>워크샵</a><a href="#class" data-h="class"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/></svg></span>클래스</a><a href="#team" data-h="team"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></svg></span>강사</a><a href="#contact" data-h="contact"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"/><path d="M3 7l9 6l9 -6"/></svg></span>문의</a></nav>
+<nav class="tabbar" id="tabbar" aria-label="빠른 이동"><a href="#workshop" data-h="workshop"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c.83 .642 2.077 1.017 3.5 1c1.423 .017 2.67 -.358 3.5 -1c.83 -.642 2.077 -1.017 3.5 -1c1.423 -.017 2.67 .358 3.5 1"/><path d="M8 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2"/><path d="M12 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2"/><path d="M3 10h14v5a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -6 -6v-5z"/><path d="M16.746 16.726a3 3 0 1 0 .252 -5.555"/></svg></span>워크샵</a><a href="#class" data-h="class"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/></svg></span>클래스</a><a href="#intro" data-h="intro"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/></svg></span>소개</a><a href="#team" data-h="team"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></svg></span>강사</a><a href="#contact" data-h="contact"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"/><path d="M3 7l9 6l9 -6"/></svg></span>문의</a></nav>
 <div class="sticky-cta" id="stickyCta" aria-hidden="true"><div class="wrap"><span class="t" id="stickyTitle"></span><button type="button" class="btn btn-lime btn-sm" id="stickyBtn">오픈 알림 받기</button></div></div>
 
 <footer>
@@ -1463,7 +1464,7 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
       <p style="margin:0" class="biz" id="bizLine" hidden></p>
     </div>
     <nav aria-label="하단 메뉴">
-      <a href="#workshop">CHA&amp;I 워크샵</a><a href="#class">CHA&amp;I 클래스</a><a href="#team">강사</a><a href="#day">현장 기록</a><a href="#notes">읽을거리</a><a href="#contact">CHA&amp;I 문의</a>
+      <a href="#workshop">CHA&amp;I 워크샵</a><a href="#class">CHA&amp;I 클래스</a><a href="#intro">CHA&amp;I 소개</a><a href="#team">강사</a><a href="#day">현장 기록</a><a href="#notes">읽을거리</a><a href="#contact">CHA&amp;I 문의</a>
     </nav>
     <div class="legal"><nav aria-label="약관과 정책"><a href="#terms">이용약관</a><a href="#privacy"><b>개인정보처리방침</b></a><a href="#ai-policy">AI 이용정책</a><a href="#refund">취소·환불정책</a><a href="#copyright">저작권정책</a></nav><p>© <span id="fyear"></span> CHA&amp;I</p></div>
   </div>
@@ -1887,7 +1888,7 @@ function page(name){
   document.body.classList.toggle('sell', name === 'course');
   var hc = $('#hdCta'), onl = ['online','course','learn','class'].indexOf(name) >= 0; if(hc){ hc.textContent = name === 'class' ? '제작 상담' : onl ? '수강 문의' : 'CHA&I 문의'; hc.setAttribute('href', name === 'class' ? '#learn?t=make' : onl ? '#learn' : '#contact'); }
   if(name === 'learn') name = 'class';
-  $$('#gnb a').forEach(function(a){ var on = a.getAttribute('data-nav') === name || (name === 'wdetail' && a.getAttribute('data-nav') === 'workshop'); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  $$('#gnb a').forEach(function(a){ var on = a.getAttribute('data-nav') === name || (a.getAttribute('data-nav') === 'intro' && (name === '' || name === 'home')) || (name === 'wdetail' && a.getAttribute('data-nav') === 'workshop'); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
 }
 /* ===== CHA&I 데이: 현장 기록 아카이브 =====
    새 기록은 DAYS 맨 앞에 한 줄 추가. date는 'YYYY. MM. DD'(모르면 ''), tag: 출강·파일럿·살롱·클럽, who: T의 키, photos: PH 키(첫 장이 대표) */
