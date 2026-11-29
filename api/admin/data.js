@@ -84,7 +84,7 @@ const READ = {
     const id = int(q.id);
     if (id > 0) { const [n] = await get('news_issues?select=*&id=eq.' + id); if (!n) throw new Error('BAD_ID'); return { issue: n }; }
     const [issues, R] = await Promise.all([get('news_issues?select=id,subject,status,total,sent,failed,created_by,created_at,updated_at,sent_at&order=id.desc&limit=100'), NEWS.recipients()]);
-    return { issues, audience: { total: R.list.length, members: R.fromMembers, subs: R.fromSubs, suppressed: R.suppressed }, mailReady: MAIL.ready(), quiet: NEWS.quietHour() };
+    return { issues, audience: { total: R.list.length, members: R.fromMembers, subs: R.fromSubs, suppressed: R.suppressed }, mailReady: MAIL.newsReady(), quiet: NEWS.quietHour(), dailyCap: parseInt(process.env.NEWS_DAILY_CAP || '0', 10) || null };
   },
   async voices() { return { voices: await get('testimonials?select=*&order=sort,id') }; },
   /* 데일리 브리핑: 지난 날은 저장된 것(없으면 만들어 저장), 오늘은 지금까지 실시간 */
@@ -551,15 +551,24 @@ const ACT = {
   },
   async news_test(b) {
     const id = int(b.id), to = NEWS.norm(b.to || b._by); if (!(id > 0) || !NEWS.okEmail(to)) throw new Error('BAD_REQUEST');
-    if (!MAIL.ready()) throw new Error('MAIL_NOT_SET');
+    if (!MAIL.newsReady()) throw new Error('MAIL_NOT_SET');
     const [n] = await get('news_issues?select=*&id=eq.' + id); if (!n) throw new Error('BAD_ID');
     const html = NEWS.fill(n.html, to), m = await MAIL.sendNews(to, '[테스트] ' + n.subject, html, NEWS.textOf(html), NEWS.unsubUrl(to));
     if (!m.sent) throw new Error('MAIL_FAIL'); return { to };
   },
   async news_send(b) {
     const id = int(b.id); if (!(id > 0)) throw new Error('BAD_REQUEST');
-    if (!MAIL.ready()) throw new Error('MAIL_NOT_SET');
+    if (!MAIL.newsReady()) throw new Error('MAIL_NOT_SET');
     if (NEWS.quietHour()) throw new Error('QUIET_HOURS');
+    /* 무료 발송 서비스의 하루 한도(NEWS_DAILY_CAP, 예: Brevo 무료 300): 오늘(한국 시간) 보낸 수가 한도면 멈추고 내일 이어서 */
+    const cap = parseInt(process.env.NEWS_DAILY_CAP || '0', 10);
+    let room = 25;
+    if (cap > 0) {
+      const d0 = new Date(Date.parse(new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10) + 'T00:00:00+09:00')).toISOString();
+      const today = (await get('news_sends?select=email&at=gte.' + enc(d0) + '&limit=100000')).length;
+      room = Math.min(25, cap - today);
+      if (room <= 0) throw new Error('DAILY_CAP');
+    }
     const [n] = await get('news_issues?select=*&id=eq.' + id); if (!n) throw new Error('BAD_ID');
     if (n.status === 'sent') return { sent: n.sent, failed: n.failed, left: 0, total: n.total, done: true };
     const R = await NEWS.recipients();
@@ -567,7 +576,7 @@ const ACT = {
     const todo = R.list.filter(e => !done.has(e));
     if (n.status === 'draft') await write('PATCH', 'news_issues?id=eq.' + id, { status: 'sending', total: R.list.length });
     let sent = 0, failed = 0; const started = Date.now();
-    for (const e of todo.slice(0, 25)) {
+    for (const e of todo.slice(0, room)) {
       if (Date.now() - started > 8000) break;   // 함수 시간 안에서 끝내고 다음 호출로 넘김
       const html = NEWS.fill(n.html, e), m = await MAIL.sendNews(e, n.subject, html, NEWS.textOf(html), NEWS.unsubUrl(e));
       await S.rest('POST', 'news_sends', { issue_id: id, email: e, status: m.sent ? 'sent' : 'failed' }, 'resolution=ignore-duplicates,return=minimal');
@@ -631,7 +640,7 @@ module.exports = async (req, res) => {
   } catch (e) {
     const m = String(e && e.message || '');
     if (e && e.pg) return S.send(res, 402, { ok: false, code: String(e.pg.code || 'PG_REJECTED').slice(0, 60), message: String(e.pg.message || '').slice(0, 200) });
-    if (/^(BAD_REQUEST|BAD_ID|NOT_REFUNDABLE|TOO_MUCH|NO_MEMBER|NO_SEATS|SEAT_EXPIRED|BUNNY_NOT_SET|VBANK_REFUND|SELF|LAST_OWNER|STORAGE|EMAIL_TAKEN|AUTH_CREATE|NO_CONSENT|NEWS_LOCKED|MAIL_NOT_SET|MAIL_FAIL|QUIET_HOURS)$/.test(m)) return S.send(res, 400, { ok: false, code: m });
+    if (/^(BAD_REQUEST|BAD_ID|NOT_REFUNDABLE|TOO_MUCH|NO_MEMBER|NO_SEATS|SEAT_EXPIRED|BUNNY_NOT_SET|VBANK_REFUND|SELF|LAST_OWNER|STORAGE|EMAIL_TAKEN|AUTH_CREATE|NO_CONSENT|NEWS_LOCKED|MAIL_NOT_SET|MAIL_FAIL|QUIET_HOURS|DAILY_CAP)$/.test(m)) return S.send(res, 400, { ok: false, code: m });
     console.error('admin', m);
     return S.send(res, 500, { ok: false, code: 'SERVER' });
   }
