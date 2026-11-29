@@ -1268,6 +1268,7 @@ details.cu li:first-child{border-top:0}
 .cd-nx .muted{font-size:13px}
 .cd-side{position:sticky;top:calc(var(--hdh,72px) + 76px);margin-top:44px}
 .c10 [id^="c10-"]{scroll-margin-top:calc(var(--hdh,72px) + 56px)}.c10 img{display:block;max-width:100%}.c10 a:hover{opacity:.88}body:has(.c10) .tabbar{display:none!important}.wc-ph:has(.c-cover){background:#1D262F}.wc-ph .c-cover{background:#1D262F}.wc-ph .c-cover img,.wcard2:hover .wc-ph .c-cover img{object-fit:contain!important;transform:none!important}body:has(.c10){padding-bottom:0}@media (max-width:760px){.c10-tabs>div{flex-wrap:nowrap!important;overflow-x:auto;gap:22px!important;scrollbar-width:none}.c10-tabs a{white-space:nowrap}}
+.cls-case{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;background:#fff;border:1px solid var(--line,#E4E2DC);border-radius:22px;padding:22px}.cls-case-img img{width:100%;border-radius:14px;display:block}.cls-case h3{font-size:22px;margin:4px 0 16px}.cls-got{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}.cls-got li{background:#F7F5F0;border-radius:14px;padding:14px 16px}.cls-got b{display:block}.cls-got span{font-size:13.5px;color:#4B5560}.cls-tbl-wrap{overflow-x:auto}.cls-tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;min-width:560px}.cls-tbl th,.cls-tbl td{padding:14px 16px;border-bottom:1px solid #ECEAE4;text-align:center;font-size:15px}.cls-tbl tbody th{text-align:left;font-weight:500}.cls-tbl thead th{vertical-align:bottom}.cls-tbl thead th b{display:block;font-size:18px}.cls-tbl thead th small{display:block;font-weight:400;color:#646C74;font-size:12.5px;margin-top:4px}.cls-tbl .on{background:#F4F6F2}.cls-y{color:#5E6F5E}.cls-n{color:#B8BDC2}.cls-tbl-price td{font-weight:700}.cls-fit{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cls-fit>div{border:1px solid var(--line,#E4E2DC);border-radius:20px;padding:24px 26px;background:#fff}@media (max-width:900px){.cls-case,.cls-fit{grid-template-columns:1fr}.cls-got{grid-template-columns:1fr}}
 .cls-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.cls-card{background:#fff;border:1px solid var(--line,#E4E2DC);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}.cls-v{aspect-ratio:16/9;background:#EDEBE6}.cls-v video{width:100%;height:100%;display:block;object-fit:contain;background:#000}.cls-b{padding:18px 20px 20px}.cls-topic{font-size:13px;color:var(--sage,#5E6F5E);margin:0 0 6px}.cls-b h3{font-size:20px;margin:0}.cls-lt{margin:6px 0 14px;color:#4B5560;font-size:15px}.cls-who{display:flex;align-items:center;gap:10px;margin:0;font-size:14px}.cls-who img,.cls-ini{width:32px;height:32px;border-radius:50%;object-fit:cover}.cls-ini{display:inline-flex;align-items:center;justify-content:center;background:#C5D0DA;color:#26313D;font-weight:700}.cls-cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cls-cmp>div{border:1px solid var(--line,#E4E2DC);border-radius:20px;padding:24px 26px;background:#fff}.cls-cmp>div.on{border-color:#5E6F5E;background:#F4F6F2}.cls-cmp-h{font-weight:700;margin:0 0 10px}.cls-cmp ul,.cls-for{margin:0;padding-left:18px;line-height:1.9}.cls-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cls-steps li{border:1px solid var(--line,#E4E2DC);border-radius:18px;padding:20px;background:#fff}.cls-steps span{font-family:Cormorant,serif;font-size:22px;color:#B9A27E}.cls-steps b{display:block;margin:4px 0 6px}.cls-steps p{margin:0;font-size:14.5px;color:#4B5560;line-height:1.7}@media (max-width:900px){.cls-grid,.cls-steps{grid-template-columns:1fr}.cls-cmp{grid-template-columns:1fr}}
 .cbuy{border:1.5px solid var(--ink);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;background:#fff}
 .cb-big{font-family:var(--en);font-size:30px;font-weight:700;letter-spacing:-.02em}
@@ -2616,21 +2617,34 @@ function clsCard(x){
 }
 function vClass(){
   var step = function(n, t, d){ return '<li><span>' + n + '</span><b>' + t + '</b><p>' + d + '</p></li>'; };
+  var Y = '<span class="cls-y" aria-label="Includes">●</span>', N = '<span class="cls-n" aria-label="Not included">–</span>';
+  var plans = [['Planning', 'Scripts delivered, you record'], ['Production', 'Finished course videos'], ['Launch', 'Ready to sell']];
+  var rows = [['Planning · curriculum', 1,1,1], ['Script for each lesson', 1,1,1], ['Lesson 1 sample review · template lock', 0,1,1], ['Course videos in your voice · captions', 0,1,1], ['Kits · homework for each lesson', 0,0,1], ['Sales page · cover images', 0,0,1]];
   return '<section class="section tight"><div class="wrap">' +
     '<p class="eyebrow">CHA&amp;I Class</p><h1 class="h1" style="font-size:clamp(34px,5vw,58px)">CHA&amp;I Class</h1>' +
-    '<p class="h2" style="font-size:clamp(22px,2.8vw,32px);margin-top:14px">Want to make a course but felt stuck?</p>' +
-    '<p class="lead" style="margin-top:14px;max-width:720px">For people who have something to teach but don’t know how to turn it into a course, or found outsourcing quotes too much. Send us one line of a topic and a voice recording, and CHA&amp;I builds it with you: planning, curriculum and script, the course video, kits and a sales page.</p>' +
-    '<div class="btns" style="margin-top:24px"><a class="btn btn-lime" href="#learn?t=make">Course production consultation</a><a class="btn btn-line" href="#cls-samples">See the sample lessons first</a></div>' +
+    '<p class="h2" style="font-size:clamp(22px,2.8vw,32px);margin-top:14px">Give us one line of a topic and your voice. We’ll turn it into a course you can sell.</p>' +
+    '<p class="lead" style="margin-top:14px;max-width:720px">For people who have something to teach but don’t know how to turn it into a course, or found outsourcing quotes too much. CHA&amp;I builds it with you: planning, curriculum and script, course videos, kits and a sales page.</p>' +
+    '<div class="btns" style="margin-top:24px"><a class="btn btn-lime" href="#learn?t=make">Course production consultation</a><a class="btn btn-line" href="#cls-samples">See courses we actually made</a></div>' +
   '</div></section>' +
   '<section class="section tight" id="cls-samples"><div class="wrap">' +
-    '<div class="sec-head"><div><p class="eyebrow">Samples</p><h2 class="h2 one">Here’s how they turned out</h2></div></div>' +
-    '<p class="lead" style="margin:-6px 0 26px">We put up lesson 1 of three courses as is. Different topics and voices, same method. No face on camera, just the instructor’s own voice and the screen.</p>' +
+    '<div class="sec-head"><div><p class="eyebrow">Samples</p><h2 class="h2 one">Courses we actually made</h2></div></div>' +
+    '<p class="lead" style="margin:-6px 0 26px">We put up lesson 1 of three courses as is. Feel free to watch to the end. Different topics and voices, all made without filming faces, using the instructor’s own voice and the screen.</p>' +
     '<div class="cls-grid">' + CLASS.map(clsCard).join('') + '</div>' +
   '</div></section>' +
   '<section class="section tight"><div class="wrap">' +
-    '<div class="sec-head"><div><p class="eyebrow">Why</p><h2 class="h2 one">How is this different from usual course production?</h2></div></div>' +
-    '<div class="cls-cmp"><div><p class="cls-cmp-h">Usual outsourced production</p><ul><li>They film and edit, but planning and scripts are up to the instructor</li><li>You book a studio and stand in front of a camera</li><li>Every episode adds filming and editing costs</li><li>An hour of content usually takes weeks</li></ul></div>' +
-    '<div class="on"><p class="cls-cmp-h">CHA&amp;I Class</p><ul><li>Start with one line of a topic. We write the plan, curriculum and script together</li><li>No face on camera, made with the voice you send us and the screen</li><li>Each course comes with kits and homework</li><li>We also give you a sales page and cover images so you can sell it</li></ul></div></div>' +
+    '<div class="sec-head"><div><p class="eyebrow">Case</p><h2 class="h2 one">What you get when you hand us one course</h2></div></div>' +
+    '<div class="cls-case"><div class="cls-case-img"><img src="/img/c1010/cover.jpg" alt="Claude 10+10 cover image" loading="lazy"></div><div>' +
+      '<p class="cls-topic">Case · Leo’s Claude 10+10</p><h3>One free course that started from one line of a topic</h3>' +
+      '<ul class="cls-got"><li><b>10 course videos</b><span>15 min a day, in his own voice</span></li><li><b>10 kits</b><span>Files to use right away in each lesson</span></li><li><b>Sales page</b><span>Published on the site as is</span></li><li><b>Animated cover images</b><span>Landscape and portrait for listings and sharing</span></li></ul>' +
+    '</div></div>' +
+  '</div></section>' +
+  '<section class="section tight"><div class="wrap">' +
+    '<div class="sec-head"><div><p class="eyebrow">Plans</p><h2 class="h2 one">Hand over only what you need</h2></div></div>' +
+    '<div class="cls-tbl-wrap"><table class="cls-tbl"><thead><tr><th scope="col">Included</th>' + plans.map(function(p, i){ return '<th scope="col"' + (i === 2 ? ' class="on"' : '') + '><b>' + p[0] + '</b><small>' + p[1] + '</small></th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.map(function(r){ return '<tr><th scope="row">' + r[0] + '</th>' + [1,2,3].map(function(i){ return '<td' + (i === 3 ? ' class="on"' : '') + '>' + (r[i] ? Y : N) + '</td>'; }).join('') + '</tr>'; }).join('') +
+      '<tr class="cls-tbl-price"><th scope="row">Fee</th><td>Quote</td><td>Quote</td><td class="on">Quote</td></tr>' +
+    '</tbody></table></div>' +
+    '<p class="muted" style="margin-top:12px;font-size:14px">It depends on the length and the materials you already have, so we send a quote after the consultation.</p>' +
   '</div></section>' +
   '<section class="section tight"><div class="wrap">' +
     '<div class="sec-head"><div><p class="eyebrow">Process</p><h2 class="h2 one">Here’s how we make it</h2></div></div>' +
@@ -2644,14 +2658,20 @@ function vClass(){
     '</ol>' +
   '</div></section>' +
   '<section class="section tight"><div class="wrap">' +
-    '<div class="sec-head"><div><p class="eyebrow">For</p><h2 class="h2 one">Who it’s for</h2></div></div>' +
-    '<ul class="cls-for"><li>People with expertise or know-how who have never made a course</li><li>People who wanted to make a course but found the cost and time too much</li><li>People who find it hard to be on camera or have no time to film</li><li>Company and institution staff who need to build training quickly</li></ul>' +
+    '<div class="sec-head"><div><p class="eyebrow">Why</p><h2 class="h2 one">How is this different from usual course production?</h2></div></div>' +
+    '<div class="cls-cmp"><div><p class="cls-cmp-h">Usual outsourced production</p><ul><li>They film and edit, but planning and scripts are up to the instructor</li><li>You book a studio and stand in front of a camera</li><li>Every episode adds filming and editing costs</li><li>An hour of content usually takes weeks</li></ul></div>' +
+    '<div class="on"><p class="cls-cmp-h">CHA&amp;I Class</p><ul><li>Start with one line of a topic. We write the plan, curriculum and script together</li><li>No face on camera, made with the voice you send us and the screen</li><li>We match tone and style first with a lesson 1 sample</li><li>We also give you a sales page and cover images so you can sell it</li></ul></div></div>' +
+  '</div></section>' +
+  '<section class="section tight"><div class="wrap">' +
+    '<div class="cls-fit"><div><p class="cls-cmp-h">Who it’s for</p><ul class="cls-for"><li>People with expertise or know-how who have never made a course</li><li>People who wanted to make a course but found the cost and time too much</li><li>People who find it hard to be on camera or have no time to film</li><li>Company and institution staff who need to build training quickly</li></ul></div>' +
+    '<div><p class="cls-cmp-h">Not a fit if</p><ul class="cls-for"><li>You need a studio-filmed course with your face</li><li>You want a course made without having anything to teach</li><li>You can’t record your own voice</li></ul></div></div>' +
   '</div></section>' +
   '<section class="section tight"><div class="wrap" style="max-width:880px">' +
     '<div class="sec-head"><div><p class="eyebrow">FAQ</p><h2 class="h2 one">Frequently asked questions</h2></div></div>' +
     '<div class="faq">' + [
       ['Do I have to show my face?', 'No. All three samples were made without filming faces, using the instructor’s own voice and the screen. If you want your face in it, tell us during the consultation.'],
       ['How do I prepare my voice?', 'You record your own voice and send it to us. A phone works, and we’ll show you how. We use it only to make that course, with your consent.'],
+      ['What if I don’t like the result?', 'Before making the remaining lessons, we review the voice tone, screen style and content together with a lesson 1 sample. Full production starts only after the template is locked.'],
       ['Who owns the course?', 'The course and script are yours. You can use them on any platform or for company training. We agree on the details during the consultation.'],
       ['How much does it cost and how long does it take?', 'It depends on the length and the materials you already have, so we send a quote after the consultation.'],
       ['What do I need to prepare?', 'One line of a topic and a recording of your voice. An outline, materials or past lecture recordings make it faster.']
