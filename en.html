@@ -1438,6 +1438,7 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
 .lf{margin-top:22px;container-type:inline-size;position:relative;aspect-ratio:16/9;background:#F7F2EA;border-radius:12px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.3);color:#26313D;display:flex;flex-direction:column;padding:3.2cqw 4cqw 0}.lf-real{padding:0;background:#1D262F}.lf-real video{width:100%;height:100%;object-fit:cover;display:block}.lf-top{display:flex;justify-content:space-between;font-size:2.4cqw;color:#8A7A66}.lf-top span:last-child{color:#C46F5E}.lf-ttl{margin:1.6cqw 0 0!important;font-size:4.4cqw;font-weight:800;letter-spacing:-.02em}.lf-media{flex:1;min-height:0;display:flex;gap:2cqw;margin:2.2cqw 0 7cqw;justify-content:center}.lf-m{position:relative;border-radius:1.4cqw;overflow:hidden;background:#1D262F;flex:1}.lf-m video,.lf-m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.lf-1 .lf-m{flex:0 1 auto;aspect-ratio:16/9;height:100%}.lf-2 .lf-m{flex:0 1 auto;aspect-ratio:4/3;height:100%}.lf-v .lf-m{flex:0 1 auto;height:100%;aspect-ratio:4/5}.lf-v .lf-tall{aspect-ratio:9/16}.lf-sub{position:absolute;left:0;right:0;bottom:0;margin:0!important;background:#1D1D1B;color:#fff;font-size:2.4cqw;text-align:center;padding:1.4cqw 2cqw}.lf .cg-cmp b{font-size:2cqw;top:1cqw;padding:.3cqw 1.2cqw}.lf .cg-l{left:1cqw}.lf .cg-r{right:1cqw}.lf .cg-cmp img{filter:none}
 .cls-hero.cls-hero-s{display:block;min-height:0!important;padding:20px 22px 22px}.cg-row{display:flex;justify-content:space-between;align-items:center;gap:10px}.cg-chip{font-size:12.5px;font-weight:700;color:#C3C9CF}.cls-hero-s .lf{margin-top:14px}.cls-case-s{padding:16px;gap:24px}.cls-case-s h3{margin:4px 0 12px}.cls-case-s .cls-got li{padding:11px 14px}
 .cls-cases:has(.cls-case-s){display:grid;grid-template-columns:1fr 1fr;gap:18px}.cls-case.cls-case-s{grid-template-columns:1fr;align-items:start;gap:14px;padding:14px}.cls-case-s h3{font-size:17px;margin:2px 0 10px}.cls-case-s .cls-topic{margin:0}.cls-case-s .cls-got{gap:8px}.cls-case-s .cls-got li{padding:9px 12px}.cls-case-s .cls-got b{font-size:14px}.cls-case-s .cls-got span{font-size:12.5px}.cls-case-s>div:last-child{padding:0 6px 6px}@media (max-width:900px){.cls-cases:has(.cls-case-s){grid-template-columns:1fr}}
+.lf-badge{position:absolute;left:1.2cqw;top:1.2cqw;font-size:1.9cqw;font-weight:700;background:rgba(38,49,61,.85);color:#fff;padding:.4cqw 1.4cqw;border-radius:999px}.lf-slides img{opacity:0;animation:lfSlide 12s infinite}.lf-slides img:first-child{opacity:1}.lf-cut{display:grid}.lf-cut i,.lf-subs i{grid-area:1/1;font-style:normal;opacity:0;animation:lfSlide 12s infinite}.lf-subs{display:grid}.lf-subs i{display:block}@keyframes lfSlide{0%{opacity:0}3%,25%{opacity:1}28%,100%{opacity:0}}@media (prefers-reduced-motion:reduce){.lf-slides img,.lf-cut i,.lf-subs i{animation:none}.lf-slides img:not(:first-child),.lf-cut i:not(:first-child),.lf-subs i:not(:first-child){opacity:0}.lf-slides img:first-child,.lf-cut i:first-child,.lf-subs i:first-child{opacity:1}}
 </style>
 <style>/* 영어판: 영어 문장이 한글보다 길어 한 줄 원칙(R6)·기호 정렬(R13)을 지키도록 글자를 조금 줄임 */
 html[lang="en"] .ol,html[lang="en"] .pf{font-size:.86em;letter-spacing:-.01em}
@@ -2632,14 +2633,15 @@ var CLS_GENRES = [
   {k:'general', tag:'Standard course · real sample', t1:'With slides and voice,', t2:'a standard course', chip:'A real Lesson 1 screen',
    topic:'Real sample · Bayu’s Everyday Tea Class', h:'Made with slides and voice, like the samples above',
    got:[['Course video','Your voice + slides'],['A kit for every lesson','Files you can use right away'],['Sales page','Built from the lesson screens'],['Animated cover images','For listings and sharing']]},
-  {k:'video', ex:1, tag:'Course with video', t1:'Inside the lesson screen,', t2:'real editing footage', chip:'Video + subtitles',
-   cls:'Video Editing Class · Lesson 3', sec:'02 · Cutting', ttl:'How to make a clean cut', sub:'Cut out the dead air and the pace comes alive.',
-   topic:'Video-led', h:'We put the editing screen and timeline inside the lesson',
-   got:[['Course video','Your voice + the editing screen'],['Before-and-after clips','See what changes at a glance'],['Practice source files','Originals to edit along with'],['Sales page','With video previews']]},
-  {k:'photo', ex:1, tag:'Course with photos', t1:'Inside the lesson screen,', t2:'before and after', chip:'Photos + retouching screen',
-   cls:'Photo Retouching Class · Lesson 2', sec:'01 · Light and color', ttl:'Light first, color last', sub:'Change the order and the same photo becomes a new one.',
-   topic:'Photo-led', h:'We put the retouching screen and before-and-after photos inside the lesson',
-   got:[['Course video','The retouching process on screen'],['Before-and-after photo sets','Side-by-side comparisons'],['Preset and checklist kit','Files you can apply right away'],['Sales page','Built around photos']]},
+  {k:'video', ex:1, tag:'Course with video', chip:'Your video · edited to fit',
+   cls:'Tea Table Class · Lesson 4', sec:'02 · Pouring', ttl:'Hands that pour tea', sub:'We cut just the scenes we need from the video you sent.',
+   topic:'Your video', h:'We trim the video you send to fit the lesson',
+   got:[['Course video','Only the scenes you need'],['Video polish','Brightness, speed and subtitles'],['Fit to the lesson flow','Placed between explanations'],['Sales page','As a video preview']]},
+  {k:'photo', ex:1, tag:'Course with photos', chip:'Your photos · cut by cut',
+   cls:'Tea Table Class · Lesson 2', sec:'03 · Setting the table', ttl:'How to set a tea table',
+   subs:['First, place a cup at each guest’s seat.','Plate snacks one serving at a time.','Gather the tea tools in front of the host.','Finally, dim the lounge lights.'],
+   topic:'Your photos', h:'We place the photos you send in each cut',
+   got:[['Course video','The right photo for each scene'],['Photo tidy-up','Brightness and size matched'],['Subtitles per cut','One line for each photo'],['Sales page','Built with the same photos']]},
   {k:'beauty', ex:1, tag:'Beauty course', t1:'Inside the lesson screen,', t2:'hands to follow', chip:'Vertical demo video',
    cls:'Color Makeup Class · Lesson 1', sec:'02 · Swatching', ttl:'Find the color that fits your skin', sub:'Swatch on the inner wrist; it is close to your face tone.',
    topic:'Vertical-video-led', h:'We fit vertical demo videos into the lesson screen',
@@ -2653,8 +2655,14 @@ function clsBA(b, a){ return '<div class="lf-m cg-cmp" aria-hidden="true"><img s
 function clsVis(x){
   if(x.k === 'general') return '<div class="lf lf-real">' + clsVid('general') + '</div>';
   var m;
-  if(x.k === 'video') m = '<div class="lf-media lf-1"><div class="lf-m">' + clsVid('video-edit') + '</div></div>';
-  else if(x.k === 'photo') m = '<div class="lf-media lf-2"><div class="lf-m">' + clsVid('photo-grade') + '</div>' + clsBA('photo-before', 'photo-after') + '</div>';
+  if(x.k === 'video') m = '<div class="lf-media lf-1"><div class="lf-m">' + clsVid('tea-pour') + '<span class="lf-badge">Your video → only the scenes needed</span></div></div>';
+  else if(x.k === 'photo'){
+    var ph4 = ['tea-setting','tea-sweets','tea-table','tea-lounge'];
+    m = '<div class="lf-media lf-1"><div class="lf-m lf-slides">' + ph4.map(function(n, i){ return '<img src="/img/field/' + n + '.jpg" alt="" style="animation-delay:' + (i * 3) + 's">'; }).join('') +
+      '<span class="lf-badge lf-cut">' + ph4.map(function(n, i){ return '<i style="animation-delay:' + (i * 3) + 's">Cut ' + (i + 1) + ' / 4</i>'; }).join('') + '</span></div></div>';
+    return '<div class="lf" aria-hidden="true"><div class="lf-top"><span>' + esc(x.cls) + '</span><span>' + esc(x.sec) + '</span></div><p class="lf-ttl">' + esc(x.ttl) + '</p>' + m +
+      '<p class="lf-sub lf-subs">' + x.subs.map(function(t, i){ return '<i style="animation-delay:' + (i * 3) + 's">' + esc(t) + '</i>'; }).join('') + '</p></div>';
+  }
   else m = '<div class="lf-media lf-v"><div class="lf-m lf-tall">' + clsVid('beauty-swatch') + '</div><div class="lf-m lf-tall">' + clsVid('beauty-close') + '</div></div>';
   return '<div class="lf" aria-hidden="true"><div class="lf-top"><span>' + esc(x.cls) + '</span><span>' + esc(x.sec) + '</span></div><p class="lf-ttl">' + esc(x.ttl) + '</p>' + m + '<p class="lf-sub">' + esc(x.sub) + '</p></div>';
 }
