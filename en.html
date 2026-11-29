@@ -2274,7 +2274,7 @@ function vHome(){
     '<div class="sec-head"><div><p class="eyebrow">Start here</p><h2 class="h2">Start in two ways</h2></div><p class="lead">Teams welcome their agents together at CHA&amp;I Salon, and you make your own course with CHA&amp;I Class.</p></div>' +
     '<div class="doors">' +
       door('#workshop','01 / SALON','CHA&amp;I Salon','With four cups of tea, each team member welcomes a partner agent. Also available as Blend, Brew, Infusion and First Class.','laugh','Salon · half-day · full-day · private') +
-      door('#class','02 / CLASS','CHA&amp;I Class','Want to teach but not sure where to start? With one line of topic and 1–2 minutes of your voice, we turn your know-how into a course.','desk2','Sample lessons · production consult') +
+      door('#class','02 / CLASS','CHA&amp;I Class','Want to teach but not sure where to start? From interviews to scripts and review, we turn your know-how into a course together.','desk2','Sample lessons · production consult') +
     '</div>' +
   '</div></section>' +
 
@@ -2620,7 +2620,7 @@ function oCard(c){
 var CLASS = [
   {key:'jun', who:'jun', nm:'Junhyuck Lee (Leo)', brand:'Claude 10+10', lt:'Lesson 1 · Set up with one file', topic:'Using AI · Claude setup', len:'3 min'},
   {key:'yujin', who:'lee', nm:'Yoojin Lee (Bayu)', brand:'Everyday Tea House Class', lt:'Lesson 1 · What a cup of tea really is', topic:'Tea · everyday wellness', len:'4 min'},
-  {key:'jaeil', who:'', nm:'Lead Jaeil', brand:'Jaeil’s Copilot Class', lt:'Lesson 1 · Office AI that starts with Copilot alone', topic:'Office AI · Microsoft 365 Copilot', len:'6 min'}
+  {key:'jaeil', who:'', nm:'Lead Jaeil', brand:'Copilot Class', lt:'Lesson 1 · Office AI that starts with Copilot alone', topic:'Office AI · Microsoft 365 Copilot', len:'6 min'}
 ];
 function clsCard(x){
   var av = x.who && T[x.who] ? '<img src="' + T[x.who].img + '" alt="" loading="lazy">' : '<span class="cls-ini" aria-hidden="true">' + esc(x.nm.charAt(0)) + '</span>';
@@ -2681,14 +2681,14 @@ function vClass(){
   return '<section class="section tight"><div class="wrap">' +
     '<p class="eyebrow">CHA&amp;I Class</p><h1 class="h1 one" style="font-size:clamp(34px,5vw,58px)">CHA&amp;I Class</h1>' +
     '<p class="h2 one" style="font-size:clamp(22px,2.8vw,32px);margin-top:14px">Your know-how becomes a course.</p>' +
-    '<p class="lead ol" style="margin-top:14px">With one line of topic and 1–2 minutes of voice, we build it with you, from planning to the sales page.</p>' +
-    pathChips([['1','One-line topic','Interview','#cls-process'],['2','1–2 min of voice','Record','#cls-process'],['3','Lesson 1 sample','Confirm','#cls-samples']]) +
+    '<p class="lead ol" style="margin-top:14px">We listen to your story and build each lesson with you, from planning to scripts and review.</p>' +
+    pathChips([['1','Interview','Hear your story','#cls-process'],['2','Planning · script','Write together','#cls-process'],['3','Lesson 1 sample','Review together','#cls-samples']]) +
     '<div class="btns" style="margin-top:24px"><a class="btn btn-lime" href="#learn?t=make">Course production consultation</a><a class="btn btn-line" href="#cls-samples">Watch a finished Lesson 1</a></div>' +
   '</div></section>' +
   '<section class="section tight" id="cls-samples"><div class="wrap">' +
-    '<div class="sec-head"><div><p class="eyebrow">Made with CHA&amp;I</p><h2 class="h2 one">No camera. Just your voice. A finished Lesson 1.</h2></div></div>' +
-    '<p class="lead ol" style="margin:-6px 0 16px">Three first lessons. None of them stood in front of a camera.</p>' +
-    '<ul class="cls-facts"><li><b>0</b><span>on-camera shoots</span></li><li><b>3</b><span>instructors, 3 topics</span></li><li><b>100%</b><span>the instructor’s own voice</span></li></ul>' +
+    '<div class="sec-head"><div><p class="eyebrow">Made with CHA&amp;I</p><h2 class="h2 one">Built from your story, refined together: Lesson 1</h2></div></div>' +
+    '<p class="lead ol" style="margin:-6px 0 16px">First lessons made by interviewing three instructors and revising the scripts together.</p>' +
+    '<ul class="cls-facts"><li><b>1:1</b><span>Starts with an interview</span></li><li><b>Together</b><span>Revising the script</span></li><li><b>Your own</b><span>The instructor’s voice</span></li></ul>' +
     '<div class="cls-grid">' + CLASS.map(clsCard).join('') + '</div>' +
   '</div></section>' +
   '<section class="section tight"><div class="wrap">' +
@@ -2702,7 +2702,7 @@ function vClass(){
       step('01', 'Interview', 'Decide what to teach, and to whom') +
       step('02', 'Planning · curriculum', 'Start from the learner’s outcome, then split into lessons') +
       step('03', 'Script', 'Written in your voice, revised together') +
-      step('04', '1–2 min of voice', '1–2 minutes recorded on your phone is enough') +
+      step('04', 'Voice recording', 'We guide your recording and tune the tone together') +
       step('05', 'Lesson 1 sample', 'Review tone, visuals and content, then lock the template') +
       step('06', 'Full production', 'The remaining lessons, kits and the sales page') +
     '</ol>' +
@@ -2710,7 +2710,7 @@ function vClass(){
   '<section class="section tight"><div class="wrap">' +
     '<div class="sec-head"><div><p class="eyebrow">Why</p><h2 class="h2 one">How is this different from usual course production?</h2></div></div>' +
     '<div class="cls-cmp"><div><p class="cls-cmp-h">Usual outsourced production</p><ul><li class="ol">Planning and scripts are on you</li><li class="ol">Standing in front of a studio camera</li><li class="ol">Shooting and editing costs per lesson</li><li class="ol">Weeks for one hour of content</li></ul></div>' +
-    '<div class="on"><p class="cls-cmp-h">CHA&amp;I Class</p><ul><li class="ol">From a one-line topic to planning and scripts, together</li><li class="ol">No on-camera shoot, just 1–2 minutes of voice</li><li class="ol">Lock tone and style first with a Lesson 1 sample</li><li class="ol">Sales page and cover image included</li></ul></div></div>' +
+    '<div class="on"><p class="cls-cmp-h">CHA&amp;I Class</p><ul><li class="ol">From a one-line topic to planning and scripts, together</li><li class="ol">Your own voice, without standing before a camera</li><li class="ol">Lock tone and style first with a Lesson 1 sample</li><li class="ol">Sales page and cover image included</li></ul></div></div>' +
   '</div></section>' +
   '<section class="section tight"><div class="wrap">' +
     '<div class="cls-fit"><div><p class="cls-cmp-h">Who it’s for</p><ul class="cls-for"><li class="ol">You have know-how but have never made a course</li><li class="ol">Production cost and time held you back</li><li class="ol">The camera is hard for you, or you have no time to shoot</li><li class="ol">You need an in-house training course fast</li></ul></div>' +
@@ -2729,7 +2729,7 @@ function vClass(){
   '</div></section>' +
   '<section class="section" style="text-align:center"><div class="wrap" style="max-width:720px">' +
     '<h2 class="h2 one">Let’s make your first course together.</h2>' +
-    '<p class="lead ol" style="margin-top:12px">Leave a one-line topic. We start with a Lesson 1 sample.</p>' +
+    '<p class="lead ol" style="margin-top:12px">Start by telling us what you want to teach. We build it with you from Lesson 1.</p>' +
     '<div class="btns" style="justify-content:center;margin-top:22px"><a class="btn btn-lime" href="#learn?t=make">Course production consultation</a></div>' +
   '</div></section>';
 }
