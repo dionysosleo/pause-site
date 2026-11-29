@@ -1433,6 +1433,8 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
 @keyframes clsSweep{0%{left:-40%}100%{left:110%}}@keyframes clsPulse{0%,100%{box-shadow:0 0 0 0 rgba(201,162,126,.7)}50%{box-shadow:0 0 0 8px rgba(201,162,126,0)}}@keyframes cgRun{to{width:100%}}@keyframes cgHead{to{left:calc(100% - 12px)}}@keyframes cgWipe{0%,100%{clip-path:inset(0 0 0 80%)}50%{clip-path:inset(0 0 0 20%)}}@keyframes cgLine{0%,100%{left:80%}50%{left:20%}}@keyframes clsPop2{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
 @media (max-width:560px){.cls-hero{min-height:560px}.cm-win{right:12px;width:calc(100% - 24px)}.cg-bt{right:12px;left:12px;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.cls-sweep,.cg-play,.cg-prog i,.cg-head,.cg-cmp .cg-after,.cg-line,.cg-sw i{animation:none}.cg-prog i{width:40%}}
+.cls-hero:has(.cg-stage){display:flex;flex-direction:column;min-height:0;padding-bottom:70px}.cls-hero:has(.cg-stage) .cls-tag{align-self:flex-start}.cg-stage{margin-top:22px;display:grid;gap:12px}.cg-two{grid-template-columns:1fr 1fr}.cg-m,.cg-one{position:relative;border-radius:12px;overflow:hidden;background:#1D262F;box-shadow:0 14px 30px rgba(0,0,0,.3)}.cg-stage video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.cg-two .cg-m,.cg-two .cg-m video,.cg-two .cg-cmp{aspect-ratio:4/3;height:auto}.cg-tall{grid-template-columns:1fr 1fr;max-width:300px}.cg-tall .cg-m,.cg-tall .cg-m video{aspect-ratio:9/16}.cg-cap{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:700;background:rgba(38,49,61,.82);color:#fff;padding:4px 10px;border-radius:999px}.cg-stage .cg-cmp{position:relative}.cg-stage .cg-cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none}
+@media (max-width:560px){.cg-two{grid-template-columns:1fr}.cg-tall{grid-template-columns:1fr 1fr}}
 </style>
 <style>/* 영어판: 영어 문장이 한글보다 길어 한 줄 원칙(R6)·기호 정렬(R13)을 지키도록 글자를 조금 줄임 */
 html[lang="en"] .ol,html[lang="en"] .pf{font-size:.86em;letter-spacing:-.01em}
@@ -2630,26 +2632,22 @@ var CLS_GENRES = [
   {k:'photo', ex:1, tag:'Photo course', t1:'The same photo,', t2:'a different shot', chip:'Before → after retouch',
    topic:'Photo-led', h:'We show before-and-after edits and photo sets',
    got:[['Course video','The retouching process on screen'],['Before-and-after photo sets','Side-by-side comparisons'],['Preset and checklist kit','Files you can apply right away'],['Sales page','Built around photos']]},
-  {k:'beauty', ex:1, tag:'Beauty/fashion course', t1:'Show it,', t2:'so they can follow', chip:'Vertical video + look photos',
+  {k:'beauty', ex:1, tag:'Beauty/fashion course', t1:'Show it,', t2:'so they can follow', chip:'Vertical video + color close-up',
    topic:'Video + photos', h:'We mix vertical demo videos with look and color photos',
    got:[['Demo videos','Vertical, focused on hands and tools'],['Look and color photos','Results at each step, in photos'],['Product and tool list','Easy to shop along'],['Sales page','Mixing video and photos']]}
 ];
+function clsVid(name, cls){
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return '<video class="' + (cls || '') + '" src="/video/genre/' + name + '.mp4" poster="/img/genre/' + name + '.jpg" muted loop playsinline preload="none"' + (still ? '' : ' autoplay') + ' aria-hidden="true"></video>';
+}
 function clsVis(k){
-  var bar = '<div class="cm-bar"><i></i><i></i><i></i></div>';
-  if(k === 'video') return '<div class="cm-win cg-ed" aria-hidden="true">' + bar +
-    '<div class="cg-scr"><span class="cg-play"></span><span class="cg-prog"><i></i></span></div>' +
-    '<div class="cg-tl"><span class="cg-head"></span>' +
-      '<div class="cg-tr"><i style="width:34%"></i><i style="width:22%"></i><i style="width:30%"></i></div>' +
-      '<div class="cg-tr cg-a"><i style="width:58%"></i><i style="width:26%"></i></div>' +
-      '<div class="cg-tr cg-t"><i style="width:18%;margin-left:12%"></i><i style="width:20%;margin-left:14%"></i></div>' +
-    '</div></div>';
-  if(k === 'photo') return '<div class="cm-win cg-ba" aria-hidden="true">' + bar +
-    '<div class="cg-cmp"><img src="' + src('teapot', 800) + '" alt=""><img class="cg-after" src="' + src('teapot', 800) + '" alt=""><span class="cg-line"></span><b class="cg-l">Before</b><b class="cg-r">After</b></div>' +
-    '<div class="cg-set"><img src="' + src('teaCup', 800) + '" alt=""><img src="' + src('fSetting', 800) + '" alt=""><img src="' + src('teaPour', 800) + '" alt=""></div></div>';
-  return '<div class="cg-bt" aria-hidden="true">' +
-    '<div class="cg-phone"><span class="cg-play"></span><small>Vertical demo video here</small></div>' +
-    '<div class="cg-looks"><div class="cg-sw"><i style="background:#D9A39A"></i><i style="background:#C46F5E"></i><i style="background:#E7C9B0"></i><i style="background:#8E4E5A"></i></div>' +
-    '<span class="cg-slot">Look photo here</span><span class="cg-slot">Color photo here</span></div></div>';
+  if(k === 'video') return '<div class="cg-stage cg-one">' + clsVid('video-edit') + '<span class="cg-cap">A real editing timeline</span></div>';
+  if(k === 'photo') return '<div class="cg-stage cg-two">' +
+    '<div class="cg-m">' + clsVid('photo-grade') + '<span class="cg-cap">Retouching on screen</span></div>' +
+    '<div class="cg-m cg-cmp" aria-hidden="true"><img src="/img/genre/photo-before.jpg" alt=""><img class="cg-after" src="/img/genre/photo-after.jpg" alt=""><span class="cg-line"></span><b class="cg-l">Before</b><b class="cg-r">After</b></div></div>';
+  return '<div class="cg-stage cg-two cg-tall">' +
+    '<div class="cg-m">' + clsVid('beauty-swatch') + '<span class="cg-cap">Vertical demo</span></div>' +
+    '<div class="cg-m">' + clsVid('beauty-close') + '<span class="cg-cap">Color close-up</span></div></div>';
 }
 function clsGenre(x){
   return '<div class="cls-case"><div class="cls-hero"><span class="cls-sweep" aria-hidden="true"></span>' +
