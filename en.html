@@ -1266,7 +1266,7 @@ details.cu li:first-child{border-top:0}
 .cd-nx b{font-size:15px;line-height:1.4}
 .cd-nx .muted{font-size:13px}
 .cd-side{position:sticky;top:calc(var(--hdh,72px) + 76px);margin-top:44px}
-.c10 [id^="c10-"]{scroll-margin-top:calc(var(--hdh,72px) + 56px)}.c10 img{display:block;max-width:100%}.c10 a:hover{opacity:.88}body:has(.c10) .tabbar{display:none!important}body:has(.c10){padding-bottom:0}@media (max-width:760px){.c10-tabs>div{flex-wrap:nowrap!important;overflow-x:auto;gap:22px!important;scrollbar-width:none}.c10-tabs a{white-space:nowrap}}
+.c10 [id^="c10-"]{scroll-margin-top:calc(var(--hdh,72px) + 56px)}.c10 img{display:block;max-width:100%}.c10 a:hover{opacity:.88}body:has(.c10) .tabbar{display:none!important}.wc-ph:has(.c-cover),.wc-ph .c-cover,.wc-ph .c-cover picture{background:#1D262F!important}.wc-ph .c-cover img,.wcard2:hover .wc-ph .c-cover img{object-fit:contain!important;transform:none!important}body:has(.c10){padding-bottom:0}@media (max-width:760px){.c10-tabs>div{flex-wrap:nowrap!important;overflow-x:auto;gap:22px!important;scrollbar-width:none}.c10-tabs a{white-space:nowrap}}
 .cbuy{border:1.5px solid var(--ink);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;background:#fff}
 .cb-big{font-family:var(--en);font-size:30px;font-weight:700;letter-spacing:-.02em}
 .cb-big s{font-size:16px;color:#8a9199;font-weight:400;margin-left:6px}
@@ -2100,7 +2100,7 @@ function titleFor(h){ var w, c; if((w = h.match(/^w-(.+)$/)) && wById(w[1])) ret
 function wById(id){ for(var i = 0; i < W.length; i++) if(W[i].id === id) return W[i]; return null; }
 /* 강의 주소: slug가 있으면 그걸로 (클로드 10+10 = c-claude-1010, 내부 id는 ai-onboard 유지) */
 /* 강의 대표 이미지(움직임): 움직임 줄이기 설정이면 정지 이미지 */
-function cCover(c){ return '<div class="photo"><picture><source media="(min-width:901px) and (prefers-reduced-motion: reduce)" srcset="' + c.cover + '-v.jpg"><source media="(min-width:901px)" srcset="' + c.cover + '-v.webp"><source media="(prefers-reduced-motion: reduce)" srcset="' + c.cover + '.jpg"><img src="' + c.cover + '.webp" alt="' + esc(c.coverAlt || c.title) + '" loading="lazy" decoding="async"></picture></div>'; }
+function cCover(c){ return '<div class="photo c-cover"><picture><source media="(min-width:901px) and (prefers-reduced-motion: reduce)" srcset="' + c.cover + '-v.jpg"><source media="(min-width:901px)" srcset="' + c.cover + '-v.webp"><source media="(prefers-reduced-motion: reduce)" srcset="' + c.cover + '.jpg"><img src="' + c.cover + '.webp" alt="' + esc(c.coverAlt || c.title) + '" loading="lazy" decoding="async"></picture></div>'; }
 function cHref(c){ return '#c-' + (c.slug || c.id); }
 function cBySlug(x){ for(var i = 0; i < C.length; i++) if(C[i].slug === x) return C[i]; return null; }
 function cById(id){ for(var i = 0; i < C.length; i++) if(C[i].id === id) return C[i]; return null; }
@@ -2572,7 +2572,7 @@ function oCard(c){
   var it = sale(c.opts[0]), off = it && it.list > it.price ? Math.round((1 - it.price / it.list) * 100) : 0;
   var kit = (c.kind.split(' + ')[1] || ''); kit = kit.charAt(0).toUpperCase() + kit.slice(1);
   return '<a class="wcard2" href="' + cHref(c) + '" data-lv="' + esc(c.level) + '">' +
-    '<div class="wc-ph">' + (c.cover ? cCover(c) : ph(c.photo, 900)) + '<span class="wc-badge">' + (it && it.free ? 'Free preview' : 'Pre-order' + (off ? ' · ' + off + '%' : '')) + '</span></div>' +
+    '<div class="wc-ph">' + (c.cover ? cCover(c) : ph(c.photo, 900) + '<span class="wc-badge">' + (it && it.free ? 'Free preview' : 'Pre-order' + (off ? ' · ' + off + '%' : '')) + '</span>') + '</div>' +
     '<div class="wc-body">' +
       '<p class="wc-cat">' + esc('Online · ' + c.level) + '</p>' +
       '<h2 class="wc-title">' + esc(c.title) + '</h2>' +
