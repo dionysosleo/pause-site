@@ -1423,6 +1423,7 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
 .btns + .muted{margin-top:12px}
 .cls-facts{list-style:none;margin:0 0 26px;padding:0;display:flex;gap:10px;flex-wrap:wrap}.cls-facts li{display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-radius:999px;background:var(--soft)}.cls-facts b{font-size:20px;font-weight:800;letter-spacing:-.02em}.cls-facts span{font-size:14px;color:var(--muted)}
 .cls-cmp ul,.cls-for{list-style:none;margin:0;padding:0;display:grid;gap:10px;line-height:1.5}.cls-cmp li,.cls-for li{display:flex;align-items:center;gap:12px;font-size:15px}.cls-cmp li::before,.cls-for li::before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:#667866}.cls-steps span{font-family:'Pretendard','Noto Sans KR',system-ui,sans-serif;font-variant-numeric:lining-nums;font-weight:700;font-size:18px}
+.wc-title .wc-sub{display:block;margin-top:4px;font-size:.78em;font-weight:500;color:#4B5560;white-space:nowrap;overflow:hidden}
 </style>
 </head>
 <body>
@@ -1537,13 +1538,13 @@ function blurb(t){ return (t.nm + ' (' + t.role + ') — ' + t.line + '. ' + t.b
 
 /* ===== 워크샵 ===== */
 var W = [
-  {id:'evening', kind:'살롱 · 4시간', hours:'18:00~22:00 · 4시간', badge:'대표 · CHA&I 살롱', title:'CHA&I 살롱 — 차를 우리고, AI를 키우다', sub:'한 시간에 한 잔, 네 잔의 차를 우리며 나와 일과 관계를 돌아보고, AI를 나의 파트너로 세워 보는 저녁. 처음 CHA&I를 만나는 가장 기본 프로그램이에요',
+  {id:'evening', kind:'살롱 · 4시간', hours:'18:00~22:00 · 4시간', badge:'대표 · CHA&I 살롱', title:'CHA&I 살롱 — 네 잔의 차, 한 명의 AI 동료', sub:'한 시간에 한 잔, 네 잔의 차를 우리며 나와 일과 관계를 돌아보고, AI를 나의 파트너로 세워 보는 저녁. 처음 CHA&I를 만나는 가장 기본 프로그램이에요',
    photos:['fSetting','teapot','teaCup'], more:['fLounge','fTable','fSweets','fWorkshop'], who:['lee','han'], size:'20~30명 · 6인 1조', place:'귀사 라운지·교육장 또는 협력 공간', tools:'노트북 1인 1대 · 문서 5종으로 만드는 파트너 에이전트',
    fit:'대표·리더 모임, 입주사·커뮤니티 정기 모임, 팀이 처음 CHA&I를 경험해 볼 때',
    make:['나를 설명하는 낱말','나만의 파트너 에이전트','이번 주에 할 일 목록','오늘의 기록','티백 우리는 법'],
    opt:'저녁 식사를 곁들일 수 있어요. 반응을 보고 오후 반나절·하루 프로그램으로 넓혀요.',
    tl:[['18:00','열기 · 첫 잔 백차','차에 얽힌 인문학 이야기로 문을 열고, 백차를 우리며 “내가 안다고 믿는 것”을 물어요 (이유진·Bayu)',1],['18:30','묻기 · 에이전트 철학','AI 에이전트를 파트너로 보는 철학을 나눠요 (한성희·Simon)'],['19:30','둘째 잔 대홍포 · 관계','AI와 사람, 나와 타인의 관계를 인문학으로 풀어 봐요 (이유진·Bayu)',1],['20:00','만들기 · 셋째 잔 티백','같은 티백도 우리는 법에 따라 맛이 달라요. 티백을 우리며 실습을 열어요 (이유진·Bayu)',1],['20:15','파트너 에이전트 실습','문서 5종으로 나만의 파트너 에이전트를 직접 세워요. 노트북 1인 1대 (한성희·Simon)'],['21:00','나누기 · 넷째 잔 한국차','마지막 잔으로 오늘의 질문을 나에게 돌려 놓아요 (이유진·Bayu)',1],['21:10','티타임 · 티키타카','만든 에이전트와 대화해 보고, 서로의 이야기로 닫아요 (함께)'],['22:00','끝','오늘의 기록과 함께 돌아가요']]},
-  {id:'office', kind:'반나절 · 6시간', hours:'13:00~19:00 · 6시간', badge:'CHA&I 블렌드', title:'CHA&I 블렌드 — AI와 티 나게 일하다', sub:'오전 업무를 마치고 귀사 교육장으로. 여섯 시간 동안 팀이 쓸 에이전트 하나를 만들고, 마무리는 차 한 잔과 시연이에요',
+  {id:'office', kind:'반나절 · 6시간', hours:'13:00~19:00 · 6시간', badge:'CHA&I 블렌드', title:'CHA&I 블렌드 — 찻잎을 섞듯, 일에 AI를 섞다', sub:'오전 업무를 마치고 귀사 교육장으로. 여섯 시간 동안 팀이 쓸 에이전트 하나를 만들고, 마무리는 차 한 잔과 시연이에요',
    photos:['laptops','teaPour','notes'], more:['fWorkshop','fTable','fSweets','fSetting'], who:['lee','han','jun'], size:'10~30명', place:'귀사 교육장·회의실', tools:'Claude 1개로 집중',
    fit:'한 팀이 같은 업무를 바꾸고 싶을 때, 하루를 통째로 비우기 어려울 때',
    make:['팀이 매주 쓰는 보고서·회의록 정리 에이전트','고객 문의 답변 초안 봇 또는 경쟁사 조사 자동화','각자 “다음 2주에 해 볼 한 가지” 약속'],
@@ -1555,7 +1556,7 @@ var W = [
    make:['팀이 함께 쓰는 업무 에이전트 1개','직무별 에이전트 (보고서·데이터·CS 중 택)','다음 90일 팀 약속'],
    opt:'점심은 귀사 일정에 맞춰요. 끝나면 다음 날 결과 리포트를 보내 드려요.',
    tl:[['09:30','아침 차 한 잔','핸드폰을 내려놓고 오늘 마실 차를 골라 첫 잔을 나눠요 (이유진·Bayu)',1],['10:10','맞이','내 에이전트에게 이름과 말투를 정해 주고 첫 인사. 무엇을 맡길지 진단 (한성희·Simon)'],['10:50','3분 챌린지','차가 우러나는 3분 안에 에이전트가 끝내는 일을 눈앞에서 보기'],['11:30','에이전트 파트너 들이기','함께 지낼 약속 한 장을 쓰고, 메일·캘린더·문서에 연결해 매일 출근하게 걸어 둬요 (이준혁·Leo)'],['12:30','점심','—'],['13:30','에이전트에게 배우기','내 업무를 털어놓고, 묻고 배우며 다섯 번 고쳐 완성'],['15:00','오후 찻자리 · 30분','계절 차와 1:1 이야기 (이유진·Bayu)',1],['15:30','시음회 · 함께 해내기','서로의 에이전트를 소개하고 시연하기'],['16:40','찻자리 마무리','동료들과 마지막 잔을 나누며 2주 약속 적기',1],['17:30','끝','다음 날 결과 리포트 전달']]},
-  {id:'party', kind:'대규모 · 4시간', hours:'13:00~17:00 · 4시간 (시간 조정 가능)', badge:'CHA&I 인퓨전', title:'CHA&I 인퓨전 — 다(茶) 함께, AI', sub:'40명에서 100명까지 한자리에. 티 바에서 차를 고르고, 6인 1조로 조마다 에이전트 하나를 만들어 시연까지 해요',
+  {id:'party', kind:'대규모 · 4시간', hours:'13:00~17:00 · 4시간 (시간 조정 가능)', badge:'CHA&I 인퓨전', title:'CHA&I 인퓨전 — 백 개의 잔, 하나의 AI 문화', sub:'40명에서 100명까지 한자리에. 티 바에서 차를 고르고, 6인 1조로 조마다 에이전트 하나를 만들어 시연까지 해요',
    photos:['fLounge','teaPour','fWorkshop'], more:['fTable','fSweets','laptops','fSetting'], who:['lee','han','jun'], size:'40~100명 · 6인 1조', place:'귀사 강당·대회의실 또는 외부 행사장 — 장소 연결 가능', tools:'Claude + 조별 과제 1개 · 15명마다 진행자 한 명',
    fit:'한 부서나 본부가 한꺼번에 에이전트를 맞이하고 싶을 때, 타운홀·창립 기념일·연말 행사를 실습으로 채우고 싶을 때',
    make:['조마다 함께 쓰는 업무 에이전트 1개','조별 시연과 우리 회사 사례 모음','다음 90일 부서 약속'],
@@ -2462,7 +2463,7 @@ function wCard(w){
     '<div class="wc-ph">' + ph(w.photos[0], 900) + (pick ? '<span class="wc-badge">' + esc(pick) + '</span>' : '') + '</div>' +
     '<div class="wc-body">' +
       '<p class="wc-cat">' + esc(WCAT[w.id] || w.kind) + '</p>' +
-      '<h2 class="wc-title">' + esc(w.title) + '</h2>' +
+      '<h2 class="wc-title">' + (function(t){ var i = t.indexOf(' — '); return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<span class="wc-sub">' + esc(t.slice(i + 3)) + '</span>'; })(w.title) + '</h2>' +
       '<p class="wc-hook">' + esc(WHOOK[w.id] || w.sub) + '</p>' +
       '<ul class="wc-spec">' +
         '<li>' + WIC.time + esc(WLEN[w.id] || w.hours) + '</li>' +

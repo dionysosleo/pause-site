@@ -1,12 +1,12 @@
 {
 "ko": {
 "/w-evening": {
-"t": "CHA&I 살롱 — 차를 우리고, AI를 키우다",
+"t": "CHA&I 살롱 — 네 잔의 차, 한 명의 AI 동료",
 "d": "한 시간에 한 잔, 네 잔의 차를 우리며 나와 일과 관계를 돌아보고, AI를 나의 파트너로 세워 보는 저녁. 처음 CHA&I를 만나는 가장 기본 프로그램이에요",
 "i": "img/field/tea-setting.jpg"
 },
 "/w-office": {
-"t": "CHA&I 블렌드 — AI와 티 나게 일하다",
+"t": "CHA&I 블렌드 — 찻잎을 섞듯, 일에 AI를 섞다",
 "d": "오전 업무를 마치고 귀사 교육장으로. 여섯 시간 동안 팀이 쓸 에이전트 하나를 만들고, 마무리는 차 한 잔과 시연이에요",
 "i": "img/u/laptops-1600.webp"
 },
@@ -16,7 +16,7 @@
 "i": "img/field/tea-workshop.jpg"
 },
 "/w-party": {
-"t": "CHA&I 인퓨전 — 다(茶) 함께, AI",
+"t": "CHA&I 인퓨전 — 백 개의 잔, 하나의 AI 문화",
 "d": "40명에서 100명까지 한자리에. 티 바에서 차를 고르고, 6인 1조로 조마다 에이전트 하나를 만들어 시연까지 해요",
 "i": "img/field/tea-lounge.jpg"
 },
@@ -48,12 +48,12 @@
 },
 "en": {
 "/w-evening": {
-"t": "CHA&I Salon — Brew Tea, Grow AI",
+"t": "CHA&I Salon — Four Cups of Tea, One AI Colleague",
 "d": "An evening of four cups — one every hour — to reflect on yourself, your work and your relationships, and to set up AI as your partner. Our core progra",
 "i": "/img/field/tea-setting.jpg"
 },
 "/w-office": {
-"t": "CHA&I Blend — Work with AI, and Let It Show",
+"t": "CHA&I Blend — Blend AI into Work, Like Tea Leaves",
 "d": "After the morning’s work, come to your training room. In six hours the team builds one agent it will use, and we close with a cup of tea and a demo",
 "i": "img/u/laptops-1600.webp"
 },
@@ -63,7 +63,7 @@
 "i": "/img/field/tea-workshop.jpg"
 },
 "/w-party": {
-"t": "CHA&I Infusion — AI, All Together over Tea",
+"t": "CHA&I Infusion — A Hundred Cups, One AI Culture",
 "d": "40 to 100 people in one room. Pick your tea at the tea bar, then each table of six builds one agent and demos it",
 "i": "/img/field/tea-lounge.jpg"
 },
