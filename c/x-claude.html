@@ -1,0 +1,136 @@
+<!-- 클로드 10+10 상세페이지 · CHA&I 클래스 제작 사례 (패스트캠퍼스형 구조: 히어로→추천→포인트→미리보기→커리큘럼→강사→FAQ→안내). index.html의 vXFrag가 불러와 넣어요. 2026-11-30 -->
+
+<style>
+.xpg{--w:1180px;font-family:'Noto Sans KR',system-ui,sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all}
+.xpg *{box-sizing:border-box}
+.xpg .xw{max-width:calc(var(--w) + 2*clamp(20px,5vw,56px));margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.xpg .xcase{background:#26313D;color:#fff}.xpg .xcase .xw{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-top:11px;padding-bottom:11px}
+.xpg .xcase p{margin:0;flex:1 1 320px;font-size:14px;line-height:1.6}.xpg .xcase p span{color:#C9CDD2}
+.xpg .xcase a{color:#fff;font-size:13px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 14px;white-space:nowrap}
+/* hero */
+.xpg .xhero{position:relative;overflow:hidden;background:var(--hbg);color:var(--hink)}
+.xpg .xhero::before{content:'';position:absolute;inset:-30% -10% auto auto;width:70%;height:140%;background:var(--glow);pointer-events:none}
+.xpg .xhero .xw{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)}
+.xpg .xbad{display:flex;flex-wrap:wrap;gap:8px}.xpg .xbad span{font-size:12px;font-weight:800;letter-spacing:.4px;padding:6px 12px;border-radius:6px;background:var(--b1bg);color:var(--b1)}.xpg .xbad span+span{background:rgba(255,255,255,.1);color:var(--hink)}
+.xpg .xhero h1{margin:22px 0 0;font-size:clamp(36px,4.8vw,60px);line-height:1.18;letter-spacing:-.04em;font-weight:900}
+.xpg .xhero h1 em{font-style:normal;color:var(--hl)}
+.xpg .xhero .xsub{margin:22px 0 0;font-size:clamp(16px,1.4vw,19px);line-height:1.75;color:var(--hsub);max-width:30em}
+.xpg .xkeys{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:10px}
+.xpg .xkeys li{display:flex;gap:12px;align-items:center;font-size:16px;font-weight:600}
+.xpg .xkeys li::before{content:'';flex:none;width:22px;height:22px;border-radius:50%;background:var(--hl) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/13px no-repeat}
+.xpg .xbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.xpg .xbtn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:17px 28px;font-size:16px;font-weight:800;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.xpg .xbtn.p{background:var(--cta);color:var(--ctaink);box-shadow:0 14px 30px var(--ctash)}.xpg .xbtn.p:hover{transform:translateY(-2px)}
+.xpg .xbtn.g{border:1.5px solid rgba(255,255,255,.35);color:var(--hink)}
+.xpg .xmock{position:relative}
+.xpg .xframe{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 40px 80px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.08)}
+.xpg .xbar{display:flex;gap:6px;align-items:center;padding:10px 14px;background:#EDEEF1}.xpg .xbar i{width:10px;height:10px;border-radius:50%;background:#C9CCD3}.xpg .xbar b{margin-left:10px;font-size:11px;font-weight:600;color:#6B727A}
+.xpg .xframe img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.xpg .xfl{position:absolute;background:#fff;color:#26313D;border-radius:14px;padding:12px 16px;box-shadow:0 18px 36px rgba(0,0,0,.25);font-size:14px;font-weight:700;line-height:1.4}
+.xpg .xfl small{display:block;font-size:11px;font-weight:700;color:var(--acc);letter-spacing:.3px;margin-bottom:3px}
+.xpg .xfl.a{left:-22px;bottom:-26px}.xpg .xfl.b{right:-14px;top:-22px}
+/* stats */
+.xpg .xstats{background:var(--card);border-bottom:1px solid var(--line)}
+.xpg .xstats ul{list-style:none;margin:0;padding:28px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.xpg .xstats li{text-align:center;padding:0 10px}.xpg .xstats li+li{border-left:1px solid var(--line)}
+.xpg .xstats b{display:block;font-size:clamp(24px,2.6vw,34px);font-weight:900;letter-spacing:-.03em;color:var(--acc)}
+.xpg .xstats span{display:block;margin-top:6px;font-size:14px;color:#5A6470}
+/* tabs */
+.xpg .xtabs{position:sticky;top:var(--hdh,64px);z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.xpg .xtabs .xw{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.xpg .xtabs .xw::-webkit-scrollbar{display:none}
+.xpg .xtabs a{flex:none;padding:16px 14px;font-size:15px;font-weight:700;color:#5A6470;text-decoration:none;border-bottom:2px solid transparent}.xpg .xtabs a:hover{color:var(--ink);border-bottom-color:var(--acc)}
+/* body grid */
+.xpg .xbody{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
+.xpg .xmain>section{padding:clamp(56px,7vw,88px) 0 0;scroll-margin-top:120px}
+.xpg .xey{margin:0;font-size:13px;font-weight:800;letter-spacing:1.4px;color:var(--acc)}
+.xpg .xh2{margin:10px 0 0;font-size:clamp(26px,3vw,38px);font-weight:900;letter-spacing:-.04em;line-height:1.3}.xpg .xh2 em{font-style:normal;color:var(--acc)}
+.xpg .xlead{margin:12px 0 0;font-size:17px;line-height:1.75;color:#5A6470}
+/* for */
+.xpg .xfor{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.xpg .xfor div{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.xpg .xfor i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--tint);color:var(--acc);font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
+.xpg .xfor p{margin:0;font-size:16px;font-weight:600;line-height:1.55}
+/* points */
+.xpg .xpt{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center}
+.xpg .xpt:nth-of-type(even) .xpt-t{order:2}
+.xpg .xpt-t small{display:inline-block;font-size:12px;font-weight:900;letter-spacing:1px;color:#fff;background:var(--acc);border-radius:6px;padding:5px 10px}
+.xpg .xpt-t h3{margin:14px 0 0;font-size:clamp(22px,2.3vw,28px);font-weight:900;letter-spacing:-.03em;line-height:1.35}
+.xpg .xpt-t p{margin:12px 0 0;font-size:16px;line-height:1.75;color:#5A6470}
+.xpg .xpt-i{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 44px rgba(30,42,54,.1);background:#fff}.xpg .xpt-i img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+/* preview */
+.xpg .xprev{margin-top:26px;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 30px 60px rgba(30,42,54,.18)}.xpg .xprev video{display:block;width:100%;height:100%;object-fit:contain}
+/* curriculum */
+.xpg .xcur{margin-top:26px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.xpg .xcur details{border-top:1px solid var(--line)}.xpg .xcur details:first-child{border-top:0}
+.xpg .xcur summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;padding:20px 22px}.xpg .xcur summary::-webkit-details-marker{display:none}
+.xpg .xcur summary b{flex:none;white-space:nowrap;font-size:13px;font-weight:900;color:#fff;background:var(--acc);border-radius:6px;padding:4px 9px}
+.xpg .xcur summary span{flex:1;font-size:17px;font-weight:800}.xpg .xcur summary em{font-style:normal;font-size:13px;color:#6B727A}
+.xpg .xcur summary::after{content:'+';font-size:22px;color:#6B727A}.xpg .xcur details[open] summary::after{content:'–'}
+.xpg .xcur ol{margin:0;padding:0 22px 20px 70px;display:grid;gap:10px;font-size:15.5px;line-height:1.55}
+.xpg .xcur li::marker{color:var(--acc);font-weight:800}
+.xpg .xcur .xnext{display:flex;gap:12px;align-items:center;padding:16px 22px;background:var(--tint);font-size:15px;font-weight:700}.xpg .xcur .xnext small{font-size:12px;font-weight:900;color:var(--acc)}
+/* host */
+.xpg .xhost{margin-top:26px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,36px)}
+.xpg .xhost .ph{width:100%;aspect-ratio:3/4;border-radius:14px;object-fit:cover;background:var(--tint)}
+.xpg .xhost .mono{display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:900;color:#fff;background:var(--grad)}
+.xpg .xhost h3{margin:0;font-size:26px;font-weight:900;letter-spacing:-.03em}.xpg .xhost .role{margin:6px 0 0;font-size:14px;font-weight:800;color:var(--acc);letter-spacing:.6px}
+.xpg .xhost .intro{margin:14px 0 0;font-size:16px;line-height:1.75;color:#5A6470}
+.xpg .xhost ul{list-style:none;margin:18px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:8px;font-size:15px;line-height:1.5}
+.xpg .xhost li{position:relative;padding-left:14px}.xpg .xhost li::before{content:'';position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+.xpg .xhost .books{margin:16px 0 0;font-size:14px;line-height:1.7;color:#6B727A}
+/* faq */
+.xpg .xfaq{margin-top:22px;border-top:1px solid var(--line)}
+.xpg .xfaq details{border-bottom:1px solid var(--line)}.xpg .xfaq summary{list-style:none;cursor:pointer;display:flex;gap:12px;padding:20px 4px;font-size:17px;font-weight:800}.xpg .xfaq summary::-webkit-details-marker{display:none}
+.xpg .xfaq summary::before{content:'Q';color:var(--acc);font-weight:900}.xpg .xfaq p{margin:0 0 20px;padding:0 4px 0 30px;font-size:16px;line-height:1.75;color:#5A6470}
+/* notice + cta */
+.xpg .xnote{margin-top:56px;background:var(--tint);border-radius:16px;padding:22px 24px;font-size:14px;line-height:1.8;color:#5A6470}.xpg .xnote b{color:var(--ink)}.xpg .xnote p{margin:0 0 6px;font-weight:800;color:var(--ink);font-size:15px}
+.xpg .xnote ul{margin:0;padding-left:18px}
+.xpg .xmade{margin:56px 0 0;background:#26313D;color:#fff;border-radius:24px;padding:clamp(26px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.xpg .xmade small{font-family:'Cormorant Garamond',Georgia,serif;font-size:15px;letter-spacing:1.6px;color:#C9CDD2}.xpg .xmade h2{margin:10px 0 0;font-size:clamp(22px,2.6vw,32px);font-weight:900;letter-spacing:-.03em;line-height:1.35}
+.xpg .xmade p{margin:12px 0 0;font-size:15px;line-height:1.75;color:#DDE1E6}.xpg .xmade p b{color:#fff}
+.xpg .xmade a{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#26313D;border-radius:12px;padding:16px 24px;font-size:16px;font-weight:800;text-decoration:none;white-space:nowrap}
+/* aside */
+.xpg .xside{position:sticky;top:calc(var(--hdh,64px) + 76px);margin-top:56px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 20px 44px rgba(30,42,54,.08)}
+.xpg .xside .k{margin:0;font-size:12px;font-weight:800;color:var(--acc);letter-spacing:.4px}.xpg .xside h3{margin:8px 0 0;font-size:20px;font-weight:900;letter-spacing:-.03em;line-height:1.35}
+.xpg .xside dl{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 14px;font-size:14.5px}.xpg .xside dt{color:#6B727A}.xpg .xside dd{margin:0;font-weight:700;text-align:right}
+.xpg .xside .xbtn{width:100%;justify-content:center;margin-top:20px}.xpg .xside .s2{display:block;margin-top:10px;text-align:center;font-size:14px;font-weight:700;color:#5A6470;text-decoration:underline}
+.xpg .xside .f{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:#6B727A}
+.xpg .xmob{display:none}
+@media (max-width:1100px){.xpg .xbody{grid-template-columns:minmax(0,1fr)}.xpg .xside{display:none}
+ .xpg .xmob{display:flex;position:sticky;bottom:0;z-index:6;gap:10px;align-items:center;padding:12px clamp(16px,4vw,24px);background:rgba(255,255,255,.97);border-top:1px solid var(--line)}
+ .xpg .xmob p{margin:0;flex:1;font-size:14px;font-weight:800;line-height:1.35}.xpg .xmob p span{display:block;font-size:12px;font-weight:600;color:#6B727A}.xpg .xmob .xbtn{padding:13px 18px;font-size:15px}}
+@media (max-width:900px){.xpg .xhero .xw{grid-template-columns:minmax(0,1fr);gap:48px}.xpg .xfl.a{left:8px}.xpg .xfl.b{right:8px}
+ .xpg .xstats ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.xpg .xstats li:nth-child(3){border-left:0}
+ .xpg .xpt{grid-template-columns:minmax(0,1fr);gap:18px}.xpg .xpt:nth-of-type(even) .xpt-t{order:0}
+ .xpg .xfor{grid-template-columns:minmax(0,1fr)}.xpg .xhost{grid-template-columns:minmax(0,1fr)}.xpg .xhost .ph{max-width:200px}.xpg .xmade{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="xpg" style="--bg:#FFFFFF;--ink:#26313D;--acc:#D9643F;--tint:#FBEEE7;--card:#FFFFFF;--line:#ECE6E1;--hbg:linear-gradient(135deg,#1E2733 0%,#33261F 100%);--hink:#FFFFFF;--hsub:#D3D7DC;--hl:#F08A62;--glow:radial-gradient(closest-side,rgba(240,138,98,.28),transparent);--b1bg:#F08A62;--b1:#1E2733;--cta:#F08A62;--ctaink:#1E2733;--ctash:rgba(240,138,98,.35);--grad:linear-gradient(135deg,#D9643F,#F08A62)">
+<div class="xcase"><div class="xw"><p><b>CHA&amp;I 클래스 제작 사례</b> · 강사님 자료로 1강 영상과 이 상세페이지를 CHA&amp;I가 만들었어요. <span>상세페이지 제작은 별도 비용이에요.</span></p><a href="#class">← 제작 사례 모두 보기</a></div></div>
+<section class="xhero"><div class="xw"><div>
+<div class="xbad"><span>무료 · 10강 공개</span><span>AI 활용 · 클로드 세팅</span></div>
+<h1>설명하지 않아도 되는<br>클로드, <em>10일이면</em></h1><p class="xsub">하루 영상 5분, 따라 하기 10분. 열흘 뒤엔 내 말투, 내 양식으로 일하는 클로드가 남아요.</p>
+<ul class="xkeys"><li>파일 하나 올리면 끝나는 기본 세팅</li><li>매주 하던 일을 스킬 한 마디로</li><li>아침 브리핑이 먼저 와 있는 하루</li></ul>
+<div class="xbtns"><a class="xbtn p" href="#enroll?item=claude-1010">무료로 시작하기</a><a class="xbtn g" href="#xv-prev">1강 미리보기 ▶</a></div></div>
+<div class="xmock"><div class="xframe"><div class="xbar"><i></i><i></i><i></i><b>클로드 10+10 · 1강</b></div><img src="/img/class/jun-s50.webp" alt="클로드 10+10 1강 화면"></div>
+<div class="xfl b"><small>1강 · 02</small>세팅 파일 두 가지, 코드 0줄</div><div class="xfl a"><small>1강 · 03</small>올리고 &quot;시작&quot;이라고만</div></div>
+</div></section>
+<div class="xstats"><div class="xw"><ul><li><b>10강</b><span>3파트 구성</span></li><li><b>15분</b><span>하루 영상 + 따라 하기</span></li><li><b>10가지</b><span>함께 주는 키트</span></li><li><b>무료</b><span>전체 공개</span></li></ul></div></div>
+<nav class="xtabs" aria-label="상세 목차"><div class="xw"><a href="#xv-for">추천 대상</a><a href="#xv-point">강의 특징</a><a href="#xv-prev">미리보기</a><a href="#xv-cur">커리큘럼</a><a href="#xv-host">강사 소개</a><a href="#xv-faq">FAQ</a></div></nav>
+<div class="xw"><div class="xbody"><div class="xmain">
+<section id="xv-for" tabindex="-1"><p class="xey">FOR YOU</p><h2 class="xh2">이런 분께 <em>추천</em>해요</h2><div class="xfor"><div><i>1</i><p>클로드를 써 봤지만 매번 처음부터 설명하는 직장인</p></div><div><i>2</i><p>세팅법 영상을 보고 따라 하다 막힌 분</p></div><div><i>3</i><p>반복 업무를 덜고 제때 퇴근하고 싶은 분</p></div><div><i>4</i><p>무엇부터 맡길지 몰라 몇 번 묻다 닫은 분</p></div></div></section>
+<section id="xv-point" tabindex="-1"><p class="xey">POINT</p><h2 class="xh2">이 강의, <em>이렇게</em> 달라요</h2><p class="xlead">세팅법을 외우는 대신, 파일 하나로 나를 아는 클로드를 만들고 매일 쓰는 데까지 가요.</p>
+<div class="xpt"><div class="xpt-t"><small>POINT 01</small><h3>세팅 파일 두 가지, 코드 0줄</h3><p>처음 쓰는 분용과 이미 쓰는 분용 파일 중 하나만 고르면 돼요. 코딩은 한 줄도 없어요.</p></div><div class="xpt-i"><img loading="lazy" src="/img/class/jun-s25.webp" alt="세팅 파일 두 가지 화면"></div></div>
+<div class="xpt"><div class="xpt-t"><small>POINT 02</small><h3>올리고 &quot;시작&quot;이라고만</h3><p>파일을 올리고 &#x27;시작&#x27;이라고 적으면 클로드가 어떤 일을 하는지, 누구에게 쓰는지, 어떤 말투가 좋은지 여덟 가지를 하나씩 물어요.</p></div><div class="xpt-i"><img loading="lazy" src="/img/class/jun-s50.webp" alt="클로드에 파일을 올리고 시작하는 화면"></div></div>
+<div class="xpt"><div class="xpt-t"><small>POINT 03</small><h3>쓰던 분은 &quot;점검 시작&quot;</h3><p>이미 쓰고 있다면 &#x27;이미 쓰는 분용&#x27; 파일을 올리고 &#x27;점검 시작&#x27;이라고 적어요. 지금 세팅에서 빠진 것부터 채워요.</p></div><div class="xpt-i"><img loading="lazy" src="/img/class/jun-s100.webp" alt="이미 쓰는 분의 점검 시작 화면"></div></div>
+<div class="xpt"><div class="xpt-t"><small>POINT 04</small><h3>더하면 좋은 세팅까지</h3><p>메일 연결, 스킬, 아침 브리핑, ChatGPT에서 옮겨 오기처럼 다음에 더할 세팅을 추천받아요.</p></div><div class="xpt-i"><img loading="lazy" src="/img/class/jun-s125.webp" alt="더하면 좋은 세팅 화면"></div></div>
+</section>
+<section id="xv-prev" tabindex="-1"><p class="xey">PREVIEW</p><h2 class="xh2">1강을 <em>먼저</em> 들어 보세요</h2><p class="xlead">&quot;몇 번 물어보다 닫으신 적 있죠?&quot;로 시작해, 파일 하나로 기본 세팅을 끝내는 3분이에요.</p><div class="xprev"><video controls preload="none" playsinline poster="/img/class/jun-1.jpg" aria-label="클로드 10+10 1강 미리보기"><source src="/video/class/jun-1.mp4" type="video/mp4"></video></div></section>
+<section id="xv-cur" tabindex="-1"><p class="xey">CURRICULUM</p><h2 class="xh2">강의 구성</h2><p class="xlead">세팅 → 맡기기 → 매일 쓰기, 열흘 동안 하루 한 강씩이에요.</p><div class="xcur"><details open><summary><b>PART 1</b><span>세팅</span><em>1~4강</em></summary><ol><li>1강 · 파일 하나로 세팅 끝 (미리보기)</li><li>2강 · 나 사용설명서</li><li>3강 · 클로드가 나를 기억하게</li><li>4강 · 일별 방 5개</li></ol></details><details><summary><b>PART 2</b><span>맡기기</span><em>5~7강</em></summary><ol><li>5강 · “써 줘” 대신 세 마디</li><li>6강 · 오답 잡는 세 문장</li><li>7강 · 메일·달력 연결</li></ol></details><details><summary><b>PART 3</b><span>매일 쓰기</span><em>8~10강</em></summary><ol><li>8강 · 나만의 스킬</li><li>9강 · 아침 브리핑이 먼저 와요</li><li>10강 · 내 AI 파트너 완성</li></ol></details><div class="xnext"><small>KIT</small>세팅 파일 2종 · 나 사용설명서 템플릿 · 프로젝트 지침 10종 · 스킬 15종 등 키트 10가지</div></div></section>
+<section id="xv-host" tabindex="-1"><p class="xey">INSTRUCTOR</p><h2 class="xh2">강사 소개</h2><div class="xhost"><img class="ph" src="/img/jun.jpg?v=2" alt="이준혁 강사" loading="lazy"><div><h3>이준혁 (Leo)</h3><p class="role">AGENT BUILDER · 잡코리아 PO</p><p class="intro">크몽·미디어윌 두 번의 M&amp;A를 겪으며 조직과 업무가 통째로 바뀌는 과정을 현장에서 운영했어요. 그때 익힌 일을 쪼개고 다시 짜는 법으로, 지금은 반복 업무를 AI 에이전트에게 맡겨 매일 직접 돌려요.</p><ul><li>잡코리아 PO</li><li>전 텐덤 COO·CPO</li><li>전 메디아이플러스 사업본부장</li><li>전 마케팀을담다 신사업 PO (크몽 M&amp;A)</li><li>전 스테이션3(부동산플랫폼 다방) 운영총괄팀장 (미디어윌 M&amp;A)</li></ul><p class="books">저서 《우리는 아직도 출근 중입니다》 《우리는 아직도 퇴근 중입니다》 저자</p></div></div></section>
+<section id="xv-faq" tabindex="-1"><p class="xey">FAQ</p><h2 class="xh2">자주 묻는 질문</h2><div class="xfaq"><details><summary>무료 요금제로도 되나요?</summary><p>대부분 돼요. 아침 브리핑처럼 유료 요금제가 필요한 세팅은 강의에서 따로 알려 드려요.</p></details><details><summary>코딩을 몰라도 되나요?</summary><p>네. 세팅 파일을 올리고 질문에 답하면 돼요. 코드는 한 줄도 없어요.</p></details><details><summary>하루에 얼마나 걸리나요?</summary><p>영상 5분, 따라 하기 10분이에요. 열흘이면 끝나요.</p></details></div>
+<div class="xnote"><p>제작 사례 안내</p><ul><li>이 페이지는 CHA&amp;I가 강사님 자료로 만든 <b>상세페이지 제작 사례</b>예요. 1강 영상과 화면은 실제 제작물이에요.</li><li>상세페이지 제작은 <b>강의 제작과 별도 비용</b>이에요. 원하실 때만 함께 만들어요.</li><li>완성된 상세페이지는 직접 고칠 수 있게 <b>피그마(Figma) 파일</b>로 드려요.</li></ul></div>
+<div class="xmade"><div><small>MADE WITH CHA&amp;I</small><h2>이런 1강과 상세페이지,<br>우리 강의로도 만들 수 있어요</h2><p>대본 또는 전자책과 1분 목소리 샘플이면 시작해요. 상세페이지는 <b>별도 비용</b>, <b>피그마 파일</b>로 드려요.</p></div><a href="#learn?t=make">강의 제작 신청하기 →</a></div></section>
+<div style="height:clamp(56px,7vw,88px)"></div></div>
+<aside class="xside" aria-label="강의 요약"><p class="k">AI 활용 · 클로드 세팅</p><h3>클로드 10+10</h3><dl><dt>강의</dt><dd>10강</dd><dt>하루</dt><dd>영상 5분 + 따라 하기 10분</dd><dt>키트</dt><dd>10가지</dd><dt>수강료</dt><dd>무료</dd></dl><a class="xbtn p" href="#enroll?item=claude-1010">무료로 시작하기</a><a class="s2" href="#xv-prev">1강 미리보기</a><p class="f">CHA&amp;I 제작 사례 페이지예요. 상세페이지 제작은 별도 비용 · 피그마 파일 제공</p></aside>
+</div></div>
+</div>
