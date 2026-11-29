@@ -2607,7 +2607,7 @@ function oCard(c){
 var CLASS = [
   {key:'jun', who:'jun', nm:'Junhyuck Lee (Leo)', brand:'Claude 10+10', lt:'Lesson 1 · Set up with one file', topic:'Using AI · Claude setup', len:'3 min'},
   {key:'yujin', who:'lee', nm:'Yoojin Lee (Bayu)', brand:'Everyday Tea House Class', lt:'Lesson 1 · What a cup of tea really is', topic:'Tea · everyday wellness', len:'4 min'},
-  {key:'jaeil', who:'', nm:'Jaeil Byun', brand:'Jaeil’s Copilot Class', lt:'Lesson 1 · Office AI that starts with Copilot alone', topic:'Office AI · Microsoft 365 Copilot', len:'6 min'}
+  {key:'jaeil', who:'', nm:'Lead Jaeil', brand:'Jaeil’s Copilot Class', lt:'Lesson 1 · Office AI that starts with Copilot alone', topic:'Office AI · Microsoft 365 Copilot', len:'6 min'}
 ];
 function clsCard(x){
   var av = x.who && T[x.who] ? '<img src="' + T[x.who].img + '" alt="" loading="lazy">' : '<span class="cls-ini" aria-hidden="true">' + esc(x.nm.charAt(0)) + '</span>';
@@ -2617,9 +2617,6 @@ function clsCard(x){
 }
 function vClass(){
   var step = function(n, t, d){ return '<li><span>' + n + '</span><b>' + t + '</b><p>' + d + '</p></li>'; };
-  var Y = '<span class="cls-y" aria-label="Includes">●</span>', N = '<span class="cls-n" aria-label="Not included">–</span>';
-  var plans = [['Planning', 'Scripts delivered, you record'], ['Production', 'Finished course videos'], ['Launch', 'Ready to sell']];
-  var rows = [['Planning · curriculum', 1,1,1], ['Script for each lesson', 1,1,1], ['Lesson 1 sample review · template lock', 0,1,1], ['Course videos in your voice · captions', 0,1,1], ['Kits · homework for each lesson', 0,0,1], ['Sales page · cover images', 0,0,1]];
   return '<section class="section tight"><div class="wrap">' +
     '<p class="eyebrow">CHA&amp;I Class</p><h1 class="h1" style="font-size:clamp(34px,5vw,58px)">CHA&amp;I Class</h1>' +
     '<p class="h2" style="font-size:clamp(22px,2.8vw,32px);margin-top:14px">Give us one line of a topic and your voice. We’ll turn it into a course you can sell.</p>' +
@@ -2637,14 +2634,6 @@ function vClass(){
       '<p class="cls-topic">Case · Leo’s Claude 10+10</p><h3>One free course that started from one line of a topic</h3>' +
       '<ul class="cls-got"><li><b>10 course videos</b><span>15 min a day, in his own voice</span></li><li><b>10 kits</b><span>Files to use right away in each lesson</span></li><li><b>Sales page</b><span>Published on the site as is</span></li><li><b>Animated cover images</b><span>Landscape and portrait for listings and sharing</span></li></ul>' +
     '</div></div>' +
-  '</div></section>' +
-  '<section class="section tight"><div class="wrap">' +
-    '<div class="sec-head"><div><p class="eyebrow">Plans</p><h2 class="h2 one">Hand over only what you need</h2></div></div>' +
-    '<div class="cls-tbl-wrap"><table class="cls-tbl"><thead><tr><th scope="col">Included</th>' + plans.map(function(p, i){ return '<th scope="col"' + (i === 2 ? ' class="on"' : '') + '><b>' + p[0] + '</b><small>' + p[1] + '</small></th>'; }).join('') + '</tr></thead><tbody>' +
-      rows.map(function(r){ return '<tr><th scope="row">' + r[0] + '</th>' + [1,2,3].map(function(i){ return '<td' + (i === 3 ? ' class="on"' : '') + '>' + (r[i] ? Y : N) + '</td>'; }).join('') + '</tr>'; }).join('') +
-      '<tr class="cls-tbl-price"><th scope="row">Fee</th><td>Quote</td><td>Quote</td><td class="on">Quote</td></tr>' +
-    '</tbody></table></div>' +
-    '<p class="muted" style="margin-top:12px;font-size:14px">It depends on the length and the materials you already have, so we send a quote after the consultation.</p>' +
   '</div></section>' +
   '<section class="section tight"><div class="wrap">' +
     '<div class="sec-head"><div><p class="eyebrow">Process</p><h2 class="h2 one">Here’s how we make it</h2></div></div>' +
