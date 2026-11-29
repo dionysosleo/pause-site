@@ -1,5 +1,7 @@
 {
   "_readme": "판매 상품 기준표 (화면과 결제 서버가 함께 씀). price가 0이면 판매하지 않고 기존처럼 문의·오픈 알림으로 보여요. 가격·단위·기간은 주인이 정해서 넣어요. 상품 화면 가격 = 결제 금액 = 이 값.",
+  "priceHidden": true,
+  "_priceHidden": "true면 결제 화면과 결제 서버가 모든 상품 결제를 막고 견적 문의로 안내해요. 다시 열 때는 false로, index.html의 PRICE_HIDDEN도 false로.",
   "currency": "KRW",
   "items": {
     "evening": {

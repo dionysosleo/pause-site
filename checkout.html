@@ -109,7 +109,7 @@ details{font-size:13px;color:var(--mut);margin:-4px 0 6px 30px}details table{bor
   </aside>
 </main>
 
-<main class="wrap" id="none" hidden><div><h1>지금은 결제할 수 없는 상품이에요</h1><p>이 상품은 아직 온라인 결제가 열리지 않았어요. 문의를 남겨 주시면 일정과 비용을 안내해 드릴게요.</p><p><a href="/contact">문의하기</a> · <a href="/">처음으로</a></p></div></main>
+<main class="wrap" id="none" hidden><div><h1>지금은 견적으로 안내해요</h1><p>이 상품은 온라인 결제 대신 문의를 받아 견적으로 안내하고 있어요. 문의를 남겨 주시면 일정과 비용을 안내해 드릴게요.</p><p><a href="/contact">문의하기</a> · <a href="/">처음으로</a></p></div></main>
 
 <footer class="biz" id="biz">CHA&amp;I · <a href="/terms">이용약관</a> · <a href="/privacy"><b>개인정보처리방침</b></a> · <a href="/refund">취소·환불정책</a> · 호스팅 제공자 Vercel Inc.</footer>
 
@@ -164,7 +164,7 @@ details{font-size:13px;color:var(--mut);margin:-4px 0 6px 30px}details table{bor
   Promise.all([fetch('/shop/catalog.json',{cache:'no-store'}).then(function(r){return r.json();}),fetch('/api/payments/config',{cache:'no-store'}).then(function(r){return r.json();}).catch(function(){return null;})])
   .then(function(v){
     var it=v[0]&&v[0].items&&v[0].items[id];
-    if(!it||!it.price){none();return;}
+    if(!it||!it.price||(v[0]&&v[0].priceHidden===true)){none();return;}
     item=it;cfg=v[1];qty=Math.min(Math.max(1,parseInt(q.get('qty')||(it.head?String(it.head.ref):'1'),10)||1),item.qtyMax||1);
     if(cfg&&cfg.mode!=='live')$('testNote').hidden=false;
     if(code){$('cpn').value=code;$('cpnBox').open=true;}

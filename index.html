@@ -2121,6 +2121,7 @@ function wBar(w){
 }
 function cBar(c){
   var it = sale(c.opts[0]);
+  if(!it && PRICE_HIDDEN) return '<div class="buybar" role="region" aria-label="신청"><div class="bb-p"><b>가격 문의</b><small>개인·단체 견적</small></div><a class="btn btn-lime" href="#learn?t=course&c=' + c.id + '">가격 문의</a></div>';
   if(!it) return '<div class="buybar" role="region" aria-label="신청"><div class="bb-p"><b>곧 열려요</b><small>사전 알림 신청</small></div><button type="button" class="btn btn-lime" data-notify>오픈 알림 받기</button></div>';
   return '<div class="buybar" role="region" aria-label="신청"><div class="bb-p"><b>' + esc(priceTxt(it)) + (it.list > it.price ? ' <s>' + won(it.list) + '</s>' : '') + '</b><small>사전 예약가 · 부가세 포함</small></div><a class="btn btn-lime" href="' + buyHref(c.opts[0]) + '">' + (it.free ? '무료로 수강하기' : '결제하기') + '</a></div>';
 }
@@ -2563,7 +2564,7 @@ function oCard(c){
         '<li>' + WIC2.play + esc(c.kind.split(' + ')[0]) + '</li>' +
         (kit ? '<li>' + WIC2.kit + esc(kit) + '</li>' : '') +
       '</ul>' +
-      '<div class="wc-foot"><div class="wc-price">' + (it ? '<b>' + (it.list > it.price ? '<s>' + won(it.list) + '</s>' : '') + esc(priceTxt(it)) + '</b><small>사전 예약가 · 부가세 포함</small>' : '<b>곧 열려요</b><small>사전 알림 신청</small>') + '</div>' +
+      '<div class="wc-foot"><div class="wc-price">' + (it ? '<b>' + (it.list > it.price ? '<s>' + won(it.list) + '</s>' : '') + esc(priceTxt(it)) + '</b><small>사전 예약가 · 부가세 포함</small>' : (PRICE_HIDDEN ? '<b>가격 문의</b><small>개인·단체 견적</small>' : '<b>곧 열려요</b><small>사전 알림 신청</small>')) + '</div>' +
         '<div class="wc-team wc-team1"><img src="' + T[c.who].img + '" alt="" loading="lazy"><span>' + esc(T[c.who].nm) + '</span></div>' +
       '</div>' +
     '</div></a>';
@@ -2584,6 +2585,7 @@ function cLessons(c){ return c.parts.reduce(function(n, p){ return n + p.ls.leng
 function cOpt(id){ var it = sale(id); if(!it) return ''; return '<label class="cb-opt"><input type="radio" name="cbopt" value="' + id + '"' + (id === sale(id) && false ? '' : '') + '><span class="cb-l">' + esc((BASE && it.label_en) || it.label || it.name) + '</span><span class="cb-p">' + (it.list ? '<s>' + won(it.list) + '</s>' : '') + '<b>' + priceTxt(it) + '</b></span></label>'; }
 function cBuy(c){
   var main = sale(c.opts[0]);
+  if(!main && PRICE_HIDDEN) return '<div class="cbuy"><p class="eyebrow">Price</p><div class="cb-big">가격 문의</div><p class="muted" style="margin:0;font-size:14px">개인 수강과 단체 수강 모두 문의 주시면 견적을 드려요.</p><a class="btn btn-lime" href="#learn?t=course&c=' + c.id + '">가격 문의</a><a class="btn btn-line btn-sm" href="#learn?t=group">단체 수강 견적</a></div>';
   if(!main) return '<div class="cbuy"><p class="eyebrow">Open soon</p><div class="cb-big">오픈 알림 신청</div><p class="muted" style="margin:0;font-size:14px">가격과 오픈일이 정해지면 가장 먼저 알려 드려요.</p><button type="button" class="btn btn-lime" data-notify>오픈 알림 받기</button></div>';
   var off = main.list ? Math.round((1 - main.price / main.list) * 100) : 0;
   return '<div class="cbuy"><span class="badge" style="align-self:flex-start">사전 예약 · 얼리버드' + (off ? ' ' + off + '%' : '') + '</span>' +
@@ -2603,7 +2605,7 @@ function vCourse(c){
       '<p class="lead">' + esc(c.hook) + '</p>' +
       '<ul class="ch-meta"><li>' + esc(c.level) + '</li><li>' + n + '편 · 편당 약 10분</li><li>+ ' + esc(c.kind.split(' + ')[1] || c.kind) + '</li><li>' + t.nm + '</li></ul>' +
       '<div class="chips ch-tags">' + c.tags.map(function(x){ return '<span class="tag">#' + esc(x) + '</span>'; }).join('') + '</div>' +
-      '<div class="btns ch-cta">' + (main ? '<a class="btn btn-lime" id="heroBuy" href="' + buyHref(c.opts[0]) + '">' + (main.free ? '무료로 수강하기' : '사전 예약 · ' + priceTxt(main)) + '</a>' : '<button type="button" class="btn btn-lime" id="heroBuy" data-notify>오픈 알림 받기</button>') + '<a class="btn btn-line" href="#learn?t=course&c=' + c.id + '">수강 문의</a></div>' +
+      '<div class="btns ch-cta">' + (main ? '<a class="btn btn-lime" id="heroBuy" href="' + buyHref(c.opts[0]) + '">' + (main.free ? '무료로 수강하기' : '사전 예약 · ' + priceTxt(main)) + '</a>' : (PRICE_HIDDEN ? '<a class="btn btn-lime" id="heroBuy" href="#learn?t=course&c=' + c.id + '">가격 문의</a>' : '<button type="button" class="btn btn-lime" id="heroBuy" data-notify>오픈 알림 받기</button>')) + (PRICE_HIDDEN ? '<a class="btn btn-line" href="#learn?t=group">단체 수강 견적</a>' : '<a class="btn btn-line" href="#learn?t=course&c=' + c.id + '">수강 문의</a>') + '</div>' +
     '</div>' + ph(c.photo, 1300, 'ch-ph', true) +
   '</div></section>' +
   '<div class="wrap cd"><div class="cd-main">' +
@@ -2637,8 +2639,8 @@ function bindCourse(c){
   var all = $('[data-cuall]');
   if(all) all.addEventListener('click', function(){ var ds = $$('details.cu'), open = !ds.every(function(d){ return d.open; }); ds.forEach(function(d){ d.open = open; }); all.textContent = open ? '모두 접기' : '모두 펼치기'; });
   $('#stickyTitle').textContent = c.title;
-  $('#stickyBtn').textContent = sale(c.opts[0]) ? (sale(c.opts[0]).free ? '무료로 수강하기' : '사전 예약') : '오픈 알림 받기';
-  $('#stickyBtn').onclick = function(){ if(sale(c.opts[0])) location.href = buyHref(c.opts[0]); else notifyDialog(c); };
+  $('#stickyBtn').textContent = sale(c.opts[0]) ? (sale(c.opts[0]).free ? '무료로 수강하기' : '사전 예약') : (PRICE_HIDDEN ? '가격 문의' : '오픈 알림 받기');
+  $('#stickyBtn').onclick = function(){ if(sale(c.opts[0])) location.href = buyHref(c.opts[0]); else if(PRICE_HIDDEN) nav(routeUrl('learn?t=course&c=' + c.id)); else notifyDialog(c); };
   var heroBtn = $('#heroBuy');
   if('IntersectionObserver' in window && heroBtn){
     stickyObs = new IntersectionObserver(function(es){ var show = !es[0].isIntersecting && innerWidth <= 1000; $('#stickyCta').classList.toggle('show', show); $('#stickyCta').setAttribute('aria-hidden', String(!show)); });
@@ -2701,7 +2703,9 @@ function bindTeam(){
 var OPERATOR = { name:'', ceo:'', regNo:'', mailOrder:'', address:'', email:'help@chaandai.com', phone:'', cpo:'이준혁', cpoDept:'', host:'Vercel Inc.' }; /* host = 호스팅 서비스 제공자 (전자상거래법 사이버몰 표시) */
 /* ===== 판매 상품 (shop/catalog.json — 가격이 0보다 큰 상품만 결제 경로가 열림) ===== */
 var SHOP = {};
-function sale(id){ var it = SHOP && SHOP[id]; return it && !it.quoteOnly && (it.price > 0 || it.free) ? it : null; }
+/* PRICE_HIDDEN: true면 사이트 어디에도 가격을 보이지 않고 모두 견적·가격 문의로 받음 (결제 화면 직접 링크도 막음) */
+var PRICE_HIDDEN = true;
+function sale(id){ if(PRICE_HIDDEN) return null; var it = SHOP && SHOP[id]; return it && !it.quoteOnly && (it.price > 0 || it.free) ? it : null; }
 /* 고액(100만 원 이상) 상품: 기업은 견적서·세금계산서로 결재하는 경우가 많아 '견적 받기'를 앞에, 카드 결제는 뒤에 */
 function bigTicket(it){ return !!(it && !it.free && it.price >= 1000000); }
 /* 무료 강의(catalog free:true): 가격 대신 '무료', 결제 대신 바로 수강 등록 */
