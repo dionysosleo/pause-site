@@ -234,7 +234,7 @@ function listBars(rows,fmt){var mx=Math.max.apply(null,rows.map(function(r){retu
 var BRF={day:null,cache:{}};
 function funnelLoad(host){if(!host)return;var days=FUN.days;host.innerHTML='<p class="muted small" style="margin:0">전환 데이터를 불러오는 중…</p>';
   api('funnel',{days:days}).then(function(d){if(!d||!d.ok){host.innerHTML='<p class="muted small" style="margin:0">전환 데이터를 불러오지 못했어요.</p>';return;}
-    var b=d.by,st=[['find_done','2분 찾기 완료'],['quote_click','견적 버튼 클릭'],['quote_pdf','견적서 PDF'],['lead_submit','문의 제출'],['proposal_submit','제안서 요청'],['buy_click','결제 버튼 클릭'],['checkout_view','결제 화면 진입'],['pay_done','결제 완료']];
+    var b=d.by,st=[['news_sub','뉴스레터 구독'],['find_done','2분 찾기 완료'],['quote_click','견적 버튼 클릭'],['quote_pdf','견적서 PDF'],['lead_submit','문의 제출'],['proposal_submit','제안서 요청'],['buy_click','결제 버튼 클릭'],['checkout_view','결제 화면 진입'],['pay_done','결제 완료']];
     var mx=Math.max.apply(null,st.map(function(x){return b[x[0]]||0;}).concat([1]));
     var it=Object.keys(d.items).sort(function(x,y){return (d.items[y].quote+d.items[y].buy)-(d.items[x].quote+d.items[x].buy);}).slice(0,8);
     host.innerHTML='<div class="ch"><div><h3>전환 흐름</h3><p class="small muted">최근 '+days+'일 · 익명 집계(개인정보 없음) · 방문자 수는 Vercel 대시보드 Analytics</p></div><div class="seg">'+[7,30,90].map(function(n){return '<button aria-selected="'+(n===days)+'" data-fd="'+n+'">'+n+'일</button>';}).join('')+'</div></div>'+

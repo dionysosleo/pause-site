@@ -1369,6 +1369,13 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
 .artc-ph{position:relative;aspect-ratio:16/8;border-radius:20px;overflow:hidden;margin:0 0 30px}.artc-ph .photo,.artc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .artc-src{margin-top:34px;padding:18px 20px;background:#F7F8F6;border-radius:14px}.artc-src h2{font-size:14px;margin:0 0 8px}.artc-src ul{margin:0;padding-left:18px;font-size:14px;color:#4A5460}
 .btns{gap:12px 14px}
+/* 한 잔 레터 구독 */
+.nbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;background:#26313D;color:#fff;border-radius:28px;padding:clamp(24px,4vw,44px)}
+@media (max-width:760px){.nbox{grid-template-columns:minmax(0,1fr)}}
+.nbox .eyebrow{color:#C9A27E}.nbox .h2{color:#fff}.nb-l{margin:12px 0 0;font-size:15px;line-height:1.7;opacity:.85}
+.nb-f{display:grid;gap:12px;position:relative}.nb-f .field{color:#fff}.nb-f input[type=email],.nb-f input[name=name]{background:#fff;color:#26313D}
+.nb-f .check span{color:rgba(255,255,255,.8);font-size:13px;line-height:1.6}.nb-f .check a{color:#fff}
+.nb-done{margin:0;font-size:16px;line-height:1.7}
 /* 2분 찾기 */
 .find{background:#fff;border:1px solid rgba(38,49,61,.1);border-radius:24px;padding:clamp(22px,4vw,40px);box-shadow:0 12px 28px rgba(40,50,64,.06)}
 .fd-bar{height:6px;border-radius:999px;background:#EEF0EC;overflow:hidden}.fd-bar span{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .35s}
@@ -1862,7 +1869,7 @@ function vSeason(){
     '<li>You can reschedule once for free up to 8 days before.</li>' +
     '<li>Send the final headcount up to 3 days before.</li>' +
     '<li>You can pay against a quote and tax invoice.</li></ul></div></section>' +
-  buySteps();
+  buySteps() + newsBox();
 }
 /* 인원별 고르기: 상품 카드 + 인원 선택 (R8) */
 var PCARD = [['Evening tea','4 hours','20–30 people','Four teas, one partner agent','#w-evening'],['Afternoon half day','5–6 hours','20–30 people','For teams that can’t clear a full day','#w-office'],['A day in the forest','7 hours','20–40 people','A team workshop in the forest','#w-outdoor'],['Tea Table Club','4 months','20–30 people','Same group, monthly steps','#w-club'],['Between Tea and Spirits salon','3 hours','12–24 people','AI × tea × Korean spirits','#w-salon'],['AI Tea Lounge','2 hours','20–100 people','5-min conference experience','#contact'],['Tea talk','60–90 minutes','30–400 people','Company events, tea and AI','#contact'],['Four-season program','Quarterly','20–30 people','Seasonal agent check-ins','#program'],['Leaders’ Tea Table','4–5 hours','4–12 · executives','Execs only · custom quote','#w-private']];
@@ -2845,11 +2852,37 @@ var ARTICLES = [
    src:[['Korea Chamber of Commerce SGI (reported by inews24)','https://inews24.com/view/2008075'],['Bank of Korea analysis (Korea Economic Daily, Nov 2026)','https://www.hankyung.com/article/202611171638i']]}
 ];
 function nById(id){ for(var i = 0; i < ARTICLES.length; i++) if(ARTICLES[i].id === id) return ARTICLES[i]; return null; }
+/* ===== 한 잔 레터 구독: 이메일 받아 leads(kind '뉴스레터 구독')에 저장. 1년 자동 삭제에서 빠짐, 철회할 때까지 보관 ===== */
+function newsBox(){
+  return '<section class="section tight"><div class="wrap" style="max-width:880px"><div class="nbox">' +
+    '<div class="nb-t"><p class="eyebrow">Newsletter</p><h2 class="h2" style="font-size:clamp(22px,2.6vw,30px);margin:0">One Cup Letter</h2>' +
+    '<p class="nb-l">Once a week, readable in the three minutes a cup of tea takes: one story on AI and work, CHA&amp;I news and reviews, and this week's tea.</p></div>' +
+    '<form class="nb-f" data-form="news" novalidate>' +
+      '<label class="field">Email<input name="email" type="email" required autocomplete="email" placeholder="name@company.com"><span class="err">Please check your email</span></label>' +
+      '<label class="field">Name (optional)<input name="name" autocomplete="name"></label>' +
+      '<div class="field consent"><label class="check"><input type="checkbox" name="agree" required><span>(Required) I agree to the collection of my email and name to receive the One Cup Letter, including promotional news. You can unsubscribe anytime from the link in each email. <a href="#privacy">Privacy Policy</a></span></label><span class="err">Consent is required</span></div>' +
+      '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">' +
+      '<button class="btn btn-lime" type="submit">Subscribe</button>' +
+    '</form></div></div></section>';
+}
+document.addEventListener('submit', function(e){
+  var f = e.target; if(!f.matches || !f.matches('form[data-form="news"]')) return;
+  e.preventDefault();
+  var em = f.elements.email, ag = f.elements.agree, ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim());
+  em.closest('.field').classList.toggle('bad', !ok); ag.closest('.field').classList.toggle('bad', !ag.checked);
+  if(!ok || !ag.checked) return;
+  var btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+  sendLead({_ev:'news_sub', kind:'뉴스레터 구독', name:f.elements.name.value.trim(), email:em.value.trim(), msg:'Agreed to receive the One Cup Letter'}).then(function(sent){
+    btn.disabled = false;
+    if(sent){ f.innerHTML = '<p class="nb-done"><b>You're subscribed.</b> Starting with the next One Cup Letter, we'll send it to ' + esc(em.value.trim()) + '.</p>'; return; }
+    openDialog('<h2>Subscribing isn't working right now</h2><p style="margin:0">' + mailTarget() + ' with “Subscribe to One Cup Letter” and we'll add you.</p><button type="button" class="btn btn-line" data-close>Close</button>');
+  });
+}, true);
 function vNotes(){
   return '<section class="section"><div class="wrap">' +
     '<div class="sec-head"><div><p class="eyebrow">Notes</p><h1 class="h2 one">Notes</h1></div><p class="lead">Short pieces written for corporate learning and HR leads. Figures are quoted exactly as in the source.</p></div>' +
     '<div class="wlist nlist">' + ARTICLES.map(function(n){ return '<a class="wcard2" href="#n-' + n.id + '"><div class="wc-ph">' + ph(n.photo, 900) + '</div><div class="wc-body"><p class="wc-cat">' + esc(n.date) + '</p><h2 class="wc-title">' + esc(n.title) + '</h2><p class="nl-lead">' + esc(n.lead) + '</p></div></a>'; }).join('') + '</div>' +
-  '</div></section>';
+  '</div></section>' + newsBox();
 }
 function vNote(n){
   return '<article class="section artc"><div class="wrap" style="max-width:720px">' +
@@ -2859,7 +2892,7 @@ function vNote(n){
     n.body.map(function(b){ return b[0] === 'h' ? '<h2>' + esc(b[1]) + '</h2>' : '<p>' + esc(b[1]) + '</p>'; }).join('') +
     '<aside class="artc-src"><h2>Sources</h2><ul>' + n.src.map(function(x){ return '<li>' + (x[1] ? '<a href="' + x[1] + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>' : esc(x[0])) + '</li>'; }).join('') + '</ul></aside>' +
     '<div class="btns" style="margin-top:30px"><a class="btn btn-lime" href="#workshop">See workshops</a><a class="btn btn-line" href="#notes">More notes</a></div>' +
-  '</div></article>';
+  '</div></article>' + newsBox();
 }
 /* ===== 후기 남기기 (워크샵 끝에 QR로 열기: /review?w=evening) — 비공개 저장, 관리자가 확인 후 공개 ===== */
 function vReview(q){

@@ -27,7 +27,7 @@ module.exports = async (req, res) => {
     return r.ok ? r.data.length : 'db ' + r.status;
   });
   await step('access_logs', async () => { const r = await S.rest('DELETE', 'access_logs?at=lt.' + encodeURIComponent(iso(now - 365 * 864e5)), undefined, 'return=representation'); return r.ok ? r.data.length : 'db ' + r.status; });
-  await step('leads', async () => { const r = await S.rest('DELETE', 'leads?created_at=lt.' + encodeURIComponent(iso(now - 365 * 864e5)), undefined, 'return=representation'); return r.ok ? r.data.length : 'db ' + r.status; });
+  await step('leads', async () => { const r = await S.rest('DELETE', 'leads?created_at=lt.' + encodeURIComponent(iso(now - 365 * 864e5)) + '&kind=not.in.' + encodeURIComponent('("오픈 알림","뉴스레터 구독")'), undefined, 'return=representation'); return r.ok ? r.data.length : 'db ' + r.status; });
   await step('vbank', async () => {
     const w = await S.rest('GET', 'orders?select=id&status=eq.waiting&due_at=lt.' + encodeURIComponent(iso(now)) + '&limit=50');
     let n = 0; for (const o of (w.ok ? w.data : [])) { await W.sync(o.id); n++; } return n;
