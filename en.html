@@ -1209,7 +1209,7 @@ footer .biz{font-size:13px}
 }
 
 /* ===== 온라인 강의 문의 유형 (R21) ===== */
-.ltypes{scroll-margin-top:96px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 36px}
+.ltypes{scroll-margin-top:96px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:24px 0 36px}
 .ltypes a{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--hair);border-radius:16px;text-decoration:none;color:inherit;background:#fff;transition:border-color .2s,box-shadow .2s}
 .ltypes a small{font-size:12px;color:#5C6672;font-weight:700}
 .ltypes a b{font-size:17px;line-height:1.3}
@@ -1268,6 +1268,7 @@ details.cu li:first-child{border-top:0}
 .cd-nx .muted{font-size:13px}
 .cd-side{position:sticky;top:calc(var(--hdh,72px) + 76px);margin-top:44px}
 .c10 [id^="c10-"]{scroll-margin-top:calc(var(--hdh,72px) + 56px)}.c10 img{display:block;max-width:100%}.c10 a:hover{opacity:.88}body:has(.c10) .tabbar{display:none!important}.wc-ph:has(.c-cover){background:#1D262F}.wc-ph .c-cover{background:#1D262F}.wc-ph .c-cover img,.wcard2:hover .wc-ph .c-cover img{object-fit:contain!important;transform:none!important}body:has(.c10){padding-bottom:0}@media (max-width:760px){.c10-tabs>div{flex-wrap:nowrap!important;overflow-x:auto;gap:22px!important;scrollbar-width:none}.c10-tabs a{white-space:nowrap}}
+.cls-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.cls-card{background:#fff;border:1px solid var(--line,#E4E2DC);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}.cls-v{aspect-ratio:16/9;background:#EDEBE6}.cls-v video{width:100%;height:100%;display:block;object-fit:contain;background:#000}.cls-b{padding:18px 20px 20px}.cls-topic{font-size:13px;color:var(--sage,#5E6F5E);margin:0 0 6px}.cls-b h3{font-size:20px;margin:0}.cls-lt{margin:6px 0 14px;color:#4B5560;font-size:15px}.cls-who{display:flex;align-items:center;gap:10px;margin:0;font-size:14px}.cls-who img,.cls-ini{width:32px;height:32px;border-radius:50%;object-fit:cover}.cls-ini{display:inline-flex;align-items:center;justify-content:center;background:#C5D0DA;color:#26313D;font-weight:700}.cls-cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cls-cmp>div{border:1px solid var(--line,#E4E2DC);border-radius:20px;padding:24px 26px;background:#fff}.cls-cmp>div.on{border-color:#5E6F5E;background:#F4F6F2}.cls-cmp-h{font-weight:700;margin:0 0 10px}.cls-cmp ul,.cls-for{margin:0;padding-left:18px;line-height:1.9}.cls-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cls-steps li{border:1px solid var(--line,#E4E2DC);border-radius:18px;padding:20px;background:#fff}.cls-steps span{font-family:Cormorant,serif;font-size:22px;color:#B9A27E}.cls-steps b{display:block;margin:4px 0 6px}.cls-steps p{margin:0;font-size:14.5px;color:#4B5560;line-height:1.7}@media (max-width:900px){.cls-grid,.cls-steps{grid-template-columns:1fr}.cls-cmp{grid-template-columns:1fr}}
 .cbuy{border:1.5px solid var(--ink);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;background:#fff}
 .cb-big{font-family:var(--en);font-size:30px;font-weight:700;letter-spacing:-.02em}
 .cb-big s{font-size:16px;color:#8a9199;font-weight:400;margin-left:6px}
@@ -1438,7 +1439,7 @@ html[lang="en"] .plan .pf li.lv{grid-template-columns:8.6em minmax(0,1fr)}html[l
     <ul class="gnb" id="gnb">
       <li><a href="#workshop" data-nav="workshop">Workshops</a></li>
       <li><a href="#program" data-nav="program">Programs</a></li>
-      <li><a href="#online" data-nav="online">Online courses</a></li>
+      <li><a href="#class" data-nav="class">CHA&amp;I Class</a></li>
       <li><a href="#team" data-nav="team">Hosts</a></li>
       <li><a href="#day" data-nav="day">In the field</a></li>
     </ul>
@@ -1450,7 +1451,7 @@ html[lang="en"] .plan .pf li.lv{grid-template-columns:8.6em minmax(0,1fr)}html[l
     </div>
   </div>
   <nav class="mnav" id="mnav" aria-label="Mobile menu">
-    <a href="#workshop">Workshops</a><a href="#program">Programs</a><a href="#online">Online courses</a><a href="#team">Hosts</a><a href="#day">Field notes</a><a href="#notes">Notes</a><a href="#contact">Workshop inquiry</a><a data-auth href="#login">Log in</a><a data-lang href="/" hreflang="ko" lang="ko">한국어</a>
+    <a href="#workshop">Workshops</a><a href="#program">Programs</a><a href="#class">CHA&amp;I Class</a><a href="#team">Hosts</a><a href="#day">Field notes</a><a href="#notes">Notes</a><a href="#contact">Workshop inquiry</a><a data-auth href="#login">Log in</a><a data-lang href="/" hreflang="ko" lang="ko">한국어</a>
   </nav>
 </header>
 
@@ -1467,7 +1468,7 @@ html[lang="en"] .plan .pf li.lv{grid-template-columns:8.6em minmax(0,1fr)}html[l
       <p style="margin:0" class="biz" id="bizLine" hidden></p>
     </div>
     <nav aria-label="Footer menu">
-      <a href="#workshop">Workshops</a><a href="#program">Programs</a><a href="#online">Online courses</a><a href="#team">Hosts</a><a href="#day">Field notes</a><a href="#notes">Notes</a><a href="#contact">Workshop inquiry</a>
+      <a href="#workshop">Workshops</a><a href="#program">Programs</a><a href="#class">CHA&amp;I Class</a><a href="#team">Hosts</a><a href="#day">Field notes</a><a href="#notes">Notes</a><a href="#contact">Workshop inquiry</a>
     </nav>
     <div class="legal"><nav aria-label="Terms and policies"><a href="#terms">Terms of Service</a><a href="#privacy"><b>Privacy Policy</b></a><a href="#ai-policy">AI Use Policy</a><a href="#refund">Cancellation & Refund Policy</a><a href="#copyright">Copyright Policy</a></nav><p>© <span id="fyear"></span> CHA&amp;I</p></div>
   </div>
@@ -1897,8 +1898,8 @@ document.addEventListener('click', function(e){
 var app = $('#app');
 function page(name){
   document.body.classList.toggle('sell', name === 'course');
-  var hc = $('#hdCta'), onl = ['online','course','learn'].indexOf(name) >= 0; if(hc){ hc.textContent = onl ? 'Course inquiry' : 'Workshop inquiry'; hc.setAttribute('href', onl ? '#learn' : '#contact'); }
-  if(name === 'learn') name = 'online';
+  var hc = $('#hdCta'), onl = ['online','course','learn','class'].indexOf(name) >= 0; if(hc){ hc.textContent = name === 'class' ? 'Production consult' : onl ? 'Course inquiry' : 'Workshop inquiry'; hc.setAttribute('href', name === 'class' ? '#learn?t=make' : onl ? '#learn' : '#contact'); }
+  if(name === 'learn') name = 'class';
   $$('#gnb a').forEach(function(a){ var on = a.getAttribute('data-nav') === name || (name === 'wdetail' && a.getAttribute('data-nav') === 'workshop'); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
 }
 /* ===== CHA&I 데이: 현장 기록 아카이브 =====
@@ -1978,7 +1979,7 @@ function langLinks(h){
 }
 /* 출시 전 준비 중 모드 (2026-11-29 CEO): 첫 화면·문의·정책 문서만 열고, 나머지는 누르면 준비 중 화면.
    풀 때 SITE_SOON = false */
-var SITE_SOON = true;
+var SITE_SOON = /(^|\.)chaand\.ai$/.test(location.hostname); /* 실제 도메인에서만 켜짐 — 미리보기·로컬에선 전체 화면 확인 가능 */
 function soonOpen(h){ return h === 'intro' || h === 'proposal' || h.indexOf('contact') === 0 || h.indexOf('learn') === 0 || !!POLICIES[h]; }
 function vSoon(){
   return '<section class="section"><div class="wrap" style="max-width:640px;text-align:center;padding:48px 22px">' +
@@ -1998,7 +1999,8 @@ function route(){
   else if(h === 'workshop'){ page('workshop'); app.innerHTML = vWorkshop(); bindWorkshop(); }
   else if((m = h.match(/^w-(.+)$/)) && wById(m[1])){ page('wdetail'); app.innerHTML = vWDetail(wById(m[1])) + wBar(wById(m[1])); detailNav('#workshop', 'Workshops', wById(m[1]).title); }
   else if(h === 'program'){ page('program'); app.innerHTML = vProgram(); }
-  else if(h === 'online'){ page('online'); app.innerHTML = vOnline(); bindOnline(); }
+  else if(h === 'online'){ nav(routeUrl('class'), true); return; }
+  else if(h === 'class'){ page('class'); app.innerHTML = vClass(); }
   else if(h === 'c-ai-onboard' || h === 'c-vibe-web'){ nav(routeUrl(h === 'c-ai-onboard' ? 'c-claude-1010' : 'c-vibe-1010'), true); return; }
   else if((m = h.match(/^c-(.+)$/)) && FRAG[m[1]] && !BASE){ page('course'); app.innerHTML = vCFrag(m[1]); bindCFrag(m[1]); }
   else if((m = h.match(/^c-(.+)$/)) && cBySlug(m[1])){ var cs = cBySlug(m[1]); page('course'); app.innerHTML = vCourse(cs) + cBar(cs); bindCourse(cs); detailNav('#online', 'Online courses', cs.title); }
@@ -2040,7 +2042,7 @@ function route(){
    화면 코드는 '#workshop'처럼 써도 됨 → pathify가 '/workshop'으로 바꾸고, 클릭은 nav가 처리.
    file:// 로 열 때(검사 스크립트)는 예전처럼 # 주소로 동작. 예전 # 링크로 들어오면 실제 주소로 바꿔 줌. */
 var HASH_MODE = location.protocol === 'file:';
-var ROUTE_RE = /^(intro|home|workshop|program|online|team|contact|proposal|brief|learn|privacy|terms|ai-policy|refund|copyright|day|login|my|enroll|review|notes|find|season)(\?.*)?$|^[wctpn]-[a-z0-9-]+$/;
+var ROUTE_RE = /^(intro|home|workshop|program|online|class|team|contact|proposal|brief|learn|privacy|terms|ai-policy|refund|copyright|day|login|my|enroll|review|notes|find|season)(\?.*)?$|^[wctpn]-[a-z0-9-]+$/;
 function isRoute(t){ return ROUTE_RE.test(t || ''); }
 var BASE = document.documentElement.lang === 'en' ? '/en' : '';
 function routeUrl(t){ return HASH_MODE ? '#' + t : (t === 'intro' ? (BASE || '/') : BASE + '/' + t); }
@@ -2109,7 +2111,7 @@ function afterRoute(h){
   var hsh = location.hash.slice(1); if(!HASH_MODE && hsh && !isRoute(hsh)){ var el = document.getElementById(hsh); if(el) setTimeout(function(){ el.scrollIntoView({block:'start'}); }, 60); }
   window.dispatchEvent(new Event('routechange'));
 }
-function titleFor(h){ if(SITE_SOON && !soonOpen(h)) return 'Coming soon'; var w, c; if((w = h.match(/^w-(.+)$/)) && wById(w[1])) return wById(w[1]).title; if((c = h.match(/^[cp]-(.+)$/)) && (cById(c[1]) || cBySlug(c[1]))) return (cById(c[1]) || cBySlug(c[1])).title; var n; if((n = h.match(/^n-(.+)$/)) && nById(n[1])) return nById(n[1]).title; return {find:'Find the right workshop for your team', season:'Year-end & New-year tea', notes:'Notes', review:'Leave a review', learn:'Online course inquiry', day:'Field notes', privacy:'Privacy Policy', brief:'One page for approval', workshop:'Workshops', program:'Programs', online:'Online courses', team:'Hosts', contact:'Workshop inquiry', proposal:'Get the brochure', login:'Log in', my:'My learning', terms:'Terms of Service', refund:'Cancellation & Refund Policy', 'ai-policy':'AI Use Policy', copyright:'Copyright Policy', enroll:'Enroll'}[h.split('?')[0]] || ''; }
+function titleFor(h){ if(SITE_SOON && !soonOpen(h)) return 'Coming soon'; var w, c; if((w = h.match(/^w-(.+)$/)) && wById(w[1])) return wById(w[1]).title; if((c = h.match(/^[cp]-(.+)$/)) && (cById(c[1]) || cBySlug(c[1]))) return (cById(c[1]) || cBySlug(c[1])).title; var n; if((n = h.match(/^n-(.+)$/)) && nById(n[1])) return nById(n[1]).title; return {find:'Find the right workshop for your team', season:'Year-end & New-year tea', notes:'Notes', review:'Leave a review', learn:'Online course inquiry', day:'Field notes', privacy:'Privacy Policy', brief:'One page for approval', workshop:'Workshops', program:'Programs', online:'CHA&I Class', class:'CHA&I Class', team:'Hosts', contact:'Workshop inquiry', proposal:'Get the brochure', login:'Log in', my:'My learning', terms:'Terms of Service', refund:'Cancellation & Refund Policy', 'ai-policy':'AI Use Policy', copyright:'Copyright Policy', enroll:'Enroll'}[h.split('?')[0]] || ''; }
 function wById(id){ for(var i = 0; i < W.length; i++) if(W[i].id === id) return W[i]; return null; }
 /* 강의 주소: slug가 있으면 그걸로 (클로드 10+10 = c-claude-1010, 내부 id는 ai-onboard 유지) */
 /* 강의 대표 이미지(움직임): 움직임 줄이기 설정이면 정지 이미지 */
@@ -2257,7 +2259,7 @@ function vHome(){
     '<div class="doors">' +
       door('#workshop','01 / WORKSHOP','Workshops','A full day outdoors in the forest, or a 5–6 hour afternoon at your office. Two ways to go deep.','laugh','Full day outdoors · Afternoon at the office') +
       door('#program','02 / ANNUAL','Programs','Workshop → 90-day follow-up → four-season program. Each quarter, diagnose, build and demo with that season’s tea.','team','90-day follow-up · Four seasons, one year') +
-      door('#online','03 / ONLINE','Online courses','Standard on your own, Premium together all the way through — plus packages linked to tea sessions.','desk2','Standard · Premium · Linked packages') +
+      door('#class','03 / CLASS','CHA&amp;I Class','Want to make a course but don’t know where to start? We build it with you, from planning to a course video in your own voice and a sales page.','desk2','Standard · Premium · Linked packages') +
     '</div>' +
   '</div></section>' +
 
@@ -2598,6 +2600,68 @@ function oCard(c){
         '<div class="wc-team wc-team1"><img src="' + T[c.who].img + '" alt="" loading="lazy"><span>' + esc(T[c.who].nm) + '</span></div>' +
       '</div>' +
     '</div></a>';
+}
+/* ===== CHA&I 클래스: 강의 제작 셀링 페이지 (2026-11-30 CEO) =====
+   강의를 보여 주는 곳이 아니라, 이렇게 만든 강의를 샘플로 보여 주고 강의 제작을 파는 곳 */
+var CLASS = [
+  {key:'jun', who:'jun', nm:'Junhyuck Lee (Leo)', brand:'Claude 10+10', lt:'Lesson 1 · Set up with one file', topic:'Using AI · Claude setup', len:'3 min'},
+  {key:'yujin', who:'lee', nm:'Yoojin Lee (Bayu)', brand:'Everyday Tea House Class', lt:'Lesson 1 · What a cup of tea really is', topic:'Tea · everyday wellness', len:'4 min'},
+  {key:'jaeil', who:'', nm:'Jaeil Byun', brand:'Jaeil’s Copilot Class', lt:'Lesson 1 · Office AI that starts with Copilot alone', topic:'Office AI · Microsoft 365 Copilot', len:'6 min'}
+];
+function clsCard(x){
+  var av = x.who && T[x.who] ? '<img src="' + T[x.who].img + '" alt="" loading="lazy">' : '<span class="cls-ini" aria-hidden="true">' + esc(x.nm.charAt(0)) + '</span>';
+  return '<article class="cls-card"><div class="cls-v"><video controls preload="none" playsinline poster="/img/class/' + x.key + '-1.jpg" aria-label="' + esc(x.brand + ' ' + x.lt) + ' sample lesson"><source src="/video/class/' + x.key + '-1.mp4" type="video/mp4"></video></div>' +
+    '<div class="cls-b"><p class="cls-topic">' + esc(x.topic) + ' · ' + esc(x.len) + '</p><h3>' + esc(x.brand) + '</h3><p class="cls-lt">' + esc(x.lt) + '</p>' +
+    '<p class="cls-who">' + av + '<span>' + esc(x.nm) + '</span></p></div></article>';
+}
+function vClass(){
+  var step = function(n, t, d){ return '<li><span>' + n + '</span><b>' + t + '</b><p>' + d + '</p></li>'; };
+  return '<section class="section tight"><div class="wrap">' +
+    '<p class="eyebrow">CHA&amp;I Class</p><h1 class="h1" style="font-size:clamp(34px,5vw,58px)">CHA&amp;I Class</h1>' +
+    '<p class="h2" style="font-size:clamp(22px,2.8vw,32px);margin-top:14px">Want to make a course but felt stuck?</p>' +
+    '<p class="lead" style="margin-top:14px;max-width:720px">For people who have something to teach but don’t know how to turn it into a course, or found outsourcing quotes too much. Send us one line of a topic and a voice recording, and CHA&amp;I builds it with you: planning, curriculum and script, the course video, kits and a sales page.</p>' +
+    '<div class="btns" style="margin-top:24px"><a class="btn btn-lime" href="#learn?t=make">Course production consultation</a><a class="btn btn-line" href="#cls-samples">See the sample lessons first</a></div>' +
+  '</div></section>' +
+  '<section class="section tight" id="cls-samples"><div class="wrap">' +
+    '<div class="sec-head"><div><p class="eyebrow">Samples</p><h2 class="h2 one">Here’s how they turned out</h2></div></div>' +
+    '<p class="lead" style="margin:-6px 0 26px">We put up lesson 1 of three courses as is. Different topics and voices, same method. No face on camera, just the instructor’s own voice and the screen.</p>' +
+    '<div class="cls-grid">' + CLASS.map(clsCard).join('') + '</div>' +
+  '</div></section>' +
+  '<section class="section tight"><div class="wrap">' +
+    '<div class="sec-head"><div><p class="eyebrow">Why</p><h2 class="h2 one">How is this different from usual course production?</h2></div></div>' +
+    '<div class="cls-cmp"><div><p class="cls-cmp-h">Usual outsourced production</p><ul><li>They film and edit, but planning and scripts are up to the instructor</li><li>You book a studio and stand in front of a camera</li><li>Every episode adds filming and editing costs</li><li>An hour of content usually takes weeks</li></ul></div>' +
+    '<div class="on"><p class="cls-cmp-h">CHA&amp;I Class</p><ul><li>Start with one line of a topic. We write the plan, curriculum and script together</li><li>No face on camera, made with the voice you send us and the screen</li><li>Each course comes with kits and homework</li><li>We also give you a sales page and cover images so you can sell it</li></ul></div></div>' +
+  '</div></section>' +
+  '<section class="section tight"><div class="wrap">' +
+    '<div class="sec-head"><div><p class="eyebrow">Process</p><h2 class="h2 one">Here’s how we make it</h2></div></div>' +
+    '<ol class="cls-steps">' +
+      step('01', 'Interview', 'We talk about what you teach and to whom. If you already have materials, we look at them together.') +
+      step('02', 'Planning · curriculum', 'We start from what learners walk away with, then split it into lessons.') +
+      step('03', 'Script', 'We write the script in your voice. You check and fix it before we move on.') +
+      step('04', 'Receive your voice', 'Please send us a voice recording you made yourself. We’ll show you how to record.') +
+      step('05', 'Lesson 1 sample · lock the template', 'We make lesson 1 first with your voice. Together we review the voice tone, the visual style and the content, then lock the template.') +
+      step('06', 'Full production · sales page', 'We make the remaining lessons with that template and deliver kits, homework, a sales page and cover images.') +
+    '</ol>' +
+  '</div></section>' +
+  '<section class="section tight"><div class="wrap">' +
+    '<div class="sec-head"><div><p class="eyebrow">For</p><h2 class="h2 one">Who it’s for</h2></div></div>' +
+    '<ul class="cls-for"><li>People with expertise or know-how who have never made a course</li><li>People who wanted to make a course but found the cost and time too much</li><li>People who find it hard to be on camera or have no time to film</li><li>Company and institution staff who need to build training quickly</li></ul>' +
+  '</div></section>' +
+  '<section class="section tight"><div class="wrap" style="max-width:880px">' +
+    '<div class="sec-head"><div><p class="eyebrow">FAQ</p><h2 class="h2 one">Frequently asked questions</h2></div></div>' +
+    '<div class="faq">' + [
+      ['Do I have to show my face?', 'No. All three samples were made without filming faces, using the instructor’s own voice and the screen. If you want your face in it, tell us during the consultation.'],
+      ['How do I prepare my voice?', 'You record your own voice and send it to us. A phone works, and we’ll show you how. We use it only to make that course, with your consent.'],
+      ['Who owns the course?', 'The course and script are yours. You can use them on any platform or for company training. We agree on the details during the consultation.'],
+      ['How much does it cost and how long does it take?', 'It depends on the length and the materials you already have, so we send a quote after the consultation.'],
+      ['What do I need to prepare?', 'One line of a topic and a recording of your voice. An outline, materials or past lecture recordings make it faster.']
+    ].map(function(q){ return '<details class="qa"><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>'; }).join('') + '</div>' +
+  '</div></section>' +
+  '<section class="section" style="text-align:center"><div class="wrap" style="max-width:720px">' +
+    '<h2 class="h2">If you have something to teach, let’s make the course together.</h2>' +
+    '<p class="lead" style="margin-top:12px">Leave one line of a topic and your contact. We’ll first talk about whether we can make it like the samples and show you how to record your voice. We set the tone and style together with a lesson 1 sample before making the rest.</p>' +
+    '<div class="btns" style="justify-content:center;margin-top:22px"><a class="btn btn-lime" href="#learn?t=make">Course production consultation</a></div>' +
+  '</div></section>';
 }
 function vOnline(){
   return '<section class="section tight"><div class="wrap">' +
@@ -3596,8 +3660,10 @@ function bindContact(){
 
 /* ===== 온라인 강의 문의: 수강·기수·단체·패키지 (R21) =====
    워크샵 문의와 따로 받아요. 유형마다 묻는 것과 메일 제목이 달라요. #learn?t=course|cohort|group|package[&c=강의id] */
-var LEARN_ORDER = ['course','cohort','group','package'];
+var LEARN_ORDER = ['make','course','cohort','group','package'];
 var LEARN = {
+  make: {nm:'Course production consultation', who:'Instructors · institutions', line:'Turn your course into a CHA&amp;I Class', h:'Course production consultation', lead:'Tell us the topic you want to teach and what you already have. We’ll first talk about whether we can make it like the samples, then send a quote and how to record your voice.', btn:'Send a production request',
+    purpose:'Course production consultation, sending quotes', items:'Required: name, email, course topic · Optional: phone, target learners, what you have ready, timing, message'},
   course: {nm:'Course inquiry', who:'Individual', line:'Self-paced video and live courses', h:'Online course inquiry', lead:'Tell us which course you’re interested in and any questions. We’ll reply first once pricing and launch dates are set.', btn:'Send course inquiry',
     purpose:'Course consultation and information', items:'Required: name, email, course of interest · Optional: topics, question'},
   cohort: {nm:'Cohort inquiry', who:'Individual', line:'Premium cohort, four weeks together', h:'Premium cohort inquiry', lead:'Twelve people, four weeks together. Tell us about your work and what you hope for, and we’ll recommend the right cohort.', btn:'Send cohort inquiry',
@@ -3621,6 +3687,14 @@ function learnFields(t, cid){
   var person = [lfield('Name', 'name', {req:1, ac:'name', err:'Please enter your name'}), lfield('Email', 'email', {req:1, type:'email', ac:'email', err:'Please check your email'})];
   var corp = [lfield('Company / organization', 'company', {req:1, ac:'organization', err:'Please enter your company name'}), lfield('Contact name', 'name', {req:1, ac:'name', err:'Please enter your name'}), lfield('Email', 'email', {req:1, type:'email', ac:'email', err:'Please check your email'}), lfield('Phone', 'phone', {type:'tel', ac:'tel'})];
   var vod = C;
+  if(t === 'make') return person.concat([
+    lfield('Phone', 'phone', {type:'tel', ac:'tel'}),
+    lfield('Course topic', 'topic', {req:1, full:1, ph:'e.g. First-meeting conversations for new sales staff', err:'Please enter the course topic'}),
+    lfield('Target learners', 'target', {ph:'e.g. office workers in their first year'}),
+    lfield('Preferred timing', 'when', {select:[['','Please select'],'Within a month','Within 2–3 months','Not sure about timing yet']}),
+    lfield('What you have ready (choose any)', 'ready', {full:1, chips:['Just a topic','Contents','Materials · slides','Past lecture recordings','Voice recording']}),
+    lfield('Anything you’d like to tell us', 'msg', {full:1, area:1, ph:'e.g. about 5 lessons for new-hire training at our company'})
+  ]).join('');
   if(t === 'course') return person.concat([
     lfield('Course of interest', 'course', {req:1, full:1, err:'Please choose a course', sel:cid || '', select:[['','Please select']].concat(vod.map(function(c){ return [c.id, c.title + ' (' + c.kind + ')']; }), [['all','All courses'],['unsure','Not sure yet']])}),
     lfield('Topics (select all that apply)', 'ask', {full:1, chips:['Pricing and payment','Course duration','Refunds','Curriculum','Course environment','Difference from workshops']}),
@@ -3677,7 +3751,7 @@ function bindLearn(){
   var t = f.getAttribute('data-t'), L = LEARN[t];
   bindForm(f, function(){
     var d = new FormData(f), data = {kind:'Online · ' + L.nm, channel:'online', type:t}, lines = [];
-    var label = {company:'Company', name:(t === 'course' || t === 'cohort') ? 'Name' : 'Contact', email:'Email', phone:'Phone', role:'Department / title', course:'Course of interest', ask:'Questions', when:'Preferred timing', job:'Role', level:'AI experience', slot:'Available times', size:'Group size', plan:'Format', access:'AI access', pay:'Payment and receipts', pkg:'Package', place:'Venue', proposal:'Proposal needed', msg:'Content'};
+    var label = {topic:'Course topic', target:'Target learners', ready:'What you have ready', company:'Company', name:(t === 'course' || t === 'cohort') ? 'Name' : 'Contact', email:'Email', phone:'Phone', role:'Department / title', course:'Course of interest', ask:'Questions', when:'Preferred timing', job:'Role', level:'AI experience', slot:'Available times', size:'Group size', plan:'Format', access:'AI access', pay:'Payment and receipts', pkg:'Package', place:'Venue', proposal:'Proposal needed', msg:'Content'};
     $$('input,select,textarea', f).forEach(function(el){
       var k = el.name; if(!k || k === 'website' || data.hasOwnProperty(k)) return;
       var v;
@@ -3791,7 +3865,7 @@ if(!/vercel\.app$|(^|\.)chaand\.ai$|^localhost$|^127\.|\.test$|^x\.test$/.test(l
 route();
 })();
 </script>
-<script>(function(){function up(){var h=(window.__lastH||'intro').split(/[-?]/)[0];h=({t:'team',w:'workshop',c:'program',online:'program',learn:'program',proposal:'contact',brief:'contact'})[h]||h;document.querySelectorAll('#tabbar a').forEach(function(a){a.classList.toggle('on',a.dataset.h===h||(h==='home'&&a.dataset.h==='intro'));});}window.addEventListener('routechange',up);up();})();</script>
+<script>(function(){function up(){var h=(window.__lastH||'intro').split(/[-?]/)[0];h=({t:'team',w:'workshop',c:'program',online:'program',class:'program',learn:'program',proposal:'contact',brief:'contact'})[h]||h;document.querySelectorAll('#tabbar a').forEach(function(a){a.classList.toggle('on',a.dataset.h===h||(h==='home'&&a.dataset.h==='intro'));});}window.addEventListener('routechange',up);up();})();</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
