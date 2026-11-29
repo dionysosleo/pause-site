@@ -1563,6 +1563,18 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
 .gst b{font-size:15px;line-height:1.55;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.gst span{font-size:13px;color:#6B727A}
 .my-ok{background:#E6EAE3;color:#667866}
 @media (max-width:900px){.gst{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:520px){.gst{grid-template-columns:minmax(0,1fr)}}
+
+/* 홈 For HR: 워크샵 다섯 가지 한눈에 고르기 */
+.wpick{list-style:none;margin:0;padding:0;border-top:1px solid rgba(38,49,61,.1)}
+.wpick a{display:grid;grid-template-columns:72px minmax(0,1fr) auto 16px;grid-template-areas:'tag name meta go' 'tag best meta go';column-gap:14px;row-gap:2px;align-items:center;padding:14px 4px;border-bottom:1px solid rgba(38,49,61,.1);text-decoration:none;color:#26313D;transition:background .2s}
+.wpick a:hover{background:#F4F6F2}
+.wp-tag{grid-area:tag;justify-self:start;font-size:12px;font-weight:700;color:#667866;background:#F4F6F2;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.wpick b{grid-area:name;font-size:16px;font-weight:700;letter-spacing:-.02em}
+.wp-best{grid-area:best;font-size:14px;color:#5A6470}
+.wp-meta{grid-area:meta;font-size:14px;font-weight:700;color:#26313D;white-space:nowrap;text-align:right}
+.wp-go{grid-area:go;color:#667866;font-weight:700}
+html[lang=en] .wpick a{grid-template-columns:108px minmax(0,1fr) auto 16px}
+@media (max-width:520px){.wpick a{grid-template-columns:64px minmax(0,1fr) 14px;grid-template-areas:'tag name go' 'tag best go' 'tag meta go'}.wp-meta{text-align:left;font-weight:600;color:#6B727A;font-size:13px}html[lang=en] .wpick a{grid-template-columns:96px minmax(0,1fr) 14px}}
 </style>
 </head>
 <body>
@@ -2448,7 +2460,8 @@ function vHome(){
   '<section class="section"><div class="wrap split">' +
     '<div style="display:flex;flex-direction:column;gap:18px">' +
       '<p class="eyebrow">For HR</p><h2 class="h2 one" style="font-size:clamp(24px,2.4vw,32px)">인원과 시간에 맞춘 CHA&amp;I 워크샵 다섯 가지</h2>' +
-      '<p class="lead">워크샵은 다섯 가지예요. 처음엔 CHA&amp;I 살롱(4시간)으로 열고, 한 팀이 같은 업무를 바꿀 땐 CHA&amp;I 블렌드(반나절 6시간), 팀 과제를 끝낼 땐 CHA&amp;I 브루(하루 8시간), 40~100명이 한자리에 모일 땐 CHA&amp;I 인퓨전(4시간), 대표·임원진만 모일 땐 CHA&amp;I 퍼스트클래스예요. 어느 쪽이든 끝나면 90일 후속으로 이어 갈 수 있어요.</p>' +
+      '<p class="lead">우리 팀 상황에 맞는 하나를 고르세요. 어느 쪽이든 끝나면 90일 후속으로 이어 갈 수 있어요.</p>' +
+      '<ul class="wpick">' + ['evening','office','outdoor','party','private'].map(function(id){ var p = PLANS[id]; return '<li><a href="#w-' + id + '"><span class="wp-tag">' + esc(p.tag) + '</span><b>' + esc(p.name) + '</b><span class="wp-best">' + esc(p.best) + '</span><span class="wp-meta">' + esc(p.big) + ' · ' + esc(p.f[0].split(' · ')[0]) + '</span><span class="wp-go" aria-hidden="true">→</span></a></li>'; }).join('') + '</ul>' +
       '<div class="btns"><a class="btn btn-lime" href="#workshop">워크샵 비교하기</a><a class="btn btn-line" href="#class">CHA&amp;I 클래스 보기</a></div>' +
     '</div>' + ph('laptops', 1200) +
   '</div></section>';
