@@ -3,6 +3,26 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/w-salon",
+      "destination": "/workshop",
+      "permanent": false
+    },
+    {
+      "source": "/en/w-salon",
+      "destination": "/en/workshop",
+      "permanent": false
+    },
+    {
+      "source": "/w-club",
+      "destination": "/workshop",
+      "permanent": false
+    },
+    {
+      "source": "/en/w-club",
+      "destination": "/en/workshop",
+      "permanent": false
+    },
+    {
       "source": "/c-vibe-web",
       "destination": "/c-vibe-1010",
       "permanent": true

@@ -22,7 +22,7 @@
       }
     },
     "office": {
-      "name": "사무실에서 보내는 오후 반나절 워크샵",
+      "name": "CHA&I 블렌드 (반나절 6시간)",
       "cat": "workshop",
       "price": 6800000,
       "unit": "1회 진행",
@@ -39,7 +39,7 @@
       }
     },
     "outdoor": {
-      "name": "숲에서 보내는 하루 워크샵",
+      "name": "CHA&I 브루 (하루 8시간)",
       "cat": "workshop",
       "price": 8600000,
       "unit": "1회 진행",

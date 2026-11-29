@@ -4,11 +4,15 @@
    GET  ?r=kit&id=           → 키트 내려받기 (2분짜리 서명된 주소) + 내려받기 기록(환불 계산 기준)
    POST {action:'ping'}      → 접속 기록 (IP·일시, 1년 보관 — 개인정보처리방침)
    POST {action:'ship', …}   → 차 키트 배송지 입력·수정 (본인 주문, 발송 전까지)
-   POST {action:'enroll_free', item} → 무료 강의 수강 등록 */
+   POST {action:'enroll_free', item} → 무료 강의 수강 등록
+   GET  ?r=voices            → 내가 남긴 후기와 공개 상태
+   POST {action:'voice_photo', fileName} → 후기 사진 올릴 주소 (비공개 저장소, 2분)
+   POST {action:'voice_submit', …}       → 회원 후기 남기기 (공개 전, 관리자가 확인) */
 const S = require('./_sb.js');
 const PG = require('./_pg');
 const MAIL = require('./_mail.js');
 const CATALOG = require('../shop/catalog.json').items;
+const OPS = require('./_ops.js');
 
 async function health() {
   const out = { ok: true, at: new Date().toISOString() };
@@ -66,7 +70,32 @@ module.exports = async (req, res) => {
       await S.rest('POST', 'access_logs', { user_id: u.id, ip: S.ip(req), ua: String(req.headers['user-agent'] || '').slice(0, 200), kind: 'kit' }, 'return=minimal');
       return S.send(res, 200, { ok: true, url });
     }
+    if (req.method === 'GET' && q.r === 'voices') {
+      const r = await S.rest('GET', 'testimonials?select=id,quote,program,item,published,consent,photo_url,photo_pending,created_at&source=eq.member&user_id=eq.' + u.id + '&order=created_at.desc&limit=30');
+      return S.send(res, 200, { ok: true, voices: (r.ok ? r.data : []).map(v => ({ id: v.id, quote: v.quote, program: v.program, item: v.item, published: v.published, consent: v.consent, photo: !!(v.photo_url || v.photo_pending), at: v.created_at })) });
+    }
     const b = req.method === 'POST' ? (await S.readJson(req) || {}) : {};
+    /* 회원 후기 사진: 비공개 저장소에 회원 폴더로만 올려요. 공개는 관리자가 확인한 뒤 */
+    if (b.action === 'voice_photo') {
+      const ext = ((String(b.fileName || '').match(/\.(jpe?g|png|webp)$/i) || [])[1] || 'jpg').toLowerCase().replace('jpeg', 'jpg');
+      const path = u.id + '/' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+      const url = await S.signedPut('voice_uploads', path);
+      return url ? S.send(res, 200, { ok: true, url, path }) : S.send(res, 500, { ok: false, code: 'STORAGE' });
+    }
+    if (b.action === 'voice_submit') {
+      const clip = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
+      const quote = clip(b.quote, 400); if (quote.length < 5) return S.send(res, 400, { ok: false, code: 'BAD_REQUEST' });
+      const item = /^[a-z0-9-]{2,40}$/.test(String(b.item || '')) ? b.item : null;
+      const photo = typeof b.photo === 'string' && b.photo.indexOf(u.id + '/') === 0 && /^[0-9a-f-]{36}\/[a-z0-9-]+\.(jpg|png|webp)$/.test(b.photo) ? b.photo : null;
+      const pend = await S.rest('GET', 'testimonials?select=id&source=eq.member&published=eq.false&user_id=eq.' + u.id);
+      if (pend.ok && pend.data.length >= 5) return S.send(res, 429, { ok: false, code: 'TOO_MANY' });
+      const t = v => clip(v, 80) || null;
+      const w = await S.rest('POST', 'testimonials', { quote, name: t(b.name), role: t(b.role), company: t(b.company), program: t(b.program), item, consent: b.consent === true, published: false, source: 'member', user_id: u.id, photo_pending: photo }, 'return=minimal');
+      if (!w.ok) { console.error('voice submit', w.status, w.text); return S.send(res, 500, { ok: false, code: 'DB' }); }
+      try { await S.rest('POST', 'events', { name: 'review_submit', path: '/review', item }, 'return=minimal'); } catch (e) {}
+      try { await OPS.alert('review_new', String(Date.now()), '회원이 후기를 남겼어요 (공개 전)', [['프로그램', b.program || '-'], ['이름', b.name || '-'], ['사진', photo ? '있음' : '없음'], ['공개 동의', b.consent === true ? '예' : '아니요']], '/admin#voices'); } catch (e) {}
+      return S.send(res, 200, { ok: true });
+    }
     if (b.action === 'ping') {
       /* 같은 회원은 30분에 한 번만 남김 */
       const last = await S.rest('GET', 'access_logs?select=at&user_id=eq.' + u.id + '&order=at.desc&limit=1');
