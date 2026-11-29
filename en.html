@@ -1421,6 +1421,7 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
 .ss-notes{font-size:15px}
 .pchips + .btns{margin-top:30px}
 .btns + .muted{margin-top:12px}
+.cls-facts{list-style:none;margin:0 0 26px;padding:0;display:flex;gap:10px;flex-wrap:wrap}.cls-facts li{display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-radius:999px;background:var(--soft)}.cls-facts b{font-size:20px;font-weight:800;letter-spacing:-.02em}.cls-facts span{font-size:14px;color:var(--muted)}
 </style>
 <style>/* 영어판: 영어 문장이 한글보다 길어 한 줄 원칙(R6)·기호 정렬(R13)을 지키도록 글자를 조금 줄임 */
 html[lang="en"] .ol,html[lang="en"] .pf{font-size:.86em;letter-spacing:-.01em}
@@ -2254,7 +2255,7 @@ function vHome(){
     '<div class="sec-head"><div><p class="eyebrow">Start here</p><h2 class="h2">Start in two ways</h2></div><p class="lead">Teams welcome their agents together at CHA&amp;I Salon, and you make your own course with CHA&amp;I Class.</p></div>' +
     '<div class="doors">' +
       door('#workshop','01 / SALON','CHA&amp;I Salon','Over four cups of tea, each person on the team welcomes a partner agent. Also available as half-day, full-day and executive private sessions.','laugh','Salon · half-day · full-day · private') +
-      door('#class','02 / CLASS','CHA&amp;I Class','Want to make a course but feel stuck? With one line of a topic and 1–2 minutes of your voice, we make a course you can sell, together.','desk2','Sample lessons · production consult') +
+      door('#class','02 / CLASS','CHA&amp;I Class','Want to teach but not sure where to start? With one line of topic and 1–2 minutes of your voice, we turn your know-how into a course.','desk2','Sample lessons · production consult') +
     '</div>' +
   '</div></section>' +
 
@@ -2612,13 +2613,14 @@ function vClass(){
   var step = function(n, t, d){ return '<li><span>' + n + '</span><b>' + t + '</b><p>' + d + '</p></li>'; };
   return '<section class="section tight"><div class="wrap">' +
     '<p class="eyebrow">CHA&amp;I Class</p><h1 class="h1" style="font-size:clamp(34px,5vw,58px)">CHA&amp;I Class</h1>' +
-    '<p class="h2" style="font-size:clamp(22px,2.8vw,32px);margin-top:14px">Give us one line of a topic and 1–2 minutes of your voice. We’ll turn it into a course you can sell.</p>' +
+    '<p class="h2" style="font-size:clamp(22px,2.8vw,32px);margin-top:14px">One line of topic and 1–2 minutes of your voice is all it takes. Turn your know-how into a course.</p>' +
     '<p class="lead" style="margin-top:14px;max-width:720px">For people who have something to teach but don’t know how to turn it into a course, or found outsourcing quotes too much. CHA&amp;I builds it with you: planning, curriculum and script, course videos, kits and a sales page.</p>' +
-    '<div class="btns" style="margin-top:24px"><a class="btn btn-lime" href="#learn?t=make">Course production consultation</a><a class="btn btn-line" href="#cls-samples">See courses we actually made</a></div>' +
+    '<div class="btns" style="margin-top:24px"><a class="btn btn-lime" href="#learn?t=make">Course production consultation</a><a class="btn btn-line" href="#cls-samples">Watch a finished Lesson 1</a></div>' +
   '</div></section>' +
   '<section class="section tight" id="cls-samples"><div class="wrap">' +
-    '<div class="sec-head"><div><p class="eyebrow">Samples</p><h2 class="h2 one">Courses we actually made</h2></div></div>' +
-    '<p class="lead" style="margin:-6px 0 26px">We put up lesson 1 of three courses as is. Feel free to watch to the end. Different topics and voices, all made without filming faces, using the instructor’s own voice and the screen.</p>' +
+    '<div class="sec-head"><div><p class="eyebrow">Made with CHA&amp;I</p><h2 class="h2 one">No camera. Just your voice. A finished Lesson 1.</h2></div></div>' +
+    '<p class="lead" style="margin:-6px 0 16px">Here are three first lessons, exactly as made. Different topics, different voices, and none of them stood in front of a camera. Press play and watch to the end.</p>' +
+    '<ul class="cls-facts"><li><b>0</b><span>on-camera shoots</span></li><li><b>3</b><span>instructors, 3 topics</span></li><li><b>100%</b><span>the instructor’s own voice</span></li></ul>' +
     '<div class="cls-grid">' + CLASS.map(clsCard).join('') + '</div>' +
   '</div></section>' +
   '<section class="section tight"><div class="wrap">' +

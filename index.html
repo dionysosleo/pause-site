@@ -1421,6 +1421,7 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
 .ss-notes{font-size:15px}
 .pchips + .btns{margin-top:30px}
 .btns + .muted{margin-top:12px}
+.cls-facts{list-style:none;margin:0 0 26px;padding:0;display:flex;gap:10px;flex-wrap:wrap}.cls-facts li{display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-radius:999px;background:var(--soft)}.cls-facts b{font-size:20px;font-weight:800;letter-spacing:-.02em}.cls-facts span{font-size:14px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -2246,7 +2247,7 @@ function vHome(){
     '<div class="sec-head"><div><p class="eyebrow">Start here</p><h2 class="h2">두 가지로 시작해요</h2></div><p class="lead">CHA&amp;I 살롱으로 팀이 함께 에이전트를 맞이하고, CHA&amp;I 클래스로 내 강의를 만들어요.</p></div>' +
     '<div class="doors">' +
       door('#workshop','01 / SALON','CHA&amp;I 살롱','차 네 잔과 함께 팀이 각자의 파트너 에이전트를 맞이해요. 반나절·하루·임원 프라이빗으로도 열어요.','laugh','살롱 · 반나절 · 하루 · 프라이빗') +
-      door('#class','02 / CLASS','CHA&amp;I 클래스','강의를 만들고 싶은데 막막하다면. 주제 한 줄과 1~2분 목소리로 팔 수 있는 강의를 같이 만들어요.','desk2','샘플 강의 · 제작 상담') +
+      door('#class','02 / CLASS','CHA&amp;I 클래스','강의를 만들고 싶은데 막막하다면. 주제 한 줄과 1~2분 목소리로 내 노하우를 강의로 만들어요.','desk2','샘플 강의 · 제작 상담') +
     '</div>' +
   '</div></section>' +
 
@@ -2604,13 +2605,14 @@ function vClass(){
   var step = function(n, t, d){ return '<li><span>' + n + '</span><b>' + t + '</b><p>' + d + '</p></li>'; };
   return '<section class="section tight"><div class="wrap">' +
     '<p class="eyebrow">CHA&amp;I Class</p><h1 class="h1" style="font-size:clamp(34px,5vw,58px)">CHA&amp;I 클래스</h1>' +
-    '<p class="h2" style="font-size:clamp(22px,2.8vw,32px);margin-top:14px">주제 한 줄과 1~2분 목소리만 주세요. 팔 수 있는 강의로 만들어 드려요.</p>' +
+    '<p class="h2" style="font-size:clamp(22px,2.8vw,32px);margin-top:14px">주제 한 줄과 1~2분 목소리면 충분해요. 당신의 노하우가 강의가 돼요.</p>' +
     '<p class="lead" style="margin-top:14px;max-width:720px">가르칠 것은 있는데 강의로 만들 방법을 모르거나, 외주 견적이 부담됐던 분을 위해 만들었어요. 기획·커리큘럼과 대본부터 강의 영상, 키트, 판매 페이지까지 CHA&amp;I가 같이 만들어요.</p>' +
-    '<div class="btns" style="margin-top:24px"><a class="btn btn-lime" href="#learn?t=make">강의 제작 상담</a><a class="btn btn-line" href="#cls-samples">실제로 만든 강의 보기</a></div>' +
+    '<div class="btns" style="margin-top:24px"><a class="btn btn-lime" href="#learn?t=make">강의 제작 상담</a><a class="btn btn-line" href="#cls-samples">완성된 1강 보기</a></div>' +
   '</div></section>' +
   '<section class="section tight" id="cls-samples"><div class="wrap">' +
-    '<div class="sec-head"><div><p class="eyebrow">Samples</p><h2 class="h2 one">실제로 만든 강의예요</h2></div></div>' +
-    '<p class="lead" style="margin:-6px 0 26px">세 분의 1강을 그대로 올려 두었어요. 눌러서 끝까지 보셔도 돼요. 주제도 목소리도 다르지만, 모두 얼굴 촬영 없이 강사 본인 목소리와 화면으로 만들었어요.</p>' +
+    '<div class="sec-head"><div><p class="eyebrow">Made with CHA&amp;I</p><h2 class="h2 one">카메라 없이, 목소리 하나로 완성한 1강</h2></div></div>' +
+    '<p class="lead" style="margin:-6px 0 16px">세 분의 첫 강의를 그대로 올렸어요. 주제도 목소리도 다른데, 셋 다 카메라 앞에 서지 않았어요. 눌러서 끝까지 보세요.</p>' +
+    '<ul class="cls-facts"><li><b>0번</b><span>얼굴 촬영</span></li><li><b>3명</b><span>강사 · 주제 셋</span></li><li><b>100%</b><span>강사 본인 목소리</span></li></ul>' +
     '<div class="cls-grid">' + CLASS.map(clsCard).join('') + '</div>' +
   '</div></section>' +
   '<section class="section tight"><div class="wrap">' +
