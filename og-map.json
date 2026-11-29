@@ -1,27 +1,27 @@
 {
 "ko": {
 "/w-evening": {
-"t": "CHA&I 살롱 — 차 네 잔, 나를 닮은 AI",
+"t": "CHA&I 살롱 — 차를 우리고, AI를 키우다",
 "d": "한 시간에 한 잔, 네 잔의 차를 우리며 나와 일과 관계를 돌아보고, AI를 나의 파트너로 세워 보는 저녁. 처음 CHA&I를 만나는 가장 기본 프로그램이에요",
 "i": "img/field/tea-setting.jpg"
 },
 "/w-office": {
-"t": "CHA&I 블렌드 — 섞일수록 깊어지는 AI",
+"t": "CHA&I 블렌드 — AI와 티 나게 일하다",
 "d": "오전 업무를 마치고 귀사 교육장으로. 여섯 시간 동안 팀이 쓸 에이전트 하나를 만들고, 마무리는 차 한 잔과 시연이에요",
 "i": "img/u/laptops-1600.webp"
 },
 "/w-outdoor": {
-"t": "CHA&I 브루 — 하루를 우려낸 AI",
+"t": "CHA&I 브루 — AI와 우리 하루를 우리다",
 "d": "하루를 통째로 비워 팀 과제 하나를 끝까지. 아침 차 한 잔으로 열고, 낮엔 팀이 쓸 에이전트를 만들고, 오후 찻자리와 시연으로 닫아요",
 "i": "img/field/tea-workshop.jpg"
 },
 "/w-party": {
-"t": "CHA&I 인퓨전 — 한 주전자, 백 잔의 AI",
+"t": "CHA&I 인퓨전 — 다(茶) 함께, AI",
 "d": "40명에서 100명까지 한자리에. 티 바에서 차를 고르고, 6인 1조로 조마다 에이전트 하나를 만들어 시연까지 해요",
 "i": "img/field/tea-lounge.jpg"
 },
 "/w-private": {
-"t": "CHA&I 퍼스트클래스 — 비운 자리에 AI를",
+"t": "CHA&I 퍼스트클래스 — 차이는 첫 잔에서",
 "d": "대표·임원진만 모이는 닫힌 찻자리. 남이 하는 시연을 보는 대신 내 업무로 내 에이전트를 직접 만들고, 차 네 잔을 마시는 동안 우리 회사의 AI 원칙을 함께 정해요. 누가 왔고 무슨 이야기를 나눴는지는 밖으로 나가지 않아요",
 "i": "img/field/tea-table.jpg"
 },
@@ -48,27 +48,27 @@
 },
 "en": {
 "/w-evening": {
-"t": "CHA&I Salon — Four Cups, an AI Like You",
+"t": "CHA&I Salon — Brew Tea, Grow AI",
 "d": "An evening of four cups — one every hour — to reflect on yourself, your work and your relationships, and to set up AI as your partner. Our core progra",
 "i": "/img/field/tea-setting.jpg"
 },
 "/w-office": {
-"t": "CHA&I Blend — AI That Deepens as It Blends",
+"t": "CHA&I Blend — Work with AI, and Let It Show",
 "d": "After the morning’s work, come to your training room. In six hours the team builds one agent it will use, and we close with a cup of tea and a demo",
 "i": "img/u/laptops-1600.webp"
 },
 "/w-outdoor": {
-"t": "CHA&I Brew — AI Steeped Through a Day",
+"t": "CHA&I Brew — Steep Our Day with AI",
 "d": "Clear the whole day to finish one team project. Open with a morning cup, build the team’s agent through the day, and close with an afternoon tea and d",
 "i": "/img/field/tea-workshop.jpg"
 },
 "/w-party": {
-"t": "CHA&I Infusion — One Pot, a Hundred Cups of AI",
+"t": "CHA&I Infusion — AI, All Together over Tea",
 "d": "40 to 100 people in one room. Pick your tea at the tea bar, then each table of six builds one agent and demos it",
 "i": "/img/field/tea-lounge.jpg"
 },
 "/w-private": {
-"t": "CHA&I First Class — Make Room for AI",
+"t": "CHA&I First Class — The Difference Starts with the First Cup",
 "d": "A closed tea table for CEOs and executives only. Instead of watching someone else’s demo, each leader builds their own agent from their own work, and ",
 "i": "/img/field/tea-table.jpg"
 },
