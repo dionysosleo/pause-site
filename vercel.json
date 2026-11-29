@@ -206,6 +206,5 @@
     "api/admin/data.js": {
       "maxDuration": 60
     }
-  },
-  "_seo_block": "사이트 완성 전 검색 노출 막기(2026-11-29 CEO). 풀 때: 위 '/(.*)'의 X-Robots-Tag 줄, index.html·en.html의 data-seo-block meta, middleware.js의 SEO_BLOCK을 지운다. 서치 콘솔 소유 확인은 그대로 유지됨."
+  }
 }

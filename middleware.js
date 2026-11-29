@@ -5,7 +5,7 @@ import MAP from './og-map.json';
 
 export const config = { matcher: ['/w-:id', '/c-:id', '/en/w-:id', '/en/c-:id'] };
 
-/* 사이트 완성 전 검색 노출 막기 (2026-11-29 CEO). 열 때 false */
+/* 사이트 완성 전 검색 노출 막기 (2026-11-29 CEO). 풀 때: 여기를 false, vercel.json '/(.*)'의 X-Robots-Tag 줄 삭제, index.html의 data-seo-block meta 삭제(영어판 다시 만들기). 서치 콘솔 소유 확인은 그대로 유지됨 */
 const SEO_BLOCK = true;
 const BOT = /kakaotalk-scrap|facebookexternalhit|facebot|twitterbot|slackbot|linkedinbot|discordbot|telegrambot|whatsapp|line\/|yeti|daum|pinterest|skypeuripreview|embedly|iframely/i;
 const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
