@@ -3,6 +3,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/c-vibe-web",
+      "destination": "/c-vibe-1010",
+      "permanent": true
+    },
+    {
+      "source": "/en/c-vibe-web",
+      "destination": "/en/c-vibe-1010",
+      "permanent": true
+    },
+    {
       "source": "/c-ai-onboard",
       "destination": "/c-claude-1010",
       "permanent": true
@@ -24,12 +34,12 @@
     },
     {
       "source": "/c-builder-vod",
-      "destination": "/c-vibe-web",
+      "destination": "/c-vibe-1010",
       "permanent": true
     },
     {
       "source": "/en/c-builder-vod",
-      "destination": "/en/c-vibe-web",
+      "destination": "/en/c-vibe-1010",
       "permanent": true
     },
     {

@@ -1266,7 +1266,7 @@ details.cu li:first-child{border-top:0}
 .cd-nx b{font-size:15px;line-height:1.4}
 .cd-nx .muted{font-size:13px}
 .cd-side{position:sticky;top:calc(var(--hdh,72px) + 76px);margin-top:44px}
-.c10 [id^="c10-"]{scroll-margin-top:calc(var(--hdh,72px) + 56px)}.c10 img{display:block;max-width:100%}.c10 a:hover{opacity:.88}body:has(.c10) .tabbar{display:none!important}.wc-ph:has(.c-cover),.wc-ph .c-cover,.wc-ph .c-cover picture{background:#1D262F!important}.wc-ph .c-cover img,.wcard2:hover .wc-ph .c-cover img{object-fit:contain!important;transform:none!important}body:has(.c10){padding-bottom:0}@media (max-width:760px){.c10-tabs>div{flex-wrap:nowrap!important;overflow-x:auto;gap:22px!important;scrollbar-width:none}.c10-tabs a{white-space:nowrap}}
+.c10 [id^="c10-"]{scroll-margin-top:calc(var(--hdh,72px) + 56px)}.c10 img{display:block;max-width:100%}.c10 a:hover{opacity:.88}body:has(.c10) .tabbar{display:none!important}.wc-ph:has(.c-cover){background:#1D262F}.wc-ph .c-cover{background:#1D262F}.wc-ph .c-cover img,.wcard2:hover .wc-ph .c-cover img{object-fit:contain!important;transform:none!important}body:has(.c10){padding-bottom:0}@media (max-width:760px){.c10-tabs>div{flex-wrap:nowrap!important;overflow-x:auto;gap:22px!important;scrollbar-width:none}.c10-tabs a{white-space:nowrap}}
 .cbuy{border:1.5px solid var(--ink);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;background:#fff}
 .cb-big{font-family:var(--en);font-size:30px;font-weight:700;letter-spacing:-.02em}
 .cb-big s{font-size:16px;color:#8a9199;font-weight:400;margin-left:6px}
@@ -1599,20 +1599,20 @@ var C = [
    fit:['Workers who use Claude but explain everything from scratch each time','People who got stuck following setup videos','Anyone who wants less repetitive work and to leave on time'],
    need:['A Claude account (the free plan covers most of it)','No coding knowledge needed'],
    opts:['claude-1010'], next:['vibe-web','agent-team']},
-  {id:'vibe-web', level:'Hands-on', step:'3', kind:'8-lesson VOD + web templates', who:'jun', photo:'laptops', title:'Build my website with vibe coding', short:'Publish your own web page, no coding',
-   hook:'No coding, you build by talking. This very site, payments included, was made the same way. With your AI partner you build your own web page and put it online.',
-   promise:'Follow the 8 lessons and you have one web page of your own, live online.',
-   tags:['Vibe coding','Claude Code','Web building','Deploying','Total beginners'],
-   pain:['You need an About or shop page but outsourcing feels too much','You’re curious about vibe coding but get stuck at installing','You worry the AI might delete your files'],
-   after:['Set up Claude Code safely','Finish your web page by asking for changes in plain words','Deploy it, connect an address and publish it'],
-   parts:[{nm:'Getting ready', ls:[['Episode 1','What vibe coding is, and what you’ll build',1],['Episode 2','Installing Claude Code and safe settings: permissions, undo'],['Episode 3','Describe your project in CLAUDE.md']]},
-          {nm:'Build', ls:[['Episode 4','Pick a starter template: About, portfolio, small shop'],['Episode 5','Edit by talking: copy, photos, colours'],['Episode 6','Forms and taking enquiries']]},
-          {nm:'Publishing', ls:[['Episode 7','Go live: deploy and connect an address'],['Episode 8','Next step: a taste of adding payments and bookings']]}],
-   kit:['CLAUDE.md template','Safe permission settings file (blocks deletes and more)','3 starter web templates (About, portfolio, small shop)','Deploy checklist'],
-   out:['One web page of your own, live online'],
-   fit:['Freelancers who need an About or portfolio page','Shop and studio owners who want to build their own page','Workers who want to try vibe coding'],
-   need:['Taking Claude 10+10 first helps (not required)','A laptop (Mac or Windows)','Requires a paid Claude plan'],
-   opts:['vibe-web','vibe-web-4w'], next:['ai-onboard','agent-team']},
+  {id:'vibe-web', slug:'vibe-1010', free:1, cover:'/img/v1010/cover', coverBg:'linear-gradient(180deg,#EDF1F5,#FBEEE3)', coverAlt:'Vibe Coding 10+10 cover: free · 10 lessons · 9 kits', level:'Hands-on', step:'3', kind:'10 lessons · 15 min a day + 9 kits', who:'jun', photo:'laptops', title:'Vibe Coding 10+10', short:'No coding needed: launch your own service in 10 days',
+   hook:'5 minutes of video and 10 minutes of hands-on a day. One line of an idea becomes your own address that opens on a phone, takes sign-ups, and has login.',
+   promise:'Follow the 10 lessons and you keep one live service at your own address that takes sign-ups.',
+   tags:['Vibe coding','Claude Code','Deploying','Database','Free'],
+   pain:['You have a service in mind but outsourcing feels like too much','You are curious about vibe coding but afraid of getting stuck','What you build never leaves your own screen'],
+   after:['Four questions give you a plan and a first screen','Launch it at your own address that opens on a phone','It collects sign-ups that only you as admin can see'],
+   parts:[{nm:'Build', ls:[['Lesson 1','A first screen from one file',1],['Lesson 2','Change only what needs changing'],['Lesson 3','When-stuck card'],['Lesson 4','First users through a link']]},
+          {nm:'Publishing', ls:[['Lesson 5','Move to Claude Code'],['Lesson 6','Your own address on a phone'],['Lesson 7','A service that keeps data']]},
+          {nm:'Grow it into a service', ls:[['Lesson 8','Login and an admin screen'],['Lesson 9','Pre-launch check'],['Lesson 10','Launch, then the next one']]}],
+   kit:['Vibe plan template','30 service ideas','10-day progress sheet','Cost map','Save points','When-stuck card','Error dictionary','Move file','Pre-launch check'],
+   out:['One service at your own address','A plan for what you build next'],
+   fit:['Office workers and planners with a service in mind','Anyone who needs a sign-up page for a small shop or group','Anyone who wants to start vibe coding'],
+   need:['Lessons 1–4 work on the free Claude plan. From lesson 5 you need Claude Pro or higher','GitHub, Vercel and Supabase start on their free plans','A laptop (Mac or Windows)'],
+   opts:['vibe-1010'], next:['ai-onboard','agent-team']},
   {id:'agent-team', level:'Advanced', step:'4', kind:'8-lesson VOD + agent team kit', who:'han', photo:'brainstorm', title:'Work like a team on your own: setting up an AI agent team', short:'A team on your own: your agent team',
    hook:'Work alone, like a team. Start by deciding what AI handles and what you decide, then take one idea all the way to a prototype with your agent team.',
    promise:'Follow the 8 lessons and you keep your agent team and one working prototype.',
@@ -1986,8 +1986,8 @@ function route(){
   else if((m = h.match(/^w-(.+)$/)) && wById(m[1])){ page('wdetail'); app.innerHTML = vWDetail(wById(m[1])) + wBar(wById(m[1])); detailNav('#workshop', 'Workshops', wById(m[1]).title); }
   else if(h === 'program'){ page('program'); app.innerHTML = vProgram(); }
   else if(h === 'online'){ page('online'); app.innerHTML = vOnline(); bindOnline(); }
-  else if(h === 'c-ai-onboard'){ nav(routeUrl('c-claude-1010'), true); return; }
-  else if(h === 'c-claude-1010' && !BASE){ page('course'); app.innerHTML = vC1010(); bindC1010(); }
+  else if(h === 'c-ai-onboard' || h === 'c-vibe-web'){ nav(routeUrl(h === 'c-ai-onboard' ? 'c-claude-1010' : 'c-vibe-1010'), true); return; }
+  else if((m = h.match(/^c-(.+)$/)) && FRAG[m[1]] && !BASE){ page('course'); app.innerHTML = vCFrag(m[1]); bindCFrag(m[1]); }
   else if((m = h.match(/^c-(.+)$/)) && cBySlug(m[1])){ var cs = cBySlug(m[1]); page('course'); app.innerHTML = vCourse(cs) + cBar(cs); bindCourse(cs); detailNav('#online', 'Online courses', cs.title); }
   else if((m = h.match(/^c-(.+)$/)) && cById(m[1])){ page('course'); app.innerHTML = vCourse(cById(m[1])) + cBar(cById(m[1])); bindCourse(cById(m[1])); detailNav('#online', 'Online courses', cById(m[1]).title); }
   else if(h === 'team' || /^t-(han|jun|lee)$/.test(h)){ page('team'); app.innerHTML = vTeam(); bindTeam(); if(h !== 'team'){ var el = document.getElementById(h); if(el){ setTimeout(function(){ el.scrollIntoView({behavior:'instant', block:'start'}); }, 0); } return; } }
@@ -2100,7 +2100,7 @@ function titleFor(h){ var w, c; if((w = h.match(/^w-(.+)$/)) && wById(w[1])) ret
 function wById(id){ for(var i = 0; i < W.length; i++) if(W[i].id === id) return W[i]; return null; }
 /* 강의 주소: slug가 있으면 그걸로 (클로드 10+10 = c-claude-1010, 내부 id는 ai-onboard 유지) */
 /* 강의 대표 이미지(움직임): 움직임 줄이기 설정이면 정지 이미지 */
-function cCover(c){ return '<div class="photo c-cover"><picture><source media="(min-width:901px) and (prefers-reduced-motion: reduce)" srcset="' + c.cover + '-v.jpg"><source media="(min-width:901px)" srcset="' + c.cover + '-v.webp"><source media="(prefers-reduced-motion: reduce)" srcset="' + c.cover + '.jpg"><img src="' + c.cover + '.webp" alt="' + esc(c.coverAlt || c.title) + '" loading="lazy" decoding="async"></picture></div>'; }
+function cCover(c){ return '<div class="photo c-cover"' + (c.coverBg ? ' style="background:' + c.coverBg + '!important"' : '') + '><picture><source media="(min-width:901px) and (prefers-reduced-motion: reduce)" srcset="' + c.cover + '-v.jpg"><source media="(min-width:901px)" srcset="' + c.cover + '-v.webp"><source media="(prefers-reduced-motion: reduce)" srcset="' + c.cover + '.jpg"><img src="' + c.cover + '.webp" alt="' + esc(c.coverAlt || c.title) + '" loading="lazy" decoding="async"></picture></div>'; }
 function cHref(c){ return '#c-' + (c.slug || c.id); }
 function cBySlug(x){ for(var i = 0; i < C.length; i++) if(C[i].slug === x) return C[i]; return null; }
 function cById(id){ for(var i = 0; i < C.length; i++) if(C[i].id === id) return C[i]; return null; }
@@ -2613,11 +2613,11 @@ function cBuy(c){
     '<p class="muted" style="margin:0;font-size:13px">VAT included · full refund if the course doesn’t launch.</p>' +
     '<button type="button" class="btn btn-line btn-sm" data-notify>Just notify me at launch</button></div>';
 }
-/* ===== 클로드 10+10 상세 (한국어): 본문은 /c/claude-1010.html 한 파일에서 불러와요 ===== */
-var C1010 = null;
-function vC1010(){ return '<div id="c10Box" aria-live="polite">' + (C1010 || '<section class="section tight"><div class="wrap"><p class="eyebrow">Online</p><h1 class="h2">Claude 10+10</h1><p class="lead">The setup a ₩500,000 course teaches, in 10 days, free</p></div></section>') + '</div>'; }
-function bindC1010(){
-  var go = function(){ var box = $('#c10Box'); if(!box || !C1010) return; box.innerHTML = C1010; pathify(box);
+/* ===== 10+10 강의 상세 (한국어): 본문은 /c/<slug>.html 한 파일에서 불러와요. 영어판은 기존 상세 형식 ===== */
+var FRAG = {'claude-1010':1, 'vibe-1010':1}, FRAG_HTML = {};
+function vCFrag(slug){ var c = cBySlug(slug); return '<div id="c10Box" aria-live="polite">' + (FRAG_HTML[slug] || '<section class="section tight"><div class="wrap"><p class="eyebrow">Online</p><h1 class="h2">' + esc(c.title) + '</h1><p class="lead">' + esc(c.short) + '</p></div></section>') + '</div>'; }
+function bindCFrag(slug){
+  var go = function(){ var box = $('#c10Box'); if(!box || !FRAG_HTML[slug]) return; box.innerHTML = FRAG_HTML[slug]; pathify(box);
     var hd = document.querySelector('.hd'); document.documentElement.style.setProperty('--hdh', (hd ? hd.offsetHeight : 72) + 'px');
     var tabs = box.querySelector('[data-c10-tabs]'); if(!tabs || !('IntersectionObserver' in window)) return;
     box.addEventListener('click', function(e){ var a = e.target.closest('a[href^="#c10-"]'); if(!a) return; var t = document.getElementById(a.getAttribute('href').slice(1)); if(!t) return; e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); setTimeout(function(){ t.scrollIntoView({behavior:'instant', block:'start'}); }, 900); });
@@ -2627,10 +2627,10 @@ function bindC1010(){
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) mark(e.target.id); }); }, {rootMargin:'-35% 0px -55% 0px'});
     secs.forEach(function(sc){ io.observe(sc); });
   };
-  if(C1010) return go();
-  fetch('/c/claude-1010.html').then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){ if(t){ C1010 = t; go(); } else vC1010Fail(); }).catch(vC1010Fail);
+  var fail = function(){ var box = $('#c10Box'), c = cBySlug(slug); if(box && c){ box.innerHTML = vCourse(c) + cBar(c); bindCourse(c); } };
+  if(FRAG_HTML[slug]) return go();
+  fetch('/c/' + slug + '.html').then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){ if(t){ FRAG_HTML[slug] = t; go(); } else fail(); }).catch(fail);
 }
-function vC1010Fail(){ var box = $('#c10Box'); if(box){ var c = cById('ai-onboard'); box.innerHTML = vCourse(c) + cBar(c); bindCourse(c); } }
 function vCourse(c){
   var t = T[c.who], n = cLessons(c), main = sale(c.opts[0]);
   return '<section><div class="wrap ch">' +

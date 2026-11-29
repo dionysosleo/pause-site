@@ -185,6 +185,20 @@
       "label_en": "Setup kit files only",
       "kit": "ai-onboard"
     },
+    "vibe-1010": {
+      "name": "바이브코딩 10+10 (무료)",
+      "cat": "online",
+      "price": 0,
+      "free": true,
+      "label": "10강 + 키트 9가지",
+      "unit": "1인 수강권",
+      "qtyMax": 1,
+      "period": "",
+      "refund": "VOD 온라인 강의",
+      "company": false,
+      "label_en": "10 lessons + 9 kits",
+      "grants": "vibe-web"
+    },
     "vibe-web": {
       "name": "바이브코딩으로 내 웹 만들기 (얼리버드)",
       "cat": "online",
