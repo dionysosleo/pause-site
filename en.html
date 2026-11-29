@@ -1585,7 +1585,7 @@ var FLOW = [['D-3','Pre-check','Pre-check + pre-session videos. Security and acc
 
 /* ===== 온라인강의 (셀링 페이지) ===== */
 var C = [
-  {id:'ai-onboard', slug:'claude-1010', free:1, level:'Beginner', step:'2', kind:'10 lessons · 15 min a day + 10 kits', who:'jun', photo:'desk', title:'Claude 10+10', short:'The setup a ₩500,000 course teaches, in 10 days, free',
+  {id:'ai-onboard', slug:'claude-1010', free:1, cover:'/img/c1010/cover', coverAlt:'Claude 10+10 cover: free · 10 lessons · 10 kits', level:'Beginner', step:'2', kind:'10 lessons · 15 min a day + 10 kits', who:'jun', photo:'desk', title:'Claude 10+10', short:'The setup a ₩500,000 course teaches, in 10 days, free',
    hook:'5 minutes of video and 10 minutes of hands-on a day. After ten days, you have a Claude that works in your voice and your formats without being told.',
    promise:'Follow the 10 lessons and you keep a Claude that works in your formats without explanation.',
    tags:['Claude setup','Instructions · memory · projects','Skills','Morning briefing','Free'],
@@ -2077,7 +2077,7 @@ function afterRoute(h){
   var ld = null, m, x, ogImg = base + '/og.png';
   if((m = h.match(/^[wc]-(.+)$/)) && (x = (h.charAt(0) === 'w' ? wById(m[1]) : (cById(m[1]) || cBySlug(m[1]))))){
     var isW = h.charAt(0) === 'w', it = sale(isW ? x.id : x.opts[0]), pic = isW ? x.photos[0] : x.photo;
-    var img = base + '/' + src(pic, 1600).replace(/^\//, '');
+    var img = (!isW && x.cover) ? base + x.cover + '.jpg' : base + '/' + src(pic, 1600).replace(/^\//, '');
     ld = {'@context':'https://schema.org', '@type':'Course', name:x.title, description:desc || x.title, url:url, image:img, inLanguage:isEn ? 'en' : 'ko',
       provider:{'@type':'Organization', name:'CHA&I', url:base + '/'},
       instructor:(isW ? x.who : [x.who]).map(function(k){ return {'@type':'Person', name:T[k].nm}; }),
@@ -2099,6 +2099,8 @@ function afterRoute(h){
 function titleFor(h){ var w, c; if((w = h.match(/^w-(.+)$/)) && wById(w[1])) return wById(w[1]).title; if((c = h.match(/^[cp]-(.+)$/)) && cById(c[1])) return cById(c[1]).title; var n; if((n = h.match(/^n-(.+)$/)) && nById(n[1])) return nById(n[1]).title; return {find:'Find the right workshop for your team', season:'Year-end & New-year tea', notes:'Notes', review:'Leave a review', learn:'Online course inquiry', day:'Field notes', privacy:'Privacy Policy', brief:'One page for approval', workshop:'Workshops', program:'Programs', online:'Online courses', team:'Hosts', contact:'Workshop inquiry', proposal:'Get the brochure', login:'Log in', my:'My learning', terms:'Terms of Service', refund:'Cancellation & Refund Policy', 'ai-policy':'AI Use Policy', copyright:'Copyright Policy', enroll:'Enroll'}[h.split('?')[0]] || ''; }
 function wById(id){ for(var i = 0; i < W.length; i++) if(W[i].id === id) return W[i]; return null; }
 /* 강의 주소: slug가 있으면 그걸로 (클로드 10+10 = c-claude-1010, 내부 id는 ai-onboard 유지) */
+/* 강의 대표 이미지(움직임): 움직임 줄이기 설정이면 정지 이미지 */
+function cCover(c){ return '<div class="photo"><picture><source media="(min-width:901px) and (prefers-reduced-motion: reduce)" srcset="' + c.cover + '-v.jpg"><source media="(min-width:901px)" srcset="' + c.cover + '-v.webp"><source media="(prefers-reduced-motion: reduce)" srcset="' + c.cover + '.jpg"><img src="' + c.cover + '.webp" alt="' + esc(c.coverAlt || c.title) + '" loading="lazy" decoding="async"></picture></div>'; }
 function cHref(c){ return '#c-' + (c.slug || c.id); }
 function cBySlug(x){ for(var i = 0; i < C.length; i++) if(C[i].slug === x) return C[i]; return null; }
 function cById(id){ for(var i = 0; i < C.length; i++) if(C[i].id === id) return C[i]; return null; }
@@ -2570,7 +2572,7 @@ function oCard(c){
   var it = sale(c.opts[0]), off = it && it.list > it.price ? Math.round((1 - it.price / it.list) * 100) : 0;
   var kit = (c.kind.split(' + ')[1] || ''); kit = kit.charAt(0).toUpperCase() + kit.slice(1);
   return '<a class="wcard2" href="' + cHref(c) + '" data-lv="' + esc(c.level) + '">' +
-    '<div class="wc-ph">' + ph(c.photo, 900) + '<span class="wc-badge">' + (it && it.free ? 'Free preview' : 'Pre-order' + (off ? ' · ' + off + '%' : '')) + '</span></div>' +
+    '<div class="wc-ph">' + (c.cover ? cCover(c) : ph(c.photo, 900)) + '<span class="wc-badge">' + (it && it.free ? 'Free preview' : 'Pre-order' + (off ? ' · ' + off + '%' : '')) + '</span></div>' +
     '<div class="wc-body">' +
       '<p class="wc-cat">' + esc('Online · ' + c.level) + '</p>' +
       '<h2 class="wc-title">' + esc(c.title) + '</h2>' +
@@ -2658,7 +2660,7 @@ function vCourse(c){
       '<div class="cd-t">' + tph(t, 600, 'cd-t-ph') + '<div><b class="cd-t-nm">' + t.nm + '</b><p class="muted" style="margin:2px 0 10px">' + esc(t.role) + '</p><p style="margin:0">' + esc(t.does) + '</p><p class="muted" style="margin:10px 0 0;font-size:14px">' + esc(t.line) + ' · ' + esc(t.book) + '</p><a class="btn btn-line btn-sm" style="margin-top:14px" href="#t-' + c.who + '">More about the instructor</a></div></div>' +
     '</section>' +
     '<section class="cd-sec"><p class="eyebrow">Next</p><h2 class="h2">Good courses to take next</h2><div class="cd-next">' +
-      c.next.map(function(id){ var x = cById(id); if(!x) return ''; var it = sale(x.opts[0]); return '<a class="cd-nx" href="' + cHref(x) + '">' + ph(x.photo, 500) + '<div><span class="badge ln">' + esc(x.level) + '</span><b>' + esc(x.title) + '</b><span class="muted">' + T[x.who].nm + (it ? ' · ' + priceTxt(it) : '') + '</span></div></a>'; }).join('') +
+      c.next.map(function(id){ var x = cById(id); if(!x) return ''; var it = sale(x.opts[0]); return '<a class="cd-nx" href="' + cHref(x) + '">' + (x.cover ? '<div class="photo"><img src="' + x.cover + '-v-s.jpg" alt="' + esc(x.coverAlt || x.title) + '" loading="lazy" decoding="async"></div>' : ph(x.photo, 500)) + '<div><span class="badge ln">' + esc(x.level) + '</span><b>' + esc(x.title) + '</b><span class="muted">' + T[x.who].nm + (it ? ' · ' + priceTxt(it) : '') + '</span></div></a>'; }).join('') +
     '</div></section>' +
     '<section class="cd-sec faq"><p class="eyebrow">FAQ</p><h2 class="h2">Frequently asked questions</h2>' +
       [['If I pay now, can I watch right away?','Right now it’s pre-order only. We’ll let you in first at launch, and refund you in full if the course doesn’t launch.'],['How long is the course access?','We’ll state it on the course page and checkout at launch.'],['Can we pay with the company training budget?','We plan to support tax invoices and group enrollment. If several people will take it together, contact us for group enrollment.'],['How is it different from the workshop?','Workshops are built together on site; online courses you watch on your own, anytime.']].map(function(q){ return '<details><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>'; }).join('') +
