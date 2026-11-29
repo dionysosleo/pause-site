@@ -1439,6 +1439,7 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
 .cls-hero.cls-hero-s{display:block;min-height:0!important;padding:20px 22px 22px}.cg-row{display:flex;justify-content:space-between;align-items:center;gap:10px}.cg-chip{font-size:12.5px;font-weight:700;color:#C3C9CF}.cls-hero-s .lf{margin-top:14px}.cls-case-s{padding:16px;gap:24px}.cls-case-s h3{margin:4px 0 12px}.cls-case-s .cls-got li{padding:11px 14px}
 .cls-cases:has(.cls-case-s){display:grid;grid-template-columns:1fr 1fr;gap:18px}.cls-case.cls-case-s{grid-template-columns:1fr;align-items:start;gap:14px;padding:14px}.cls-case-s h3{font-size:17px;margin:2px 0 10px}.cls-case-s .cls-topic{margin:0}.cls-case-s .cls-got{gap:8px}.cls-case-s .cls-got li{padding:9px 12px}.cls-case-s .cls-got b{font-size:14px}.cls-case-s .cls-got span{font-size:12.5px}.cls-case-s>div:last-child{padding:0 6px 6px}@media (max-width:900px){.cls-cases:has(.cls-case-s){grid-template-columns:1fr}}
 .lf-badge{position:absolute;left:1.2cqw;top:1.2cqw;font-size:1.9cqw;font-weight:700;background:rgba(38,49,61,.85);color:#fff;padding:.4cqw 1.4cqw;border-radius:999px}.lf-slides img{opacity:0;animation:lfSlide 12s infinite}.lf-slides img:first-child{opacity:1}.lf-cut{display:grid}.lf-cut i,.lf-subs i{grid-area:1/1;font-style:normal;opacity:0;animation:lfSlide 12s infinite}.lf-subs{display:grid}.lf-subs i{display:block}@keyframes lfSlide{0%{opacity:0}3%,25%{opacity:1}28%,100%{opacity:0}}@media (prefers-reduced-motion:reduce){.lf-slides img,.lf-cut i,.lf-subs i{animation:none}.lf-slides img:not(:first-child),.lf-cut i:not(:first-child),.lf-subs i:not(:first-child){opacity:0}.lf-slides img:first-child,.lf-cut i:first-child,.lf-subs i:first-child{opacity:1}}
+.lf-subs2 i{animation:lfHalf 8s infinite}@keyframes lfHalf{0%{opacity:0}3%,47%{opacity:1}50%,100%{opacity:0}}@media (prefers-reduced-motion:reduce){.lf-subs2 i{animation:none}}
 </style>
 </head>
 <body>
@@ -2626,7 +2627,7 @@ var CLS_GENRES = [
    topic:'실제 샘플 · 이유진(Bayu) 일상찻집 티 클래스', h:'위 샘플처럼 슬라이드와 목소리로 만들어요',
    got:[['강의 영상','본인 목소리 + 슬라이드'],['강마다 키트','바로 쓰는 파일'],['판매 상세페이지','강의 화면으로 구성'],['움직이는 대표 이미지','목록·공유용']]},
   {k:'video', ex:1, tag:'영상이 들어간 강의', chip:'제공 영상 · 맞춤 편집',
-   cls:'찻자리 클래스 · 4강', sec:'02 · 따르기', ttl:'차를 따르는 손', sub:'보내 주신 영상에서 필요한 장면만 잘라 넣었어요.',
+   cls:'찻자리 클래스 · 4강', sec:'02 · 따르기', ttl:'차를 따르는 손', subs2:['다관은 잔 가까이, 낮게 들어요.','물줄기는 가늘게, 마지막 한 방울까지 따라요.'],
    topic:'제공 영상', h:'보내 주신 영상을 강의에 맞게 잘라 넣어요',
    got:[['강의 영상','필요한 장면만 골라서'],['영상 다듬기','밝기·속도·자막 맞춤'],['강의 흐름 맞춤','설명 사이사이에 배치'],['판매 상세페이지','영상 미리보기로']]},
   {k:'photo', ex:1, tag:'사진이 들어간 강의', chip:'제공 사진 · 컷마다',
@@ -2656,7 +2657,8 @@ function clsVis(x){
       '<p class="lf-sub lf-subs">' + x.subs.map(function(t, i){ return '<i style="animation-delay:' + (i * 3) + 's">' + esc(t) + '</i>'; }).join('') + '</p></div>';
   }
   else m = '<div class="lf-media lf-v"><div class="lf-m lf-tall">' + clsVid('beauty-swatch') + '</div><div class="lf-m lf-tall">' + clsVid('beauty-close') + '</div></div>';
-  return '<div class="lf" aria-hidden="true"><div class="lf-top"><span>' + esc(x.cls) + '</span><span>' + esc(x.sec) + '</span></div><p class="lf-ttl">' + esc(x.ttl) + '</p>' + m + '<p class="lf-sub">' + esc(x.sub) + '</p></div>';
+  var sub = x.subs2 ? '<p class="lf-sub lf-subs lf-subs2">' + x.subs2.map(function(t, i){ return '<i style="animation-delay:' + (i * 4) + 's">' + esc(t) + '</i>'; }).join('') + '</p>' : '<p class="lf-sub">' + esc(x.sub) + '</p>';
+  return '<div class="lf" aria-hidden="true"><div class="lf-top"><span>' + esc(x.cls) + '</span><span>' + esc(x.sec) + '</span></div><p class="lf-ttl">' + esc(x.ttl) + '</p>' + m + sub + '</div>';
 }
 function clsGenre(x){
   return '<div class="cls-case cls-case-s"><div class="cls-hero cls-hero-s">' +

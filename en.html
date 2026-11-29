@@ -1439,6 +1439,7 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
 .cls-hero.cls-hero-s{display:block;min-height:0!important;padding:20px 22px 22px}.cg-row{display:flex;justify-content:space-between;align-items:center;gap:10px}.cg-chip{font-size:12.5px;font-weight:700;color:#C3C9CF}.cls-hero-s .lf{margin-top:14px}.cls-case-s{padding:16px;gap:24px}.cls-case-s h3{margin:4px 0 12px}.cls-case-s .cls-got li{padding:11px 14px}
 .cls-cases:has(.cls-case-s){display:grid;grid-template-columns:1fr 1fr;gap:18px}.cls-case.cls-case-s{grid-template-columns:1fr;align-items:start;gap:14px;padding:14px}.cls-case-s h3{font-size:17px;margin:2px 0 10px}.cls-case-s .cls-topic{margin:0}.cls-case-s .cls-got{gap:8px}.cls-case-s .cls-got li{padding:9px 12px}.cls-case-s .cls-got b{font-size:14px}.cls-case-s .cls-got span{font-size:12.5px}.cls-case-s>div:last-child{padding:0 6px 6px}@media (max-width:900px){.cls-cases:has(.cls-case-s){grid-template-columns:1fr}}
 .lf-badge{position:absolute;left:1.2cqw;top:1.2cqw;font-size:1.9cqw;font-weight:700;background:rgba(38,49,61,.85);color:#fff;padding:.4cqw 1.4cqw;border-radius:999px}.lf-slides img{opacity:0;animation:lfSlide 12s infinite}.lf-slides img:first-child{opacity:1}.lf-cut{display:grid}.lf-cut i,.lf-subs i{grid-area:1/1;font-style:normal;opacity:0;animation:lfSlide 12s infinite}.lf-subs{display:grid}.lf-subs i{display:block}@keyframes lfSlide{0%{opacity:0}3%,25%{opacity:1}28%,100%{opacity:0}}@media (prefers-reduced-motion:reduce){.lf-slides img,.lf-cut i,.lf-subs i{animation:none}.lf-slides img:not(:first-child),.lf-cut i:not(:first-child),.lf-subs i:not(:first-child){opacity:0}.lf-slides img:first-child,.lf-cut i:first-child,.lf-subs i:first-child{opacity:1}}
+.lf-subs2 i{animation:lfHalf 8s infinite}@keyframes lfHalf{0%{opacity:0}3%,47%{opacity:1}50%,100%{opacity:0}}@media (prefers-reduced-motion:reduce){.lf-subs2 i{animation:none}}
 </style>
 <style>/* 영어판: 영어 문장이 한글보다 길어 한 줄 원칙(R6)·기호 정렬(R13)을 지키도록 글자를 조금 줄임 */
 html[lang="en"] .ol,html[lang="en"] .pf{font-size:.86em;letter-spacing:-.01em}
@@ -2634,7 +2635,7 @@ var CLS_GENRES = [
    topic:'Real sample · Bayu’s Everyday Tea Class', h:'Made with slides and voice, like the samples above',
    got:[['Course video','Your voice + slides'],['A kit for every lesson','Files you can use right away'],['Sales page','Built from the lesson screens'],['Animated cover images','For listings and sharing']]},
   {k:'video', ex:1, tag:'Course with video', chip:'Your video · edited to fit',
-   cls:'Tea Table Class · Lesson 4', sec:'02 · Pouring', ttl:'Hands that pour tea', sub:'We cut just the scenes we need from the video you sent.',
+   cls:'Tea Table Class · Lesson 4', sec:'02 · Pouring', ttl:'Hands that pour tea', subs2:['Hold the teapot low, close to the cup.','Keep the stream thin and pour to the last drop.'],
    topic:'Your video', h:'We trim the video you send to fit the lesson',
    got:[['Course video','Only the scenes you need'],['Video polish','Brightness, speed and subtitles'],['Fit to the lesson flow','Placed between explanations'],['Sales page','As a video preview']]},
   {k:'photo', ex:1, tag:'Course with photos', chip:'Your photos · cut by cut',
@@ -2664,7 +2665,8 @@ function clsVis(x){
       '<p class="lf-sub lf-subs">' + x.subs.map(function(t, i){ return '<i style="animation-delay:' + (i * 3) + 's">' + esc(t) + '</i>'; }).join('') + '</p></div>';
   }
   else m = '<div class="lf-media lf-v"><div class="lf-m lf-tall">' + clsVid('beauty-swatch') + '</div><div class="lf-m lf-tall">' + clsVid('beauty-close') + '</div></div>';
-  return '<div class="lf" aria-hidden="true"><div class="lf-top"><span>' + esc(x.cls) + '</span><span>' + esc(x.sec) + '</span></div><p class="lf-ttl">' + esc(x.ttl) + '</p>' + m + '<p class="lf-sub">' + esc(x.sub) + '</p></div>';
+  var sub = x.subs2 ? '<p class="lf-sub lf-subs lf-subs2">' + x.subs2.map(function(t, i){ return '<i style="animation-delay:' + (i * 4) + 's">' + esc(t) + '</i>'; }).join('') + '</p>' : '<p class="lf-sub">' + esc(x.sub) + '</p>';
+  return '<div class="lf" aria-hidden="true"><div class="lf-top"><span>' + esc(x.cls) + '</span><span>' + esc(x.sec) + '</span></div><p class="lf-ttl">' + esc(x.ttl) + '</p>' + m + sub + '</div>';
 }
 function clsGenre(x){
   return '<div class="cls-case cls-case-s"><div class="cls-hero cls-hero-s">' +
