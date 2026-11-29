@@ -1779,7 +1779,7 @@ function findPick(ans){
 function vFind(){
   return '<section class="section tight find-wrap"><div class="wrap" style="max-width:820px">' +
     '<p class="eyebrow">2-minute finder</p><h1 class="h1 one" style="font-size:clamp(28px,4vw,46px)">Find the right workshop for your team</h1>' +
-    '<p class="lead" style="margin:14px 0 30px">Answer five questions and we'll pick the right workshop. It takes two minutes.</p>' +
+    '<p class="lead" style="margin:14px 0 30px">Answer five questions and we’ll pick the right workshop. It takes two minutes.</p>' +
     '<div class="find" id="find" aria-live="polite"></div>' +
   '</div></section>';
 }
@@ -1812,7 +1812,7 @@ function findResult(box){
     (notes.length ? '<ul class="fd-notes">' + notes.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
     '<details class="fd-mine"><summary>See my answers</summary><ul>' + chips + '</ul></details>' +
     '<div class="btns" style="margin-top:26px"><a class="btn btn-lime" href="#contact?type=' + top.id + '&from=find">Get a quote for this</a><button type="button" class="btn btn-line" data-freset>Start over</button></div>' +
-    '<p class="muted" style="margin-top:12px;font-size:14px">We'll carry your answers into the quote form. The final price comes in a quote once we agree on headcount and format.</p>';
+    '<p class="muted" style="margin-top:12px;font-size:14px">We’ll carry your answers into the quote form. The final price comes in a quote once we agree on headcount and format.</p>';
 }
 function bindFind(){
   FIND = {i:0, ans:{}}; findDraw();
@@ -1831,7 +1831,7 @@ function bindFind(){
 function findStrip(){
   return '<section class="section tight"><div class="wrap"><a class="fstrip" href="#find">' +
     '<span class="fs-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>' +
-    '<span class="fs-t"><b>Not sure which workshop fits?</b><small>Answer five questions and we'll pick one</small></span>' +
+    '<span class="fs-t"><b>Not sure which workshop fits?</b><small>Answer five questions and we’ll pick one</small></span>' +
     '<span class="btn btn-lime btn-sm fs-b">Find it in 2 minutes</span></a></div></section>';
 }
 /* ===== 도입은 이렇게: 문의부터 당일 뒤까지 (지킬 수 있는 약속만 적음. 회신 기한은 LEAD_CONFIG.reply에 넣으면 표시) ===== */
@@ -1839,14 +1839,14 @@ var BUY = [['01','Contact','Use the 2-minute finder or the form to share your co
 function buySteps(){
   var rp = (typeof LEAD_CONFIG !== 'undefined' && LEAD_CONFIG.reply) ? LEAD_CONFIG.reply : '';
   return '<section class="section"><div class="wrap">' +
-    '<div class="sec-head"><div><p class="eyebrow">How it works</p><h2 class="h2 one">How it works</h2></div><p class="lead">From inquiry to the day after, there's little for the organizer to do.</p></div>' +
+    '<div class="sec-head"><div><p class="eyebrow">How it works</p><h2 class="h2 one">How it works</h2></div><p class="lead">From inquiry to the day after, there’s little for the organizer to do.</p></div>' +
     '<ol class="buy">' + BUY.map(function(s, i){ return '<li><span class="by-no">' + s[0] + '</span><b>' + esc(s[1]) + '</b><p>' + esc(i === 0 && rp ? s[2] + ' ' + rp : s[2]) + '</p><span class="by-tag">' + esc(s[3]) + '</span></li>'; }).join('') + '</ol>' +
     '<div class="btns" style="margin-top:28px"><a class="btn btn-lime" href="#find">Find it in 2 minutes</a><a class="btn btn-line" href="#contact">Workshop inquiry</a></div>' +
   '</div></section>';
 }
 /* ===== 시즌: 연말·연초 찻자리 (#season). 11~2월엔 홈 맨 위에 띠 배너 ===== */
 var SEASON = [
-  {en:'Year-end', h:'Closing the year', lead:'Hand one piece of the year's work to an agent and close out the year.', items:[['outdoor','When your year-end team workshop should leave real results'],['salon','As a year-end evening for clients and partners'],['evening','When leaders want to close the year over tea']]},
+  {en:'Year-end', h:'Closing the year', lead:'Hand one piece of the year’s work to an agent and close out the year.', items:[['outdoor','When your year-end team workshop should leave real results'],['salon','As a year-end evening for clients and partners'],['evening','When leaders want to close the year over tea']]},
   {en:'New year', h:'Opening the new year', lead:'Decide what to hand off this year and start using it in the first month.', items:[['office','To kick off the year with one task your team will change'],['club','To start a four-month season together in the new year'],['private','Before an executive offsite or strategy meeting']]}
 ];
 function seasonOn(){ var m = new Date().getMonth(); return m >= 10 || m <= 1; }
@@ -1857,7 +1857,7 @@ function seasonBar(){
 function vSeason(){
   return '<section class="hero lite">' +
     '<div class="hero-copy"><p class="eyebrow">Season · Year-end · New year</p><h1 class="h1 one" style="font-size:clamp(30px,3.2vw,46px)">Tea to close the year and open the next</h1>' +
-    '<p class="lead ol">Hand one piece of the year's work to an agent, and close it out over a cup of tea.</p>' +
+    '<p class="lead ol">Hand one piece of the year’s work to an agent, and close it out over a cup of tea.</p>' +
     '<div class="btns"><a class="btn btn-lime" href="#contact?from=season">Get a seasonal quote</a><a class="btn btn-line" href="#find">Find it in 2 minutes</a></div></div>' +
     ph('teaPour', 1600, '', true) +
   '</section>' +
@@ -2129,6 +2129,7 @@ function wBar(w){
 }
 function cBar(c){
   var it = sale(c.opts[0]);
+  if(!it && PRICE_HIDDEN) return '<div class="buybar" role="region" aria-label="Book"><div class="bb-p"><b>Ask for pricing</b><small>Individual & team quotes</small></div><a class="btn btn-lime" href="#learn?t=course&c=' + c.id + '">Ask for pricing</a></div>';
   if(!it) return '<div class="buybar" role="region" aria-label="Book"><div class="bb-p"><b>Opening soon</b><small>Get notified</small></div><button type="button" class="btn btn-lime" data-notify>Get launch updates</button></div>';
   return '<div class="buybar" role="region" aria-label="Book"><div class="bb-p"><b>' + esc(priceTxt(it)) + (it.list > it.price ? ' <s>' + won(it.list) + '</s>' : '') + '</b><small>Pre-order price · VAT incl.</small></div><a class="btn btn-lime" href="' + buyHref(c.opts[0]) + '">' + (it.free ? 'Start for free' : 'Pay now') + '</a></div>';
 }
@@ -2571,7 +2572,7 @@ function oCard(c){
         '<li>' + WIC2.play + esc(c.kind.split(' + ')[0]) + '</li>' +
         (kit ? '<li>' + WIC2.kit + esc(kit) + '</li>' : '') +
       '</ul>' +
-      '<div class="wc-foot"><div class="wc-price">' + (it ? '<b>' + (it.list > it.price ? '<s>' + won(it.list) + '</s>' : '') + esc(priceTxt(it)) + '</b><small>Pre-order price · VAT incl.</small>' : '<b>Opening soon</b><small>Get notified</small>') + '</div>' +
+      '<div class="wc-foot"><div class="wc-price">' + (it ? '<b>' + (it.list > it.price ? '<s>' + won(it.list) + '</s>' : '') + esc(priceTxt(it)) + '</b><small>Pre-order price · VAT incl.</small>' : (PRICE_HIDDEN ? '<b>Ask for pricing</b><small>Individual & team quotes</small>' : '<b>Opening soon</b><small>Get notified</small>')) + '</div>' +
         '<div class="wc-team wc-team1"><img src="' + T[c.who].img + '" alt="" loading="lazy"><span>' + esc(T[c.who].nm) + '</span></div>' +
       '</div>' +
     '</div></a>';
@@ -2592,6 +2593,7 @@ function cLessons(c){ return c.parts.reduce(function(n, p){ return n + p.ls.leng
 function cOpt(id){ var it = sale(id); if(!it) return ''; return '<label class="cb-opt"><input type="radio" name="cbopt" value="' + id + '"' + (id === sale(id) && false ? '' : '') + '><span class="cb-l">' + esc((BASE && it.label_en) || it.label || it.name) + '</span><span class="cb-p">' + (it.list ? '<s>' + won(it.list) + '</s>' : '') + '<b>' + priceTxt(it) + '</b></span></label>'; }
 function cBuy(c){
   var main = sale(c.opts[0]);
+  if(!main && PRICE_HIDDEN) return '<div class="cbuy"><p class="eyebrow">Price</p><div class="cb-big">Ask for pricing</div><p class="muted" style="margin:0;font-size:14px">Ask us and we’ll send a quote for individual or team enrollment.</p><a class="btn btn-lime" href="#learn?t=course&c=' + c.id + '">Ask for pricing</a><a class="btn btn-line btn-sm" href="#learn?t=group">Team enrollment quote</a></div>';
   if(!main) return '<div class="cbuy"><p class="eyebrow">Open soon</p><div class="cb-big">Sign up for launch updates</div><p class="muted" style="margin:0;font-size:14px">We’ll tell you first once the price and launch date are set.</p><button type="button" class="btn btn-lime" data-notify>Get launch updates</button></div>';
   var off = main.list ? Math.round((1 - main.price / main.list) * 100) : 0;
   return '<div class="cbuy"><span class="badge" style="align-self:flex-start">Pre-order · early bird' + (off ? ' ' + off + '%' : '') + '</span>' +
@@ -2611,7 +2613,7 @@ function vCourse(c){
       '<p class="lead">' + esc(c.hook) + '</p>' +
       '<ul class="ch-meta"><li>' + esc(c.level) + '</li><li>' + n + ' lessons · about 10 min each</li><li>+ ' + esc(c.kind.split(' + ')[1] || c.kind) + '</li><li>' + t.nm + '</li></ul>' +
       '<div class="chips ch-tags">' + c.tags.map(function(x){ return '<span class="tag">#' + esc(x) + '</span>'; }).join('') + '</div>' +
-      '<div class="btns ch-cta">' + (main ? '<a class="btn btn-lime" id="heroBuy" href="' + buyHref(c.opts[0]) + '">' + (main.free ? 'Start for free' : 'Pre-order · ' + priceTxt(main)) + '</a>' : '<button type="button" class="btn btn-lime" id="heroBuy" data-notify>Get launch updates</button>') + '<a class="btn btn-line" href="#learn?t=course&c=' + c.id + '">Course inquiry</a></div>' +
+      '<div class="btns ch-cta">' + (main ? '<a class="btn btn-lime" id="heroBuy" href="' + buyHref(c.opts[0]) + '">' + (main.free ? 'Start for free' : 'Pre-order · ' + priceTxt(main)) + '</a>' : (PRICE_HIDDEN ? '<a class="btn btn-lime" id="heroBuy" href="#learn?t=course&c=' + c.id + '">Ask for pricing</a>' : '<button type="button" class="btn btn-lime" id="heroBuy" data-notify>Get launch updates</button>')) + (PRICE_HIDDEN ? '<a class="btn btn-line" href="#learn?t=group">Team enrollment quote</a>' : '<a class="btn btn-line" href="#learn?t=course&c=' + c.id + '">Course inquiry</a>') + '</div>' +
     '</div>' + ph(c.photo, 1300, 'ch-ph', true) +
   '</div></section>' +
   '<div class="wrap cd"><div class="cd-main">' +
@@ -2645,8 +2647,8 @@ function bindCourse(c){
   var all = $('[data-cuall]');
   if(all) all.addEventListener('click', function(){ var ds = $$('details.cu'), open = !ds.every(function(d){ return d.open; }); ds.forEach(function(d){ d.open = open; }); all.textContent = open ? 'Collapse all' : 'Expand all'; });
   $('#stickyTitle').textContent = c.title;
-  $('#stickyBtn').textContent = sale(c.opts[0]) ? (sale(c.opts[0]).free ? 'Start for free' : 'Pre-order') : 'Get launch updates';
-  $('#stickyBtn').onclick = function(){ if(sale(c.opts[0])) location.href = buyHref(c.opts[0]); else notifyDialog(c); };
+  $('#stickyBtn').textContent = sale(c.opts[0]) ? (sale(c.opts[0]).free ? 'Start for free' : 'Pre-order') : (PRICE_HIDDEN ? 'Ask for pricing' : 'Get launch updates');
+  $('#stickyBtn').onclick = function(){ if(sale(c.opts[0])) location.href = buyHref(c.opts[0]); else if(PRICE_HIDDEN) nav(routeUrl('learn?t=course&c=' + c.id)); else notifyDialog(c); };
   var heroBtn = $('#heroBuy');
   if('IntersectionObserver' in window && heroBtn){
     stickyObs = new IntersectionObserver(function(es){ var show = !es[0].isIntersecting && innerWidth <= 1000; $('#stickyCta').classList.toggle('show', show); $('#stickyCta').setAttribute('aria-hidden', String(!show)); });
@@ -2709,7 +2711,9 @@ function bindTeam(){
 var OPERATOR = { name:'', ceo:'', regNo:'', mailOrder:'', address:'', email:'help@chaandai.com', phone:'', cpo:'Junhyuck Lee', cpoDept:'', host:'Vercel Inc.' }; /* host = 호스팅 서비스 제공자 (전자상거래법 사이버몰 표시) */
 /* ===== 판매 상품 (shop/catalog.json — 가격이 0보다 큰 상품만 결제 경로가 열림) ===== */
 var SHOP = {};
-function sale(id){ var it = SHOP && SHOP[id]; return it && !it.quoteOnly && (it.price > 0 || it.free) ? it : null; }
+/* PRICE_HIDDEN: true면 사이트 어디에도 가격을 보이지 않고 모두 견적·가격 문의로 받음 (결제 화면 직접 링크도 막음) */
+var PRICE_HIDDEN = true;
+function sale(id){ if(PRICE_HIDDEN) return null; var it = SHOP && SHOP[id]; return it && !it.quoteOnly && (it.price > 0 || it.free) ? it : null; }
 /* 고액(100만 원 이상) 상품: 기업은 견적서·세금계산서로 결재하는 경우가 많아 'Get a quote'를 앞에, 카드 결제는 뒤에 */
 function bigTicket(it){ return !!(it && !it.free && it.price >= 1000000); }
 /* 무료 강의(catalog free:true): 가격 대신 'Free', 결제 대신 바로 수강 등록 */
@@ -2856,7 +2860,7 @@ function nById(id){ for(var i = 0; i < ARTICLES.length; i++) if(ARTICLES[i].id =
 function newsBox(){
   return '<section class="section tight"><div class="wrap" style="max-width:880px"><div class="nbox">' +
     '<div class="nb-t"><p class="eyebrow">Newsletter</p><h2 class="h2" style="font-size:clamp(22px,2.6vw,30px);margin:0">One Cup Letter</h2>' +
-    '<p class="nb-l">Once a week, readable in the three minutes a cup of tea takes: one story on AI and work, CHA&amp;I news and reviews, and this week's tea.</p></div>' +
+    '<p class="nb-l">Once a week, readable in the three minutes a cup of tea takes: one story on AI and work, CHA&amp;I news and reviews, and this week’s tea.</p></div>' +
     '<form class="nb-f" data-form="news" novalidate>' +
       '<label class="field">Email<input name="email" type="email" required autocomplete="email" placeholder="name@company.com"><span class="err">Please check your email</span></label>' +
       '<label class="field">Name (optional)<input name="name" autocomplete="name"></label>' +
@@ -2874,8 +2878,8 @@ document.addEventListener('submit', function(e){
   var btn = f.querySelector('button[type=submit]'); btn.disabled = true;
   sendLead({_ev:'news_sub', kind:'뉴스레터 구독', name:f.elements.name.value.trim(), email:em.value.trim(), msg:'Agreed to receive the One Cup Letter'}).then(function(sent){
     btn.disabled = false;
-    if(sent){ f.innerHTML = '<p class="nb-done"><b>You're subscribed.</b> Starting with the next One Cup Letter, we'll send it to ' + esc(em.value.trim()) + '.</p>'; return; }
-    openDialog('<h2>Subscribing isn't working right now</h2><p style="margin:0">' + mailTarget() + ' with “Subscribe to One Cup Letter” and we'll add you.</p><button type="button" class="btn btn-line" data-close>Close</button>');
+    if(sent){ f.innerHTML = '<p class="nb-done"><b>You’re subscribed.</b> Starting with the next One Cup Letter, we’ll send it to ' + esc(em.value.trim()) + '.</p>'; return; }
+    openDialog('<h2>Subscribing isn’t working right now</h2><p style="margin:0">' + mailTarget() + ' with “Subscribe to One Cup Letter” and we’ll add you.</p><button type="button" class="btn btn-line" data-close>Close</button>');
   });
 }, true);
 function vNotes(){
@@ -3517,7 +3521,7 @@ function vContact(q){
   '<section class="section tight"><div class="wrap" style="max-width:880px">' +
     '<p class="eyebrow">Contact</p><h1 class="h1" style="font-size:clamp(32px,4.6vw,52px)">Workshop inquiry</h1>' +
     '<p class="lead" style="margin:16px 0 12px">Share only what you know. We’ll contact you as soon as we review it, and once confirmed, we’ll send a separate pre-check form three days before the session.</p>' +
-    '<p style="margin:0 0 32px;display:flex;flex-wrap:wrap;gap:0 18px"><a class="lnk" href="#proposal">Just want the proposal first? → Get the brochure</a><a class="lnk" href="#find">Not sure which workshop fits? → 2-minute finder</a></p>' + (fd ? '<p class="fd-from">We've copied your 2-minute finder answers into the message below. Feel free to edit.</p>' : '') + (sz ? '<p class="fd-from">This is a year-end/new-year inquiry. Just tell us your preferred timing and we'll suggest a format.</p>' : '') +
+    '<p style="margin:0 0 32px;display:flex;flex-wrap:wrap;gap:0 18px"><a class="lnk" href="#proposal">Just want the proposal first? → Get the brochure</a><a class="lnk" href="#find">Not sure which workshop fits? → 2-minute finder</a></p>' + (fd ? '<p class="fd-from">We’ve copied your 2-minute finder answers into the message below. Feel free to edit.</p>' : '') + (sz ? '<p class="fd-from">This is a year-end/new-year inquiry. Just tell us your preferred timing and we’ll suggest a format.</p>' : '') +
     '<form class="form" data-form="contact" novalidate>' +
       '<label class="field">Company *<input name="company" required autocomplete="organization"' + v('company') + '><span class="err">Please enter your company name</span></label>' +
       '<label class="field">Contact name *<input name="name" required autocomplete="name"' + v('name') + '><span class="err">Please enter your name</span></label>' +
