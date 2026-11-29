@@ -2999,7 +2999,7 @@ function consentBox(){
     '<label class="check"><input type="checkbox" name="c_age" required><span>(필수) 만 14세 이상이에요</span></label>' +
     '<label class="check"><input type="checkbox" name="c_terms" required><span>(필수) <a href="#terms" target="_blank" rel="noopener">이용약관</a>에 동의해요</span></label>' +
     '<label class="check"><input type="checkbox" name="c_priv" required><span>(필수) <a href="#privacy" target="_blank" rel="noopener">개인정보 수집·이용</a>에 동의해요</span></label>' +
-    '<label class="check"><input type="checkbox" name="c_mk"><span>(선택) 새 강의·할인 소식을 메일로 받을게요</span></label>' +
+    '<label class="check"><input type="checkbox" name="c_mk"><span>(선택) 한 잔 레터(주 1회)와 새 강의·할인 소식을 메일로 받을게요</span></label>' +
     '<span class="err">필수 항목에 동의해 주세요</span></fieldset>';
 }
 function bindConsent(f){
@@ -3190,7 +3190,7 @@ function myDash(c, u){
       '<li><span class="muted">이름</span><b>' + esc(name) + '</b></li>' +
       '<li><span class="muted">이메일</span><b class="ol">' + esc(p.email || u.email) + '</b></li>' +
       '<li><span class="muted">로그인 방식</span><b>' + (LOGIN_BY[p.login_method] || '이메일') + '</b></li>' +
-      '<li><span class="muted">새 강의·할인 소식 메일</span><label class="sw"><input type="checkbox" data-mk' + (p.marketing_ok ? ' checked' : '') + '><i aria-hidden="true"></i><span class="sr">소식 받기</span></label></li>' +
+      '<li><span class="muted">한 잔 레터·새 강의 소식 메일</span><label class="sw"><input type="checkbox" data-mk' + (p.marketing_ok ? ' checked' : '') + '><i aria-hidden="true"></i><span class="sr">소식 받기</span></label></li>' +
       (p.login_method === 'email' || !p.login_method ? '<li><span class="muted">비밀번호</span><button type="button" class="btn btn-line btn-sm" data-pw>바꾸기</button></li>' : '') +
       '<li><span class="muted">재생 기기 ' + dv.length + '/4</span><button type="button" class="btn btn-line btn-sm" data-dev>관리</button></li>' + '<li><span class="muted">기업·단체로 이용하기</span><a class="btn btn-line btn-sm" href="#learn?t=group">단체 수강 문의</a></li>' + '</ul><p class="my-leave"><button type="button" class="lnk" data-leave>회원 탈퇴</button></p>';
     myBox(
