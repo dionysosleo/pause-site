@@ -21,7 +21,7 @@
 "i": "img/field/tea-lounge.jpg"
 },
 "/w-private": {
-"t": "CHA&I 퍼스트클래스 — 차이는 첫 잔에서",
+"t": "CHA&I 퍼스트클래스 — 리더의 첫 잔, 조직의 첫 AI",
 "d": "대표·임원진만 모이는 닫힌 찻자리. 남이 하는 시연을 보는 대신 내 업무로 내 에이전트를 직접 만들고, 차 네 잔을 마시는 동안 우리 회사의 AI 원칙을 함께 정해요. 누가 왔고 무슨 이야기를 나눴는지는 밖으로 나가지 않아요",
 "i": "img/field/tea-table.jpg"
 },
@@ -68,7 +68,7 @@
 "i": "/img/field/tea-lounge.jpg"
 },
 "/w-private": {
-"t": "CHA&I First Class — The Difference Starts with the First Cup",
+"t": "CHA&I First Class — The Leader’s First Cup, the Company’s First AI",
 "d": "A closed tea table for CEOs and executives only. Instead of watching someone else’s demo, each leader builds their own agent from their own work, and ",
 "i": "/img/field/tea-table.jpg"
 },
