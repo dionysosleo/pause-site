@@ -1442,15 +1442,17 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
 .lf-subs2 i{animation:lfHalf 8s infinite}@keyframes lfHalf{0%{opacity:0}3%,47%{opacity:1}50%,100%{opacity:0}}@media (prefers-reduced-motion:reduce){.lf-subs2 i{animation:none}}
 
 /* CHA&I 클래스 제작 흐름 (신청 → 완료) */
-.cfm{display:block;margin-top:26px;max-width:600px;text-decoration:none;color:inherit}
+.cfm{display:block;margin-top:clamp(24px,3vw,32px);text-decoration:none;color:inherit;background:#fff;border:1px solid rgba(38,49,61,.1);border-radius:20px;padding:clamp(18px,2.4vw,28px) clamp(12px,2vw,24px);transition:border-color .3s,box-shadow .3s}
+.cfm:hover{border-color:#667866;box-shadow:0 14px 30px rgba(30,42,54,.07)}
 .cfm ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.cfm li{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
-.cfm li::before{content:'';position:absolute;top:13px;left:50%;width:100%;height:2px;background:#D5DCD5}
+.cfm li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0 4px}
+.cfm li::before{content:'';position:absolute;top:17px;left:50%;width:100%;height:2px;background:#D5DCD5}
 .cfm li:last-child::before{display:none}
-.cfm i{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid #667866;color:#667866;font-style:normal;font-family:'Pretendard','Noto Sans KR',sans-serif;font-variant-numeric:lining-nums;font-size:13px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center}
-.cfm li:first-child i,.cfm li.ck i{background:#667866;color:#fff}
-.cfm span{font-size:13.5px;font-weight:700;white-space:nowrap;color:#26313D}
-.cfm:hover span{color:#667866}
+.cfm i{position:relative;z-index:1;width:36px;height:36px;margin-bottom:4px;border-radius:50%;background:#fff;border:2px solid #667866;color:#667866;font-style:normal;font-family:'Pretendard','Noto Sans KR',sans-serif;font-variant-numeric:lining-nums;font-size:15px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center}
+.cfm li.ck i{background:#667866;color:#fff;box-shadow:0 0 0 5px #E6EAE3}
+.cfm span{font-size:15.5px;font-weight:700;color:#26313D;letter-spacing:-.02em}
+.cfm small{font-size:12.5px;color:#8A9098}
+.cfm li.ck small{color:#667866;font-weight:700}
 .cls-cta{margin-top:28px}.cls-cta .btns{margin-top:0}
 .cls-cta.c{text-align:center}.cls-cta.c .btns{justify-content:center}
 .cls-cta-n{margin:12px 0 0;font-size:13.5px;color:#646C74}
@@ -1477,7 +1479,7 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
   .cfl-b{margin-top:0;align-items:flex-start;padding:14px 16px}
   .cfl-b b{flex-direction:row;align-items:center;gap:8px}
 }
-@media (max-width:520px){.cfm span{font-size:12px}.cfm i{width:26px;height:26px;font-size:12px}.cfm li::before{top:12px}}
+@media (max-width:620px){.cfm{padding:16px 6px}.cfm span{font-size:12.5px;line-height:1.35}.cfm small{display:none}.cfm i{width:30px;height:30px;font-size:13px}.cfm li::before{top:14px}.cfm li.ck i{box-shadow:0 0 0 4px #E6EAE3}}
 
 /* 상단 메뉴 메가 드롭다운 (마우스를 올리면 아래로 펼쳐짐, 900px 초과에서만) */
 .mega{position:absolute;left:0;right:0;top:100%;background:#fff;box-shadow:0 24px 40px -24px rgba(30,42,54,.18);border-top:1px solid rgba(38,49,61,.06);overflow:hidden;max-height:0;opacity:0;visibility:hidden;pointer-events:none;transition:max-height .38s cubic-bezier(.2,.7,.2,1),opacity .25s ease,visibility 0s linear .38s}
@@ -1544,6 +1546,23 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
 .artc-next{margin-top:22px;padding:clamp(22px,3vw,32px);border-radius:20px;background:#F4F6F2}
 .artc-next h2{margin:6px 0 16px!important;font-size:clamp(20px,2.2vw,24px)!important}.artc-next .btns{margin-top:0}
 @media (max-width:900px){.nfeat{grid-template-columns:minmax(0,1fr)}.nf-ph{min-height:0;aspect-ratio:16/9}.ngrid,.nres{grid-template-columns:minmax(0,1fr)}}
+
+/* 후기 남기기 · 참가자 사진 */
+.rv-who{margin:0 0 18px;padding:14px 16px;border-radius:14px;background:#F4F6F2;font-size:14.5px}.rv-who p{margin:0}.rv-who p+p{margin-top:4px}.rv-who a{color:#546C5D;font-weight:700}
+.rv-photo>span{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+.rv-drop{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 16px;border:1.5px dashed #C9D2C8;border-radius:14px;background:#fff;cursor:pointer;text-align:center}
+.rv-drop:hover{border-color:#667866}.rv-drop input{position:absolute;width:1px;height:1px;opacity:0}.rv-drop-t{font-weight:700;color:#546C5D}.rv-drop small{color:#8A9098;font-size:12.5px}
+.rv-prev{display:flex;align-items:center;gap:12px}.rv-prev img{width:120px;height:90px;object-fit:cover;border-radius:10px}
+.rv-cta{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 18px;border:1px solid rgba(38,49,61,.1);border-radius:16px;background:#fff}
+.rv-cta p{margin:0;display:flex;flex-direction:column;gap:3px}.rv-cta b{font-size:15.5px}.rv-cta span{font-size:14px;color:#646C74}
+.rv img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.fg-guest{margin-top:12px}.fg-guest .fg-h{grid-column:1/-1;margin:0;font-size:13.5px;font-weight:700;color:#667866}.fg-guest img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.gst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gst figure{margin:0;background:#fff;border:1px solid rgba(38,49,61,.08);border-radius:18px;overflow:hidden}
+.gst img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.gst figcaption{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.gst b{font-size:15px;line-height:1.55;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.gst span{font-size:13px;color:#8A9098}
+.my-ok{background:#E6EAE3;color:#546C5D}
+@media (max-width:900px){.gst{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:520px){.gst{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -2052,7 +2071,7 @@ function vDay(){
       '<article class="dcard dnext" data-t="' + esc(NEXT_DAY.tag) + '"><div class="dph dempty"><span>다음 기록</span></div><div class="dmeta"><span class="dtag">' + esc(NEXT_DAY.tag) + '</span></div><h3 class="ol">' + esc(NEXT_DAY.title) + '</h3><p class="ol">' + esc(NEXT_DAY.line) + '</p><p class="dwho ol">곧 올라와요</p></article>' +
     '</div>' +
     '<p class="dnone muted" hidden>아직 이 종류의 기록이 없어요. 곧 채워 갈게요.</p>' +
-    '</div></section>' + caseSection() + '<section class="section tight" style="padding-top:0"><div class="wrap">' +
+    '</div></section>' + '<section class="section tight" style="padding-top:0"><div class="wrap" id="dayGuest" hidden></div></section>' + caseSection() + '<section class="section tight" style="padding-top:0"><div class="wrap">' +
     '<div class="btns" style="justify-content:center;margin-top:30px"><a class="btn btn-lime" href="#contact">우리 회사에도 열기</a><a class="btn btn-line" href="#workshop">프로그램 보기</a></div>' +
   '</div></section>' +
   '<div class="lbox" hidden role="dialog" aria-modal="true" aria-label="현장 사진"><button type="button" class="lb-x" aria-label="닫기">×</button><button type="button" class="lb-p" aria-label="이전 사진">‹</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="lb-n" aria-label="다음 사진">›</button></div>';
@@ -2632,13 +2651,13 @@ function vWDetail(w){
       '<h2 data-toc="make">만들어 가는 것</h2><ul class="checks">' + w.make.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<h2 data-toc="flow">진행 순서</h2><ol class="tl">' + w.tl.map(function(r){ return '<li' + (r[3] ? ' class="tea"' : '') + '><span class="t">' + esc(r[0]) + '</span><b>' + esc(r[1]) + (r[3] ? ' ☕' : '') + '</b><span>' + esc(r[2]) + '</span></li>'; }).join('') + '</ol>' +
       (w.opt ? '<h2>더하기</h2><p>' + esc(w.opt) + '</p>' : '') +
-      '<h2 data-toc="photos">현장 사진 <span class="muted" style="font-size:14px;font-weight:500">· 이유진(Vayu) 강사 출강 현장</span></h2><div class="field-gal">' + (w.more || []).concat(w.photos.slice(1)).map(function(p){ return ph(p, 700); }).join('') + '</div>' +
+      '<h2 data-toc="photos">현장 사진 <span class="muted" style="font-size:14px;font-weight:500">· 이유진(Vayu) 강사 출강 현장</span></h2><div class="field-gal">' + (w.more || []).concat(w.photos.slice(1)).map(function(p){ return ph(p, 700); }).join('') + '</div><div class="field-gal fg-guest" id="wdGuestPh" hidden></div>' +
       '<h2>담당자님께 미리 받는 것 (' + (w.prep ? 'D-14' : 'D-3') + ')</h2><ul class="checks">' + (w.prep || ['사내 보안 규정과 외부 AI 서비스 접속 가능 여부','직무별로 매주 쓰는 업무 양식 1~2개 (실습 예제로 씁니다)','참가 인원과 직무 구성, 카페인·알레르기 제한']).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<h2 data-toc="after">끝나고 이어지는 것</h2><ul class="checks">' + (w.after ? w.after.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<li>24시간 안에 결과 리포트 (HR 1쪽)</li><li>48시간 안에 약속 카드와 연습 과제가 각자에게</li><li>사후 복습 VOD로 같은 예제를 다시</li><li>원하면 90일 후속으로 이어 가기</li></ul>') +
       '<h2 data-toc="hosts">함께하는 강사</h2><div class="wd-hosts">' + w.who.map(function(k){ var t = T[k]; return '<a class="wd-host" href="#t-' + k + '"><img src="' + t.img + '" alt="" loading="lazy"><span><b>' + esc(t.nm) + '</b><small>' + esc(t.role) + ' · ' + esc(t.line) + '</small><em>' + esc(t.jobS || t.job) + '</em></span></a>'; }).join('') + '</div>' +
       (w.quote ? '<p class="muted" style="margin-top:28px">CHA&amp;I 퍼스트클래스는 참가자와 후기를 공개하지 않아요.</p>' : '<h2 data-toc="reviews">참가자 후기</h2>' + (w.reviews && w.reviews.length ? '<div class="reviews">' + w.reviews.map(function(r, i){ var pic = [w.photos[0]].concat(w.more || []).at(i) || w.photos[0];
         return r ? '<figure class="rv">' + ph(r.photo || pic, 500) + '<blockquote>' + esc(r.text) + '</blockquote><figcaption>' + esc(r.who) + '</figcaption></figure>'
-                 : ''; }).join('') + '</div>' : '<div class="rv-none"><p>첫 공개 후기를 모으고 있어요.</p><p class="muted">출강 현장은 위의 현장 사진과 <a href="#day">현장 기록</a>에서 볼 수 있어요.</p></div>')) +
+                 : ''; }).join('') + '</div>' : '<div id="wdRv" data-item="' + esc(w.id) + '"><div class="rv-none"><p>첫 공개 후기를 모으고 있어요.</p><p class="muted">출강 현장은 위의 현장 사진과 <a href="#day">현장 기록</a>에서 볼 수 있어요.</p></div></div>') + '<div class="rv-cta"><p><b>이 워크샵에 함께하셨나요?</b><span>한두 문장이면 충분해요. 회원은 현장 사진도 함께 올릴 수 있어요.</span></p><a class="btn btn-line btn-sm" href="#review?w=' + esc(w.id) + '">후기 남기기</a></div>') +
     '</div>' +
     '<aside class="aside" aria-label="워크샵 요약">' +
       '<h2 class="h3">' + esc(w.title) + '</h2>' +
@@ -2795,7 +2814,7 @@ var CLS_FLOW = [
 var CLS_PHASE = [['하나씩 확정', 0, 3], ['1강 확인', 3, 4], ['전체 제작', 4, 5]];
 function clsFlowMini(){
   return '<a class="cfm" href="#cls-process" aria-label="강의 제작 순서 자세히 보기"><ol>' + CLS_FLOW.map(function(s, i){
-    return '<li' + (i === 3 ? ' class="ck"' : '') + '><i aria-hidden="true">' + (i + 1) + '</i><span>' + esc(s[3]) + '</span></li>';
+    return '<li' + (i === 3 ? ' class="ck"' : '') + '><i aria-hidden="true">' + (i + 1) + '</i><span>' + esc(s[3]) + '</span><small>' + (i === 3 ? '여기서 확정' : esc(s[2])) + '</small></li>';
   }).join('') + '</ol></a>';
 }
 function clsFlow(){
@@ -2853,7 +2872,7 @@ function vClass(){
   '</div></section>' +
   '<section class="section" style="text-align:center"><div class="wrap" style="max-width:720px">' +
     '<h2 class="h2 one">써 둔 내용, 이번엔 강의로.</h2>' +
-    '<p class="lead ol" style="margin-top:12px">대본 또는 전자책과 1분 목소리 샘플을 보내 주세요. 1강을 먼저 만들고, 전체 강의로 이어가요.</p>' +
+    '<p class="lead ol" style="margin-top:12px">대본 또는 전자책과 1분 목소리 샘플을 보내 주세요.<br>1강을 먼저 만들고, 전체 강의로 이어가요.</p>' +
     clsCta(true) +
   '</div></section>';
 }
@@ -3255,18 +3274,53 @@ function vReview(q){
       '<label class="field">표시할 이름<input name="name" maxlength="40" placeholder="예: 김OO, 또는 비워 두기"></label>' +
       '<label class="field">직무·부서<input name="role" maxlength="40" placeholder="예: HR 팀장"></label>' +
       '<label class="field full">회사·기관<input name="company" maxlength="60" placeholder="공개하지 않으려면 비워 두세요"></label>' +
+      '<div class="field full rv-photo" hidden><span>현장 사진 (선택)</span><label class="rv-drop"><input type="file" name="photo" accept="image/jpeg,image/png,image/webp"><span class="rv-drop-t">사진 한 장 고르기</span><small>찻자리·실습 화면 등. 운영진이 확인한 뒤에만 공개돼요</small></label><div class="rv-prev" hidden><img alt="고른 사진 미리보기"><button type="button" class="btn btn-line btn-sm" data-rv-x>빼기</button></div></div>' +
       '<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">' +
       '<label class="full check"><input type="checkbox" name="consent"><span>적어 준 후기와 이름·직무·회사를 CHA&amp;I 웹사이트와 소개 자료에 싣는 데 동의해요. (동의하지 않으면 운영진만 읽어요)</span></label>' +
       '<div class="full"><button class="btn btn-lime" type="submit">후기 보내기</button></div>' +
     '</form></div></section>';
 }
+/* 후기: 로그인했으면 회원 후기(사진 첨부·내 학습에서 상태 확인), 아니면 현장 QR용 익명 후기 */
+function rvShrink(file){
+  return new Promise(function(ok, no){
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function(){ var k = Math.min(1, 1600 / Math.max(img.width, img.height)), cv = document.createElement('canvas'); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url); cv.toBlob(function(b){ b ? ok(b) : no(); }, 'image/jpeg', 0.86); };
+    img.onerror = function(){ URL.revokeObjectURL(url); no(); }; img.src = url;
+  });
+}
 function bindReview(){
-  var f = $('form[data-form="review"]');
+  var f = $('form[data-form="review"]'); if(!f) return;
+  var who = null, blob = null;
+  var head = document.createElement('div'); head.className = 'rv-who'; f.parentNode.insertBefore(head, f);
+  sb().then(function(c){ return c.auth.getSession().then(function(r){ var s = r.data && r.data.session; if(!s || staffOut(s.user)) throw 0; who = {c:c, s:s};
+    return c.from('profiles').select('name').eq('id', s.user.id).maybeSingle().then(function(p){ return (p && p.data && p.data.name) || ''; }); }); }).then(function(nm){
+    head.innerHTML = '<p><b>' + esc(nm || who.s.user.email) + '</b> 계정으로 남겨요</p><p class="muted">사진도 함께 올릴 수 있고, 공개 여부는 <a href="#my">내 학습 › 내 후기</a>에서 볼 수 있어요.</p>';
+    if(nm && !f.elements.name.value) f.elements.name.placeholder = nm.charAt(0) + 'OO 처럼 적어도 돼요';
+    $('.rv-photo', f).hidden = false; pathify(head);
+  }).catch(function(){
+    var back = 'review' + (location.search || (location.hash.indexOf('?') > 0 ? '?' + location.hash.split('?')[1] : ''));
+    head.innerHTML = '<p class="muted">로그인하면 현장 사진도 함께 올리고, 공개 여부를 내 학습에서 볼 수 있어요. <a href="#login" data-rv-login>로그인하고 남기기</a></p>'; pathify(head);
+    var a = $('[data-rv-login]', head); if(a) a.addEventListener('click', function(){ try { sessionStorage.setItem('chai_after_login', back.replace(/^\/?/, '')); } catch(e){} });
+  });
+  var inp = f.elements.photo, prev = $('.rv-prev', f);
+  if(inp) inp.addEventListener('change', function(){ var fl = inp.files[0]; if(!fl) return;
+    if(fl.size > 15 * 1048576){ toast('15MB보다 작은 사진을 골라 주세요'); inp.value = ''; return; }
+    rvShrink(fl).then(function(b){ blob = b; $('img', prev).src = URL.createObjectURL(b); prev.hidden = false; $('.rv-drop', f).hidden = true; }, function(){ toast('이 사진은 쓸 수 없어요'); inp.value = ''; });
+  });
+  var x = $('[data-rv-x]', f); if(x) x.addEventListener('click', function(){ blob = null; inp.value = ''; prev.hidden = true; $('.rv-drop', f).hidden = false; });
+  var done = function(consent){ f.outerHTML = '<div class="rv-none" role="status"><p><b>고마워요. 후기를 잘 받았어요.</b></p><p class="muted">' + (consent ? '운영진이 읽고 사이트에 올릴게요.' : '운영진만 읽을게요.') + ' 오늘 만든 에이전트, 다음 주에도 꼭 써 보세요.</p>' + (who ? '<p><a class="btn btn-line btn-sm" href="#my">내 후기 보기</a></p>' : '') + '</div>'; pathify(app); if(who) MY_TAB = 'voices'; };
   bindForm(f, function(){
+    if(who){
+      var d0 = new FormData(f), sel0 = f.elements.program, api = function(body){ return fetch('/api/me', {method:'POST', headers:{'Content-Type':'application/json', Authorization:'Bearer ' + who.s.access_token}, body:JSON.stringify(body)}).then(function(r){ return r.json().catch(function(){ return {}; }); }); };
+      var up = blob ? api({action:'voice_photo', fileName:'photo.jpg'}).then(function(u){ if(!u.ok) throw 0; return fetch(u.url, {method:'PUT', headers:{'Content-Type':'image/jpeg', 'x-upsert':'false'}, body:blob}).then(function(r){ if(!r.ok) throw 0; return u.path; }); }) : Promise.resolve(null);
+      return up.then(function(path){ return api({action:'voice_submit', item:d0.get('program'), program:sel0.options[sel0.selectedIndex].text, quote:String(d0.get('quote') || '').trim(), name:d0.get('name') || '', role:d0.get('role') || '', company:d0.get('company') || '', consent:!!d0.get('consent'), photo:path}); })
+        .then(function(d){ if(d && d.ok) done(!!d0.get('consent')); else toast(d && d.code === 'TOO_MANY' ? '확인 중인 후기가 많아요. 운영진이 읽은 뒤에 더 남겨 주세요' : '보내지 못했어요. 잠시 뒤 다시 눌러 주세요'); }, function(){ toast('사진을 올리지 못했어요. 사진을 빼고 다시 눌러 주세요'); });
+    }
     var d = new FormData(f), sel = f.elements.program;
     var data = {review:true, item:d.get('program'), program:sel.options[sel.selectedIndex].text, quote:String(d.get('quote') || '').trim(), name:d.get('name') || '', role:d.get('role') || '', company:d.get('company') || '', consent:!!d.get('consent'), website:d.get('website') || ''};
     fetch('/api/lead', {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data)}).then(function(r){ return r.ok; }).catch(function(){ return false; }).then(function(ok){
-      if(ok){ f.outerHTML = '<div class="rv-none" role="status"><p><b>고마워요. 후기를 잘 받았어요.</b></p><p class="muted">' + (data.consent ? '운영진이 읽고 사이트에 올릴게요.' : '운영진만 읽을게요.') + ' 오늘 만든 에이전트, 다음 주에도 꼭 써 보세요.</p></div>'; }
+      if(ok) done(data.consent);
       else toast('보내지 못했어요. 잠시 뒤 다시 눌러 주세요');
     });
   });
@@ -3483,6 +3537,26 @@ function loadVoices(){
   fetch(AUTH.url + '/rest/v1/testimonials?select=quote,name,role,company,program,photo_url&order=sort,id&limit=9', {headers:{apikey:AUTH.key}}).then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; }).then(function(L){ VOICES = L; draw(L); });
 }
 window.addEventListener('routechange', loadVoices);
+/* 프로그램별 공개 후기·참가자 사진 (관리자가 공개한 것만) */
+function pubVoices(q){ return fetch(AUTH.url + '/rest/v1/testimonials?select=quote,name,role,company,program,item,photo_url&' + q, {headers:{apikey:AUTH.key}}).then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; }); }
+function rvWho(v){ return esc([v.name, v.role].filter(Boolean).join(' · ')) + (v.company ? ' · ' + esc(v.company) : ''); }
+function loadProgramVoices(){
+  var box = $('#wdRv'), gal = $('#wdGuestPh');
+  if(box) pubVoices('item=eq.' + encodeURIComponent(box.getAttribute('data-item')) + '&order=sort,id&limit=12').then(function(L){
+    if(!L.length || !document.body.contains(box)) return;
+    box.innerHTML = '<div class="reviews">' + L.map(function(v){ return '<figure class="rv">' + (v.photo_url ? '<img src="' + esc(v.photo_url) + '" alt="' + esc((v.program || '현장') + ' 참가자 사진') + '" loading="lazy" decoding="async">' : '') + '<blockquote>' + esc(v.quote) + '</blockquote><figcaption>' + rvWho(v) + '</figcaption></figure>'; }).join('') + '</div>';
+    var ps = L.filter(function(v){ return v.photo_url; });
+    if(gal && ps.length){ gal.innerHTML = '<p class="fg-h">참가자가 올린 사진</p>' + ps.map(function(v){ return '<img src="' + esc(v.photo_url) + '" alt="' + esc((v.program || '현장') + ' 참가자 사진') + '" loading="lazy" decoding="async">'; }).join(''); gal.hidden = false; }
+  });
+  var dv = $('#dayGuest');
+  if(dv) pubVoices('photo_url=not.is.null&order=sort,id&limit=12').then(function(L){
+    if(!L.length || !document.body.contains(dv)) return;
+    dv.innerHTML = '<div class="sec-head"><div><p class="eyebrow">From guests</p><h2 class="h2 one">참가자가 남긴 현장</h2></div><p class="lead">함께한 분들이 직접 올린 사진과 한 줄이에요.</p></div><div class="gst">' +
+      L.map(function(v){ return '<figure><img src="' + esc(v.photo_url) + '" alt="' + esc((v.program || '현장') + ' 참가자 사진') + '" loading="lazy" decoding="async"><figcaption><b class="ol">' + esc(v.quote) + '</b><span>' + esc(v.program || '') + (rvWho(v) ? ' · ' + rvWho(v) : '') + '</span></figcaption></figure>'; }).join('') + '</div>';
+    dv.hidden = false;
+  });
+}
+window.addEventListener('routechange', loadProgramVoices);
 function vEnroll(){ return '<section class="section tight"><div class="wrap" style="max-width:560px;text-align:center"><h1 class="h2">수강 등록</h1><p class="lead" id="enMsg" style="margin-top:12px">잠시만 기다려 주세요</p></div></section>'; }
 function bindEnroll(q){
   var id = (new URLSearchParams(q).get('item') || '').replace(/[^a-z0-9-]/g, ''), msg = function(t){ var e = $('#enMsg'); if(e) e.innerHTML = t; pathify($('#enMsg')); };
@@ -3507,6 +3581,17 @@ function myOut(){
     '<p class="my-gate-b"><a class="btn btn-lime" href="#login">로그인</a><a class="btn btn-line" href="#login?mode=signup">회원가입</a></p></div>';
 }
 var MY_TAB = 'learn';
+function myVoices(c){
+  var box = $('#myVoices'); if(!box) return;
+  c.auth.getSession().then(function(r){ var s = r.data && r.data.session; if(!s) return {};
+    return fetch('/api/me?r=voices', {headers:{Authorization:'Bearer ' + s.access_token}}).then(function(x){ return x.json(); }); }).catch(function(){ return {}; }).then(function(d){
+    var L = (d && d.voices) || [], st = function(v){ return v.published ? '<span class="my-tag my-ok">사이트에 공개</span>' : v.consent ? '<span class="my-tag">운영진 확인 중</span>' : '<span class="my-tag">운영진만 읽어요</span>'; };
+    box.innerHTML = (L.length ? '<ul class="my-rows">' + L.map(function(v){ return '<li><div><b class="ol">' + esc(v.quote) + '</b><span class="muted ol">' + esc(v.program || '') + ' · ' + new Date(v.at).toLocaleDateString('ko-KR') + (v.photo ? ' · 사진 1장' : '') + '</span></div>' + st(v) + '</li>'; }).join('') + '</ul>'
+      : '<div class="my-empty"><p class="my-empty-t">아직 남긴 후기가 없어요</p><p class="muted">워크샵이나 강의를 마쳤다면 한두 문장 남겨 주세요. 현장 사진도 함께 올릴 수 있어요.</p></div>') +
+      '<p style="margin-top:16px"><a class="btn btn-lime btn-sm" href="#review">후기 남기기</a></p>';
+    pathify(box);
+  });
+}
 function myDash(c, u){
   if(staffOut(u)) return Promise.resolve();
   /* 비회원으로 결제한 주문을 같은 이메일(인증 완료) 계정에 붙이고 수강권 만들기 */
@@ -3524,7 +3609,7 @@ function myDash(c, u){
     var d = function(t){ return t ? new Date(t).toLocaleDateString('ko-KR') : '-'; };
     var st = {paid:'결제 완료', partial_refunded:'일부 환불', refunded:'환불 완료', canceled:'취소', waiting:'입금 대기', expired:'입금 기한 만료'};
     var name = p.name || (u.email || '').split('@')[0], fin = en.filter(function(e){ return pct(e.course_id) === 100; }).length;
-    var tabs = [['learn','내 강의', en.length], ['orders','주문 내역', od.length], ['account','계정 설정', '']];
+    var tabs = [['learn','내 강의', en.length], ['orders','주문 내역', od.length], ['voices','내 후기', ''], ['account','계정 설정', '']];
     var learn = en.length
       ? '<ul class="my-courses">' + en.map(function(e){ var cc = cById(e.course_id), v = pct(e.course_id);
           return '<li class="my-course"><div class="my-c-top"><span class="my-tag">' + (e.source === 'company' ? '회사 배정' : '직접 구매') + '</span><span class="muted my-c-d">' + d(e.started_at) + ' 시작</span></div>' +
@@ -3555,6 +3640,7 @@ function myDash(c, u){
       '<div class="atabs my-tabs" role="tablist">' + tabs.map(function(t){ return '<button type="button" role="tab" data-tab="' + t[0] + '"' + (t[0] === MY_TAB ? ' aria-selected="true"' : '') + '>' + t[1] + (t[2] !== '' ? ' <small>' + t[2] + '</small>' : '') + '</button>'; }).join('') + '</div>' +
       '<div class="my-panel" data-panel="learn"' + (MY_TAB === 'learn' ? '' : ' hidden') + '>' + learn + '</div>' +
       '<div class="my-panel" data-panel="orders"' + (MY_TAB === 'orders' ? '' : ' hidden') + '>' + orders + '</div>' +
+      '<div class="my-panel" data-panel="voices"' + (MY_TAB === 'voices' ? '' : ' hidden') + '><div id="myVoices"><p class="muted">불러오는 중이에요</p></div></div>' +
       '<div class="my-panel" data-panel="account"' + (MY_TAB === 'account' ? '' : ' hidden') + '>' + account + '</div>'
     );
     $$('[data-tab]').forEach(function(b){ b.addEventListener('click', function(){
@@ -3580,6 +3666,7 @@ function myDash(c, u){
     $('[data-out]').addEventListener('click', function(){ c.auth.signOut().then(function(){ authUI(); nav(routeUrl('home')); }); });
     $('[data-leave]').addEventListener('click', function(){ myLeave(c); });
     myAdmin(c);
+    myVoices(c);
     var lp = $('[data-panel="learn"]'); if(lp){ var kh = document.createElement('div'); lp.appendChild(kh); myKits(c, kh); }
     myPing(c, 'visit');
   });

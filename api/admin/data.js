@@ -58,7 +58,7 @@ async function notifyOpen(courseId) {
 const PERM_READ = { voices: 'courses', brief: 'dash', funnel: 'dash', dashboard: 'dash', orders: 'orders', orders_csv: 'orders', members: 'members', member: 'members', companies: 'companies', company: 'companies', courses: 'courses', shipments: 'ship', logs: 'logs', leads: 'leads', coupons: 'coupons', admins: 'admins', backups: 'admins', launch: 'admins', kits: 'courses', news: 'news' };
 const PERM_ACT = { refund: 'refund', cancel_waiting: 'refund', order_manual: 'refund', pg_sync: 'orders', order_memo: 'orders', grant: 'members', revoke: 'members',
   company_create: 'companies', company_admin: 'companies', seat_add: 'companies', company_invite: 'companies', company_assign: 'companies', company_unassign: 'companies', company_remove: 'companies',
-  course_open: 'courses', lesson_save: 'courses', lesson_delete: 'courses', lesson_publish: 'courses', voice_save: 'courses', voice_delete: 'courses', media_upload: 'courses', video_init: 'courses', video_status: 'courses', kit_upload: 'courses', kit_save: 'courses', kit_delete: 'courses',
+  course_open: 'courses', lesson_save: 'courses', lesson_delete: 'courses', lesson_publish: 'courses', voice_save: 'courses', voice_photo_take: 'courses', voice_delete: 'courses', media_upload: 'courses', video_init: 'courses', video_status: 'courses', kit_upload: 'courses', kit_save: 'courses', kit_delete: 'courses',
   shipped: 'ship', lead_update: 'leads', coupon_save: 'coupons', coupon_toggle: 'coupons', admin_save: 'admins', admin_remove: 'admins', convert_self: 'admins', staff_reset: 'admins', pw_changed: 'self', backup_now: 'admins', backup_get: 'admins', purge_test: 'admins', news_save: 'news', news_delete: 'news', news_test: 'news', news_send: 'news' };
 const PRESETS = {
   owner:   { label: '대표 (전체 권한)', perms: ['all'] },
@@ -86,7 +86,12 @@ const READ = {
     const [issues, R] = await Promise.all([get('news_issues?select=id,subject,status,total,sent,failed,created_by,created_at,updated_at,sent_at&order=id.desc&limit=100'), NEWS.recipients()]);
     return { issues, audience: { total: R.list.length, members: R.fromMembers, subs: R.fromSubs, suppressed: R.suppressed }, mailReady: MAIL.newsReady(), quiet: NEWS.quietHour(), dailyCap: parseInt(process.env.NEWS_DAILY_CAP || '0', 10) || null };
   },
-  async voices() { return { voices: await get('testimonials?select=*&order=sort,id') }; },
+  async voices() {
+    const L = await get('testimonials?select=*&order=sort,id');
+    await Promise.all(L.filter(v => v.photo_pending && !v.photo_url).map(async v => { v.photo_pending_url = await S.signedGet('voice_uploads', v.photo_pending, 600); }));
+    L.forEach(v => { delete v.user_id; });
+    return { voices: L };
+  },
   /* 데일리 브리핑: 지난 날은 저장된 것(없으면 만들어 저장), 오늘은 지금까지 실시간 */
   async brief(q) {
     const today = BR.kstDate(Date.now());
@@ -507,6 +512,19 @@ const ACT = {
     const id = int(b.id);
     if (id > 0) await write('PATCH', 'testimonials?id=eq.' + id, row); else await write('POST', 'testimonials', row);
     return {};
+  },
+  /* 회원이 올린 사진을 공개 저장소(media)로 복사해 후기 사진으로 써요 */
+  async voice_photo_take(b) {
+    const id = int(b.id); if (!(id > 0)) throw new Error('BAD_REQUEST');
+    const [v] = await get('testimonials?select=photo_pending&id=eq.' + id);
+    if (!v || !v.photo_pending) throw new Error('BAD_REQUEST');
+    const ext = (v.photo_pending.match(/\.(jpg|png|webp)$/) || [])[1] || 'jpg';
+    const dest = 'voices/m-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+    const r = await S.storage('POST', 'object/copy', { bucketId: 'voice_uploads', sourceKey: v.photo_pending, destinationBucket: 'media', destinationKey: dest });
+    if (!r.ok) throw new Error('STORAGE');
+    const url = 'https://mryawowqarptvtpxcwxl.supabase.co/storage/v1/object/public/media/' + dest;
+    await write('PATCH', 'testimonials?id=eq.' + id, { photo_url: url });
+    return { publicUrl: url };
   },
   async voice_delete(b) { const id = int(b.id); if (!(id > 0)) throw new Error('BAD_REQUEST'); await write('DELETE', 'testimonials?id=eq.' + id); return {}; },
   /* 사이트에 보일 사진 올리기 (공개 저장소 media). 경로는 영문만 */
