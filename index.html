@@ -1369,6 +1369,13 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
 .artc-ph{position:relative;aspect-ratio:16/8;border-radius:20px;overflow:hidden;margin:0 0 30px}.artc-ph .photo,.artc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .artc-src{margin-top:34px;padding:18px 20px;background:#F7F8F6;border-radius:14px}.artc-src h2{font-size:14px;margin:0 0 8px}.artc-src ul{margin:0;padding-left:18px;font-size:14px;color:#4A5460}
 .btns{gap:12px 14px}
+/* 한 잔 레터 구독 */
+.nbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;background:#26313D;color:#fff;border-radius:28px;padding:clamp(24px,4vw,44px)}
+@media (max-width:760px){.nbox{grid-template-columns:minmax(0,1fr)}}
+.nbox .eyebrow{color:#C9A27E}.nbox .h2{color:#fff}.nb-l{margin:12px 0 0;font-size:15px;line-height:1.7;opacity:.85}
+.nb-f{display:grid;gap:12px;position:relative}.nb-f .field{color:#fff}.nb-f input[type=email],.nb-f input[name=name]{background:#fff;color:#26313D}
+.nb-f .check span{color:rgba(255,255,255,.8);font-size:13px;line-height:1.6}.nb-f .check a{color:#fff}
+.nb-done{margin:0;font-size:16px;line-height:1.7}
 /* 2분 찾기 */
 .find{background:#fff;border:1px solid rgba(38,49,61,.1);border-radius:24px;padding:clamp(22px,4vw,40px);box-shadow:0 12px 28px rgba(40,50,64,.06)}
 .fd-bar{height:6px;border-radius:999px;background:#EEF0EC;overflow:hidden}.fd-bar span{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .35s}
@@ -1854,7 +1861,7 @@ function vSeason(){
     '<li>진행일 8일 전까지는 한 번 수수료 없이 일정을 바꿀 수 있어요.</li>' +
     '<li>최종 인원은 진행일 3일 전까지 알려 주면 돼요.</li>' +
     '<li>견적서·세금계산서로 결재할 수 있어요.</li></ul></div></section>' +
-  buySteps();
+  buySteps() + newsBox();
 }
 /* 인원별 고르기: 상품 카드 + 인원 선택 (R8) */
 var PCARD = [['저녁 찻자리','4시간','20~30명','네 잔의 차와 파트너 에이전트','#w-evening'],['오후 반나절','5~6시간','20~30명','하루를 비우기 어려운 팀에','#w-office'],['숲속 하루','7시간','20~40명','숲에서 보내는 팀 워크샵','#w-outdoor'],['찻자리 클럽','4개월','20~30명','같은 멤버, 매달 한 단계씩','#w-club'],['차와 술 사이 살롱','3시간','12~24명','AI × 차 × 전통주의 저녁','#w-salon'],['AI 티 라운지','2시간','20~100명','컨퍼런스·타운홀 5분 체험','#contact'],['찻자리 강연','60~90분','30~400명','전사 행사, 차와 AI 토크','#contact'],['사계절 프로그램','분기 1회','20~30명','계절마다 에이전트 점검','#program'],['리더의 찻자리','4~5시간','4~12명 · 임원','대표·임원진만, 따로 견적','#w-private']];
@@ -2837,11 +2844,37 @@ var ARTICLES = [
    src:[['대한상공회의소 SGI (inews24 보도)','https://inews24.com/view/2008075'],['한국은행 분석 (한국경제 2026. 11.)','https://www.hankyung.com/article/202611171638i']]}
 ];
 function nById(id){ for(var i = 0; i < ARTICLES.length; i++) if(ARTICLES[i].id === id) return ARTICLES[i]; return null; }
+/* ===== 한 잔 레터 구독: 이메일 받아 leads(kind '뉴스레터 구독')에 저장. 1년 자동 삭제에서 빠짐, 철회할 때까지 보관 ===== */
+function newsBox(){
+  return '<section class="section tight"><div class="wrap" style="max-width:880px"><div class="nbox">' +
+    '<div class="nb-t"><p class="eyebrow">Newsletter</p><h2 class="h2" style="font-size:clamp(22px,2.6vw,30px);margin:0">한 잔 레터</h2>' +
+    '<p class="nb-l">한 주에 한 번, 차 한 잔 마시는 3분이면 다 읽어요. 이번 주 AI와 일 이야기 하나, CHA&amp;I 소식과 후기, 이번 주의 차 한 잔.</p></div>' +
+    '<form class="nb-f" data-form="news" novalidate>' +
+      '<label class="field">이메일<input name="email" type="email" required autocomplete="email" placeholder="name@company.com"><span class="err">이메일을 확인해 주세요</span></label>' +
+      '<label class="field">이름 (선택)<input name="name" autocomplete="name"></label>' +
+      '<div class="field consent"><label class="check"><input type="checkbox" name="agree" required><span>(필수) 한 잔 레터를 받기 위해 이메일·이름을 수집하고, 광고성 정보가 담긴 소식 메일을 받는 데 동의해요. 언제든 메일 아래에서 구독을 끊을 수 있어요. <a href="#privacy">개인정보처리방침</a></span></label><span class="err">동의가 필요해요</span></div>' +
+      '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">' +
+      '<button class="btn btn-lime" type="submit">구독하기</button>' +
+    '</form></div></div></section>';
+}
+document.addEventListener('submit', function(e){
+  var f = e.target; if(!f.matches || !f.matches('form[data-form="news"]')) return;
+  e.preventDefault();
+  var em = f.elements.email, ag = f.elements.agree, ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim());
+  em.closest('.field').classList.toggle('bad', !ok); ag.closest('.field').classList.toggle('bad', !ag.checked);
+  if(!ok || !ag.checked) return;
+  var btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+  sendLead({_ev:'news_sub', kind:'뉴스레터 구독', name:f.elements.name.value.trim(), email:em.value.trim(), msg:'한 잔 레터 수신 동의함'}).then(function(sent){
+    btn.disabled = false;
+    if(sent){ f.innerHTML = '<p class="nb-done"><b>구독했어요.</b> 다음 한 잔 레터부터 ' + esc(em.value.trim()) + '로 보내 드릴게요.</p>'; return; }
+    openDialog('<h2>구독이 잠시 안 되고 있어요</h2><p style="margin:0">' + mailTarget() + '로 “한 잔 레터 구독”이라고 보내 주시면 챙겨 둘게요.</p><button type="button" class="btn btn-line" data-close>닫기</button>');
+  });
+}, true);
 function vNotes(){
   return '<section class="section"><div class="wrap">' +
     '<div class="sec-head"><div><p class="eyebrow">Notes</p><h1 class="h2 one">읽을거리</h1></div><p class="lead">기업 교육 담당자를 위해 짧게 정리한 글이에요. 숫자는 출처 원문 그대로 옮겨요.</p></div>' +
     '<div class="wlist nlist">' + ARTICLES.map(function(n){ return '<a class="wcard2" href="#n-' + n.id + '"><div class="wc-ph">' + ph(n.photo, 900) + '</div><div class="wc-body"><p class="wc-cat">' + esc(n.date) + '</p><h2 class="wc-title">' + esc(n.title) + '</h2><p class="nl-lead">' + esc(n.lead) + '</p></div></a>'; }).join('') + '</div>' +
-  '</div></section>';
+  '</div></section>' + newsBox();
 }
 function vNote(n){
   return '<article class="section artc"><div class="wrap" style="max-width:720px">' +
@@ -2851,7 +2884,7 @@ function vNote(n){
     n.body.map(function(b){ return b[0] === 'h' ? '<h2>' + esc(b[1]) + '</h2>' : '<p>' + esc(b[1]) + '</p>'; }).join('') +
     '<aside class="artc-src"><h2>출처</h2><ul>' + n.src.map(function(x){ return '<li>' + (x[1] ? '<a href="' + x[1] + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>' : esc(x[0])) + '</li>'; }).join('') + '</ul></aside>' +
     '<div class="btns" style="margin-top:30px"><a class="btn btn-lime" href="#workshop">워크샵 보기</a><a class="btn btn-line" href="#notes">다른 글 보기</a></div>' +
-  '</div></article>';
+  '</div></article>' + newsBox();
 }
 /* ===== 후기 남기기 (워크샵 끝에 QR로 열기: /review?w=evening) — 비공개 저장, 관리자가 확인 후 공개 ===== */
 function vReview(q){

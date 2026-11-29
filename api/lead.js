@@ -25,7 +25,7 @@ module.exports = async (req, res) => {
   if (!d || typeof d !== 'object') return out(400, 'bad');
   /* 전환 이벤트 (익명): {ev, path, item} — 개인정보 없이 이름·경로·상품만 남김 */
   if (d.ev) {
-    const EV = ['quote_click', 'quote_pdf', 'buy_click', 'checkout_view', 'pay_done', 'lead_submit', 'proposal_submit', 'notify_submit', 'review_submit', 'find_done'];
+    const EV = ['quote_click', 'quote_pdf', 'buy_click', 'checkout_view', 'pay_done', 'lead_submit', 'proposal_submit', 'notify_submit', 'review_submit', 'find_done', 'news_sub'];
     if (!EV.includes(d.ev)) return out(400, 'bad');
     try { await S.rest('POST', 'events', { name: d.ev, path: clip(d.path, 200).replace(/[?#].*$/, '') || null, item: clip(d.item, 60) || null }, 'return=minimal'); } catch (e) {}
     return out(200, 'ok');
