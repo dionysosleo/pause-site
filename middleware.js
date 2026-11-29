@@ -5,6 +5,8 @@ import MAP from './og-map.json';
 
 export const config = { matcher: ['/w-:id', '/c-:id', '/en/w-:id', '/en/c-:id'] };
 
+/* 사이트 완성 전 검색 노출 막기 (2026-11-29 CEO). 열 때 false */
+const SEO_BLOCK = true;
 const BOT = /kakaotalk-scrap|facebookexternalhit|facebot|twitterbot|slackbot|linkedinbot|discordbot|telegrambot|whatsapp|line\/|yeti|daum|pinterest|skypeuripreview|embedly|iframely/i;
 const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -24,7 +26,7 @@ export default function middleware(request) {
     '<title>' + esc(title) + '</title><meta name="description" content="' + esc(p.d) + '"><link rel="canonical" href="' + page + '">' +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="CHA&amp;I"><meta property="og:title" content="' + esc(title) + '">' +
     '<meta property="og:description" content="' + esc(p.d) + '"><meta property="og:url" content="' + page + '"><meta property="og:image" content="' + img + '">' +
-    '<meta property="og:locale" content="' + (en ? 'en_US' : 'ko_KR') + '"><meta name="twitter:card" content="summary_large_image">' +
+    '<meta property="og:locale" content="' + (en ? 'en_US' : 'ko_KR') + '"><meta name="twitter:card" content="summary_large_image">' + (SEO_BLOCK ? '<meta name="robots" content="noindex, nofollow">' : '') +
     '</head><body><a href="' + page + '">' + esc(title) + '</a></body></html>';
-  return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=600' } });
+  return new Response(html, { headers: Object.assign({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=600' }, SEO_BLOCK ? { 'x-robots-tag': 'noindex, nofollow' } : {}) });
 }
