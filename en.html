@@ -1266,6 +1266,7 @@ details.cu li:first-child{border-top:0}
 .cd-nx b{font-size:15px;line-height:1.4}
 .cd-nx .muted{font-size:13px}
 .cd-side{position:sticky;top:calc(var(--hdh,72px) + 76px);margin-top:44px}
+.c10 [id^="c10-"]{scroll-margin-top:calc(var(--hdh,72px) + 56px)}.c10 img{display:block;max-width:100%}.c10 a:hover{opacity:.88}body:has(.c10) .tabbar{display:none!important}.wc-ph:has(.c-cover){background:#1D262F}.wc-ph .c-cover{background:#1D262F}.wc-ph .c-cover img,.wcard2:hover .wc-ph .c-cover img{object-fit:contain!important;transform:none!important}body:has(.c10){padding-bottom:0}@media (max-width:760px){.c10-tabs>div{flex-wrap:nowrap!important;overflow-x:auto;gap:22px!important;scrollbar-width:none}.c10-tabs a{white-space:nowrap}}
 .cbuy{border:1.5px solid var(--ink);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;background:#fff}
 .cb-big{font-family:var(--en);font-size:30px;font-weight:700;letter-spacing:-.02em}
 .cb-big s{font-size:16px;color:#8a9199;font-weight:400;margin-left:6px}
@@ -1584,34 +1585,34 @@ var FLOW = [['D-3','Pre-check','Pre-check + pre-session videos. Security and acc
 
 /* ===== 온라인강의 (셀링 페이지) ===== */
 var C = [
-  {id:'ai-onboard', level:'Beginner', step:'2', kind:'8-lesson VOD + setup kit', who:'jun', photo:'desk', title:'AI Onboarding Kit: Claude setup + my AI partner', short:'Claude setup you just paste in',
-   hook:'Explaining yourself to Claude from scratch every time? Paste in a few files and Claude knows you, and an AI partner starts work on one repetitive task.',
-   promise:'Follow the 8 lessons and you keep a Claude that knows you and one AI partner with a job.',
-   tags:['Claude setup','Projects · instructions · memory','Skills','Connectors','AI partner'],
+  {id:'ai-onboard', slug:'claude-1010', free:1, cover:'/img/c1010/cover', coverAlt:'Claude 10+10 cover: free · 10 lessons · 10 kits', level:'Beginner', step:'2', kind:'10 lessons · 15 min a day + 10 kits', who:'jun', photo:'desk', title:'Claude 10+10', short:'The setup a ₩500,000 course teaches, in 10 days, free',
+   hook:'5 minutes of video and 10 minutes of hands-on a day. After ten days, you have a Claude that works in your voice and your formats without being told.',
+   promise:'Follow the 10 lessons and you keep a Claude that works in your formats without explanation.',
+   tags:['Claude setup','Instructions · memory · projects','Skills','Morning briefing','Free'],
    pain:['You re-explain your work and tone every time you open Claude','There are plenty of setup videos, but you get stuck following them','You want to hand off repetitive work but don’t know where to start'],
-   after:['One setup and Claude knows you','Reports, meeting notes and emails done with Skills','Hand one repetitive task to your AI partner and leave on time'],
-   parts:[{nm:'Getting ready · setup', ls:[['Episode 1','5 things to set up when you first open Claude',1],['Episode 2','An AI that knows you: projects, instructions, memory'],['Episode 3','Paste in an instruction template for your job']]},
-          {nm:'Connecting your work', ls:[['Episode 4','Finish repetitive work with Skills: reports, notes, email'],['Episode 5','Connect mail, calendar and Drive with connectors']]},
-          {nm:'Onboarding · AI partner', ls:[['Episode 6','Create your AI partner: name, role, three-line brief'],['Episode 7','First day: hand off one repetitive task'],['Episode 8','Leaving routine: wrap up the day and hand off tomorrow']]}],
-   kit:['One-page setup checklist','Instruction templates by job (planning, marketing, design, small business, students)','Ready-to-use Skills (reports, meeting notes, email)','AI partner brief form','Handover template','Kit updates when Claude’s features change'],
-   out:['A Claude that knows you','One AI partner handling a repetitive task'],
+   after:['One file turns Claude into one that knows you','Weekly chores finish with a one-line skill','Your day starts with a briefing already waiting'],
+   parts:[{nm:'Setup', ls:[['Lesson 1','Set up with one file',1],['Lesson 2','My user manual'],['Lesson 3','Make Claude remember you'],['Lesson 4','Five projects by task']]},
+          {nm:'Delegate', ls:[['Lesson 5','Three phrases instead of “write it”'],['Lesson 6','Three lines that fix wrong answers'],['Lesson 7','Connect mail and calendar']]},
+          {nm:'Use it daily', ls:[['Lesson 8','Your own skills'],['Lesson 9','The morning briefing arrives first'],['Lesson 10','Your AI partner, done']]}],
+   kit:['2 setup files','User-manual template · 5 role examples','10 project instructions','50 delegation phrases','20 feedback cards','5 phrases for connected apps','15 skills','Briefing prompts','10-day checklist','AI partner one-pager'],
+   out:['A Claude that knows you','Your own skills and a morning briefing'],
    fit:['Workers who use Claude but explain everything from scratch each time','People who got stuck following setup videos','Anyone who wants less repetitive work and to leave on time'],
-   need:['A Claude account (free to start; some features need a paid plan)','No coding knowledge needed'],
-   opts:['ai-onboard','ai-onboard-kit'], next:['vibe-web','agent-team']},
-  {id:'vibe-web', level:'Hands-on', step:'3', kind:'8-lesson VOD + web templates', who:'jun', photo:'laptops', title:'Build my website with vibe coding', short:'Publish your own web page, no coding',
-   hook:'No coding, you build by talking. This very site, payments included, was made the same way. With your AI partner you build your own web page and put it online.',
-   promise:'Follow the 8 lessons and you have one web page of your own, live online.',
-   tags:['Vibe coding','Claude Code','Web building','Deploying','Total beginners'],
-   pain:['You need an About or shop page but outsourcing feels too much','You’re curious about vibe coding but get stuck at installing','You worry the AI might delete your files'],
-   after:['Set up Claude Code safely','Finish your web page by asking for changes in plain words','Deploy it, connect an address and publish it'],
-   parts:[{nm:'Getting ready', ls:[['Episode 1','What vibe coding is, and what you’ll build',1],['Episode 2','Installing Claude Code and safe settings: permissions, undo'],['Episode 3','Describe your project in CLAUDE.md']]},
-          {nm:'Build', ls:[['Episode 4','Pick a starter template: About, portfolio, small shop'],['Episode 5','Edit by talking: copy, photos, colours'],['Episode 6','Forms and taking enquiries']]},
-          {nm:'Publishing', ls:[['Episode 7','Go live: deploy and connect an address'],['Episode 8','Next step: a taste of adding payments and bookings']]}],
-   kit:['CLAUDE.md template','Safe permission settings file (blocks deletes and more)','3 starter web templates (About, portfolio, small shop)','Deploy checklist'],
-   out:['One web page of your own, live online'],
-   fit:['Freelancers who need an About or portfolio page','Shop and studio owners who want to build their own page','Workers who want to try vibe coding'],
-   need:['Taking the AI Onboarding Kit first helps (not required)','A laptop (Mac or Windows)','Requires a paid Claude plan'],
-   opts:['vibe-web','vibe-web-4w'], next:['ai-onboard','agent-team']},
+   need:['A Claude account (the free plan covers most of it)','No coding knowledge needed'],
+   opts:['claude-1010'], next:['vibe-web','agent-team']},
+  {id:'vibe-web', slug:'vibe-1010', free:1, cover:'/img/v1010/cover', coverBg:'linear-gradient(180deg,#EDF1F5,#FBEEE3)', coverAlt:'Vibe Coding 10+10 cover: free · 10 lessons · 9 kits', level:'Hands-on', step:'3', kind:'10 lessons · 15 min a day + 9 kits', who:'jun', photo:'laptops', title:'Vibe Coding 10+10', short:'No coding needed: launch your own service in 10 days',
+   hook:'5 minutes of video and 10 minutes of hands-on a day. One line of an idea becomes your own address that opens on a phone, takes sign-ups, and has login.',
+   promise:'Follow the 10 lessons and you keep one live service at your own address that takes sign-ups.',
+   tags:['Vibe coding','Claude Code','Deploying','Database','Free'],
+   pain:['You have a service in mind but outsourcing feels like too much','You are curious about vibe coding but afraid of getting stuck','What you build never leaves your own screen'],
+   after:['Four questions give you a plan and a first screen','Launch it at your own address that opens on a phone','It collects sign-ups that only you as admin can see'],
+   parts:[{nm:'Build', ls:[['Lesson 1','A first screen from one file',1],['Lesson 2','Change only what needs changing'],['Lesson 3','When-stuck card'],['Lesson 4','First users through a link']]},
+          {nm:'Publishing', ls:[['Lesson 5','Move to Claude Code'],['Lesson 6','Your own address on a phone'],['Lesson 7','A service that keeps data']]},
+          {nm:'Grow it into a service', ls:[['Lesson 8','Login and an admin screen'],['Lesson 9','Pre-launch check'],['Lesson 10','Launch, then the next one']]}],
+   kit:['Vibe plan template','30 service ideas','10-day progress sheet','Cost map','Save points','When-stuck card','Error dictionary','Move file','Pre-launch check'],
+   out:['One service at your own address','A plan for what you build next'],
+   fit:['Office workers and planners with a service in mind','Anyone who needs a sign-up page for a small shop or group','Anyone who wants to start vibe coding'],
+   need:['Lessons 1–4 work on the free Claude plan. From lesson 5 you need Claude Pro or higher','GitHub, Vercel and Supabase start on their free plans','A laptop (Mac or Windows)'],
+   opts:['vibe-1010'], next:['ai-onboard','agent-team']},
   {id:'agent-team', level:'Advanced', step:'4', kind:'8-lesson VOD + agent team kit', who:'han', photo:'brainstorm', title:'Work like a team on your own: setting up an AI agent team', short:'A team on your own: your agent team',
    hook:'Work alone, like a team. Start by deciding what AI handles and what you decide, then take one idea all the way to a prototype with your agent team.',
    promise:'Follow the 8 lessons and you keep your agent team and one working prototype.',
@@ -1624,7 +1625,7 @@ var C = [
    kit:['5 agent files by role','Question and plan templates','Review checklist'],
    out:['Your agent team','A plan and a working prototype'],
    fit:['Planners and PMs who want to use AI deeply at work','Solo founders running a business alone','Leaders who want to learn team-level AI first'],
-   need:['Some Claude experience (AI Onboarding Kit level)','Requires a paid Claude plan'],
+   need:['Some Claude experience (Claude 10+10 level)','Requires a paid Claude plan'],
    opts:['agent-team','agent-team-6w'], next:['ai-onboard','vibe-web']},
   {id:'tea-brand', level:'Rest · Start-up', step:'1', kind:'8-lesson VOD + seasonal tea kit', who:'lee', photo:'teaPour', title:'A cup a day at home, and your own tea brand', short:'From one cup to your own tea brand',
    hook:'Find the cup that fits your day, then turn it into your first product under your own name. Blend with a tea director; name, label and promote it with AI.',
@@ -1985,6 +1986,9 @@ function route(){
   else if((m = h.match(/^w-(.+)$/)) && wById(m[1])){ page('wdetail'); app.innerHTML = vWDetail(wById(m[1])) + wBar(wById(m[1])); detailNav('#workshop', 'Workshops', wById(m[1]).title); }
   else if(h === 'program'){ page('program'); app.innerHTML = vProgram(); }
   else if(h === 'online'){ page('online'); app.innerHTML = vOnline(); bindOnline(); }
+  else if(h === 'c-ai-onboard' || h === 'c-vibe-web'){ nav(routeUrl(h === 'c-ai-onboard' ? 'c-claude-1010' : 'c-vibe-1010'), true); return; }
+  else if((m = h.match(/^c-(.+)$/)) && FRAG[m[1]] && !BASE){ page('course'); app.innerHTML = vCFrag(m[1]); bindCFrag(m[1]); }
+  else if((m = h.match(/^c-(.+)$/)) && cBySlug(m[1])){ var cs = cBySlug(m[1]); page('course'); app.innerHTML = vCourse(cs) + cBar(cs); bindCourse(cs); detailNav('#online', 'Online courses', cs.title); }
   else if((m = h.match(/^c-(.+)$/)) && cById(m[1])){ page('course'); app.innerHTML = vCourse(cById(m[1])) + cBar(cById(m[1])); bindCourse(cById(m[1])); detailNav('#online', 'Online courses', cById(m[1]).title); }
   else if(h === 'team' || /^t-(han|jun|lee)$/.test(h)){ page('team'); app.innerHTML = vTeam(); bindTeam(); if(h !== 'team'){ var el = document.getElementById(h); if(el){ setTimeout(function(){ el.scrollIntoView({behavior:'instant', block:'start'}); }, 0); } return; } }
   else if(h === 'day'){ page('day'); app.innerHTML = vDay(); bindDay(); }
@@ -2071,14 +2075,14 @@ function afterRoute(h){
   $('#canon').setAttribute('href', url);
   var og = document.querySelector('meta[property="og:url"]'); if(og) og.content = url;
   var ld = null, m, x, ogImg = base + '/og.png';
-  if((m = h.match(/^[wc]-(.+)$/)) && (x = (h.charAt(0) === 'w' ? wById(m[1]) : cById(m[1])))){
+  if((m = h.match(/^[wc]-(.+)$/)) && (x = (h.charAt(0) === 'w' ? wById(m[1]) : (cById(m[1]) || cBySlug(m[1]))))){
     var isW = h.charAt(0) === 'w', it = sale(isW ? x.id : x.opts[0]), pic = isW ? x.photos[0] : x.photo;
-    var img = base + '/' + src(pic, 1600).replace(/^\//, '');
+    var img = (!isW && x.cover) ? base + x.cover + '.jpg' : base + '/' + src(pic, 1600).replace(/^\//, '');
     ld = {'@context':'https://schema.org', '@type':'Course', name:x.title, description:desc || x.title, url:url, image:img, inLanguage:isEn ? 'en' : 'ko',
       provider:{'@type':'Organization', name:'CHA&I', url:base + '/'},
       instructor:(isW ? x.who : [x.who]).map(function(k){ return {'@type':'Person', name:T[k].nm}; }),
       hasCourseInstance:{'@type':'CourseInstance', courseMode:isW ? 'onsite' : 'online', courseWorkload:isW ? undefined : 'PT' + (cLessons(x) * 10) + 'M'}};
-    if(it && !(isW && x.quote)) ld.offers = {'@type':'Offer', price:it.price, priceCurrency:'KRW', availability:isW ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder', url:url, category:isW ? (it.head ? 'For 20 people' : 'Per person') : 'Paid'};
+    if(it && !(isW && x.quote)) ld.offers = {'@type':'Offer', price:it.price, priceCurrency:'KRW', availability:isW || it.free ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder', url:url, category:isW ? (it.head ? 'For 20 people' : 'Per person') : (it.free ? 'Free' : 'Paid')};
     ld = [ld, {'@context':'https://schema.org', '@type':'BreadcrumbList', itemListElement:[{'@type':'ListItem', position:1, name:'CHA&I', item:base + (isEn ? '/en' : '/')}, {'@type':'ListItem', position:2, name:isW ? (isEn ? 'Workshops' : 'Workshops') : (isEn ? 'Online courses' : 'Online courses'), item:base + (isEn ? '/en' : '') + (isW ? '/workshop' : '/online')}, {'@type':'ListItem', position:3, name:x.title, item:url}]}];
     ogImg = img;
   }
@@ -2092,8 +2096,13 @@ function afterRoute(h){
   var hsh = location.hash.slice(1); if(!HASH_MODE && hsh && !isRoute(hsh)){ var el = document.getElementById(hsh); if(el) setTimeout(function(){ el.scrollIntoView({block:'start'}); }, 60); }
   window.dispatchEvent(new Event('routechange'));
 }
-function titleFor(h){ var w, c; if((w = h.match(/^w-(.+)$/)) && wById(w[1])) return wById(w[1]).title; if((c = h.match(/^[cp]-(.+)$/)) && cById(c[1])) return cById(c[1]).title; var n; if((n = h.match(/^n-(.+)$/)) && nById(n[1])) return nById(n[1]).title; return {find:'Find the right workshop for your team', season:'Year-end & New-year tea', notes:'Notes', review:'Leave a review', learn:'Online course inquiry', day:'Field notes', privacy:'Privacy Policy', brief:'One page for approval', workshop:'Workshops', program:'Programs', online:'Online courses', team:'Hosts', contact:'Workshop inquiry', proposal:'Get the brochure', login:'Log in', my:'My learning', terms:'Terms of Service', refund:'Cancellation & Refund Policy', 'ai-policy':'AI Use Policy', copyright:'Copyright Policy', enroll:'Enroll'}[h.split('?')[0]] || ''; }
+function titleFor(h){ var w, c; if((w = h.match(/^w-(.+)$/)) && wById(w[1])) return wById(w[1]).title; if((c = h.match(/^[cp]-(.+)$/)) && (cById(c[1]) || cBySlug(c[1]))) return (cById(c[1]) || cBySlug(c[1])).title; var n; if((n = h.match(/^n-(.+)$/)) && nById(n[1])) return nById(n[1]).title; return {find:'Find the right workshop for your team', season:'Year-end & New-year tea', notes:'Notes', review:'Leave a review', learn:'Online course inquiry', day:'Field notes', privacy:'Privacy Policy', brief:'One page for approval', workshop:'Workshops', program:'Programs', online:'Online courses', team:'Hosts', contact:'Workshop inquiry', proposal:'Get the brochure', login:'Log in', my:'My learning', terms:'Terms of Service', refund:'Cancellation & Refund Policy', 'ai-policy':'AI Use Policy', copyright:'Copyright Policy', enroll:'Enroll'}[h.split('?')[0]] || ''; }
 function wById(id){ for(var i = 0; i < W.length; i++) if(W[i].id === id) return W[i]; return null; }
+/* 강의 주소: slug가 있으면 그걸로 (클로드 10+10 = c-claude-1010, 내부 id는 ai-onboard 유지) */
+/* 강의 대표 이미지(움직임): 움직임 줄이기 설정이면 정지 이미지 */
+function cCover(c){ return '<div class="photo c-cover"' + (c.coverBg ? ' style="background:' + c.coverBg + '!important"' : '') + '><picture><source media="(min-width:901px) and (prefers-reduced-motion: reduce)" srcset="' + c.cover + '-v.jpg"><source media="(min-width:901px)" srcset="' + c.cover + '-v.webp"><source media="(prefers-reduced-motion: reduce)" srcset="' + c.cover + '.jpg"><img src="' + c.cover + '.webp" alt="' + esc(c.coverAlt || c.title) + '" loading="lazy" decoding="async"></picture></div>'; }
+function cHref(c){ return '#c-' + (c.slug || c.id); }
+function cBySlug(x){ for(var i = 0; i < C.length; i++) if(C[i].slug === x) return C[i]; return null; }
 function cById(id){ for(var i = 0; i < C.length; i++) if(C[i].id === id) return C[i]; return null; }
 function who(keys){ return keys.map(function(k){ return T[k].nick || T[k].nm; }).join(' · '); }
 
@@ -2562,8 +2571,8 @@ var WIC2 = {
 function oCard(c){
   var it = sale(c.opts[0]), off = it && it.list > it.price ? Math.round((1 - it.price / it.list) * 100) : 0;
   var kit = (c.kind.split(' + ')[1] || ''); kit = kit.charAt(0).toUpperCase() + kit.slice(1);
-  return '<a class="wcard2" href="#c-' + c.id + '" data-lv="' + esc(c.level) + '">' +
-    '<div class="wc-ph">' + ph(c.photo, 900) + '<span class="wc-badge">Pre-order' + (off ? ' · ' + off + '%' : '') + '</span></div>' +
+  return '<a class="wcard2" href="' + cHref(c) + '" data-lv="' + esc(c.level) + '">' +
+    '<div class="wc-ph">' + (c.cover ? cCover(c) : ph(c.photo, 900) + '<span class="wc-badge">' + (it && it.free ? 'Free preview' : 'Pre-order' + (off ? ' · ' + off + '%' : '')) + '</span>') + '</div>' +
     '<div class="wc-body">' +
       '<p class="wc-cat">' + esc('Online · ' + c.level) + '</p>' +
       '<h2 class="wc-title">' + esc(c.title) + '</h2>' +
@@ -2572,7 +2581,7 @@ function oCard(c){
         '<li>' + WIC2.play + esc(c.kind.split(' + ')[0]) + '</li>' +
         (kit ? '<li>' + WIC2.kit + esc(kit) + '</li>' : '') +
       '</ul>' +
-      '<div class="wc-foot"><div class="wc-price">' + (it ? '<b>' + (it.list > it.price ? '<s>' + won(it.list) + '</s>' : '') + esc(priceTxt(it)) + '</b><small>Pre-order price · VAT incl.</small>' : (PRICE_HIDDEN ? '<b>Ask for pricing</b><small>Individual & team quotes</small>' : '<b>Opening soon</b><small>Get notified</small>')) + '</div>' +
+      '<div class="wc-foot"><div class="wc-price">' + (it ? '<b>' + (it.list > it.price ? '<s>' + won(it.list) + '</s>' : '') + esc(priceTxt(it)) + '</b><small>' + (it.free ? 'Lessons and kits' : 'Pre-order price · VAT incl.') + '</small>' : (PRICE_HIDDEN ? '<b>Ask for pricing</b><small>Individual & team quotes</small>' : '<b>Opening soon</b><small>Get notified</small>')) + '</div>' +
         '<div class="wc-team wc-team1"><img src="' + T[c.who].img + '" alt="" loading="lazy"><span>' + esc(T[c.who].nm) + '</span></div>' +
       '</div>' +
     '</div></a>';
@@ -2604,6 +2613,24 @@ function cBuy(c){
     '<p class="muted" style="margin:0;font-size:13px">VAT included · full refund if the course doesn’t launch.</p>' +
     '<button type="button" class="btn btn-line btn-sm" data-notify>Just notify me at launch</button></div>';
 }
+/* ===== 10+10 강의 상세 (한국어): 본문은 /c/<slug>.html 한 파일에서 불러와요. 영어판은 기존 상세 형식 ===== */
+var FRAG = {'claude-1010':1, 'vibe-1010':1}, FRAG_HTML = {};
+function vCFrag(slug){ var c = cBySlug(slug); return '<div id="c10Box" aria-live="polite">' + (FRAG_HTML[slug] || '<section class="section tight"><div class="wrap"><p class="eyebrow">Online</p><h1 class="h2">' + esc(c.title) + '</h1><p class="lead">' + esc(c.short) + '</p></div></section>') + '</div>'; }
+function bindCFrag(slug){
+  var go = function(){ var box = $('#c10Box'); if(!box || !FRAG_HTML[slug]) return; box.innerHTML = FRAG_HTML[slug]; pathify(box);
+    var hd = document.querySelector('.hd'); document.documentElement.style.setProperty('--hdh', (hd ? hd.offsetHeight : 72) + 'px');
+    var tabs = box.querySelector('[data-c10-tabs]'); if(!tabs || !('IntersectionObserver' in window)) return;
+    box.addEventListener('click', function(e){ var a = e.target.closest('a[href^="#c10-"]'); if(!a) return; var t = document.getElementById(a.getAttribute('href').slice(1)); if(!t) return; e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); setTimeout(function(){ t.scrollIntoView({behavior:'instant', block:'start'}); }, 900); });
+    var links = tabs.querySelectorAll('a[href^="#c10-"]'), secs = [];
+    links.forEach(function(a){ var t = document.getElementById(a.getAttribute('href').slice(1)); if(t) secs.push(t); });
+    var mark = function(id){ links.forEach(function(a){ var on = a.getAttribute('href') === '#' + id; a.style.color = on ? '#26313D' : '#646C74'; a.style.fontWeight = on ? '700' : '400'; a.style.borderBottom = on ? '2px solid #26313D' : '2px solid transparent'; if(on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); };
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) mark(e.target.id); }); }, {rootMargin:'-35% 0px -55% 0px'});
+    secs.forEach(function(sc){ io.observe(sc); });
+  };
+  var fail = function(){ var box = $('#c10Box'), c = cBySlug(slug); if(box && c){ box.innerHTML = vCourse(c) + cBar(c); bindCourse(c); } };
+  if(FRAG_HTML[slug]) return go();
+  fetch('/c/' + slug + '.html').then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){ if(t){ FRAG_HTML[slug] = t; go(); } else fail(); }).catch(fail);
+}
 function vCourse(c){
   var t = T[c.who], n = cLessons(c), main = sale(c.opts[0]);
   return '<section><div class="wrap ch">' +
@@ -2633,7 +2660,7 @@ function vCourse(c){
       '<div class="cd-t">' + tph(t, 600, 'cd-t-ph') + '<div><b class="cd-t-nm">' + t.nm + '</b><p class="muted" style="margin:2px 0 10px">' + esc(t.role) + '</p><p style="margin:0">' + esc(t.does) + '</p><p class="muted" style="margin:10px 0 0;font-size:14px">' + esc(t.line) + ' · ' + esc(t.book) + '</p><a class="btn btn-line btn-sm" style="margin-top:14px" href="#t-' + c.who + '">More about the instructor</a></div></div>' +
     '</section>' +
     '<section class="cd-sec"><p class="eyebrow">Next</p><h2 class="h2">Good courses to take next</h2><div class="cd-next">' +
-      c.next.map(function(id){ var x = cById(id); if(!x) return ''; var it = sale(x.opts[0]); return '<a class="cd-nx" href="#c-' + x.id + '">' + ph(x.photo, 500) + '<div><span class="badge ln">' + esc(x.level) + '</span><b>' + esc(x.title) + '</b><span class="muted">' + T[x.who].nm + (it ? ' · ' + priceTxt(it) : '') + '</span></div></a>'; }).join('') +
+      c.next.map(function(id){ var x = cById(id); if(!x) return ''; var it = sale(x.opts[0]); return '<a class="cd-nx" href="' + cHref(x) + '">' + (x.cover ? '<div class="photo"><img src="' + x.cover + '-v-s.jpg" alt="' + esc(x.coverAlt || x.title) + '" loading="lazy" decoding="async"></div>' : ph(x.photo, 500)) + '<div><span class="badge ln">' + esc(x.level) + '</span><b>' + esc(x.title) + '</b><span class="muted">' + T[x.who].nm + (it ? ' · ' + priceTxt(it) : '') + '</span></div></a>'; }).join('') +
     '</div></section>' +
     '<section class="cd-sec faq"><p class="eyebrow">FAQ</p><h2 class="h2">Frequently asked questions</h2>' +
       [['If I pay now, can I watch right away?','Right now it’s pre-order only. We’ll let you in first at launch, and refund you in full if the course doesn’t launch.'],['How long is the course access?','We’ll state it on the course page and checkout at launch.'],['Can we pay with the company training budget?','We plan to support tax invoices and group enrollment. If several people will take it together, contact us for group enrollment.'],['How is it different from the workshop?','Workshops are built together on site; online courses you watch on your own, anytime.']].map(function(q){ return '<details><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>'; }).join('') +
@@ -2713,7 +2740,7 @@ var OPERATOR = { name:'', ceo:'', regNo:'', mailOrder:'', address:'', email:'hel
 var SHOP = {};
 /* PRICE_HIDDEN: true면 사이트 어디에도 가격을 보이지 않고 모두 견적·가격 문의로 받음 (결제 화면 직접 링크도 막음) */
 var PRICE_HIDDEN = true;
-function sale(id){ if(PRICE_HIDDEN) return null; var it = SHOP && SHOP[id]; return it && !it.quoteOnly && (it.price > 0 || it.free) ? it : null; }
+function sale(id){ var it = SHOP && SHOP[id]; if(PRICE_HIDDEN && !(it && it.free)) return null; return it && !it.quoteOnly && (it.price > 0 || it.free) ? it : null; }
 /* 고액(100만 원 이상) 상품: 기업은 견적서·세금계산서로 결재하는 경우가 많아 'Get a quote'를 앞에, 카드 결제는 뒤에 */
 function bigTicket(it){ return !!(it && !it.free && it.price >= 1000000); }
 /* 무료 강의(catalog free:true): 가격 대신 'Free', 결제 대신 바로 수강 등록 */
@@ -2900,7 +2927,7 @@ function vNote(n){
 }
 /* ===== 후기 남기기 (워크샵 끝에 QR로 열기: /review?w=evening) — 비공개 저장, 관리자가 확인 후 공개 ===== */
 function vReview(q){
-  var wid = (q.match(/w=([a-z0-9-]+)/) || [])[1] || '', progs = W.map(function(w){ return [w.id, w.title]; }).concat(C.map(function(c){ return ['c-' + c.id, c.title]; }));
+  var wid = (q.match(/w=([a-z0-9-]+)/) || [])[1] || '', progs = W.map(function(w){ return [w.id, w.title]; }).concat(C.map(function(c){ return [cHref(c).slice(1), c.title]; }));
   return '<section class="section tight"><div class="wrap" style="max-width:640px">' +
     '<p class="eyebrow">Review</p><h1 class="h1" style="font-size:clamp(30px,4.4vw,46px)">How was today?</h1>' +
     '<p class="lead" style="margin:14px 0 26px">A sentence or two is plenty. Our team reads every review first and only publishes the ones you agree to share.</p>' +
@@ -3188,7 +3215,7 @@ function myDash(c, u){
             '<div class="my-c-bot"><span class="muted">Progress ' + v + '%</span><a class="btn btn-lime btn-sm" href="#p-' + esc(e.course_id) + '">' + (v ? 'Continue' : 'Start') + '</a></div></li>'; }).join('') + '</ul>'
       : '<div class="my-empty"><p class="my-empty-t">No courses yet</p><p class="muted">Courses you buy will appear here.</p></div>' +
         '<p class="my-sub">Courses you might like</p><ul class="my-reco">' + C.map(function(x){ var it = sale(x.opts[0]);
-          return '<li><a href="#c-' + esc(x.id) + '"><span class="my-tag">' + esc(x.level) + '</span><b class="ol">' + esc(x.title) + '</b><span class="muted ol">' + esc(x.short) + '</span>' + (it ? '<span class="my-price">' + priceTxt(it) + '</span>' : '') + '</a></li>'; }).join('') + '</ul>';
+          return '<li><a href="' + esc(cHref(x)) + '"><span class="my-tag">' + esc(x.level) + '</span><b class="ol">' + esc(x.title) + '</b><span class="muted ol">' + esc(x.short) + '</span>' + (it ? '<span class="my-price">' + priceTxt(it) + '</span>' : '') + '</a></li>'; }).join('') + '</ul>';
     var orders = od.length
       ? '<ul class="my-rows">' + od.map(function(o){ var it = SHOP && SHOP[o.item_id];
           return '<li><div><b class="ol">' + esc(it ? (it.name || it.label) : o.item_id) + '</b><span class="muted ol">' + d(o.paid_at || o.created_at) + ' · Order no. ' + esc(o.id) + '</span>' + (o.status === 'waiting' && o.vbank ? '<span class="my-tag my-warn">' + esc(o.vbank.bank) + ' ' + esc(o.vbank.account) + (o.vbank.holder ? ' (' + esc(o.vbank.holder) + ')' : '') + (o.due_at ? ' · ' + d(o.due_at) + ' deposit deadline' : '') + '</span>' : '') + '</div><div class="my-r-end"><b>' + won(o.amount) + '</b><span class="my-tag">' + (st[o.status] || esc(o.status)) + (o.refund_amount ? ' ' + won(o.refund_amount) : '') + (o.refund_requested_at && o.status === 'paid' ? ' · Requested' : '') + '</span>' + ((o.status === 'paid' || o.status === 'partial_refunded') ? '<button type="button" class="btn btn-line btn-sm" data-myrf="' + esc(o.id) + '">Request refund</button>' : '') + '</div>' + (it && /\uCC28 \uD0A4\uD2B8/.test(it.note || '') && (o.status === 'paid' || o.status === 'partial_refunded') ? '<div class="my-ship">' + (o.shipped_at ? '<span class="muted">Tea kit shipped ' + d(o.shipped_at) + (o.ship_tracking ? ' · ' + esc(o.ship_tracking) : '') + '</span>' : (o.ship_addr ? '<span class="muted ol">Ship to: ' + esc(o.ship_addr) + '</span>' : '<span class="my-tag my-warn">Please add a tea kit address</span>') + '<button type="button" class="lnk" data-ship="' + esc(o.id) + '">' + (o.ship_addr ? 'Edit' : 'Add address') + '</button>') + '</div>' : '') + '</li>'; }).join('') + '</ul>' +
