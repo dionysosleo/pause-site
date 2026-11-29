@@ -1369,6 +1369,45 @@ body:has(.dnav) .dgrid .aside{top:calc(var(--hdh,72px) + 72px)!important}
 .artc-ph{position:relative;aspect-ratio:16/8;border-radius:20px;overflow:hidden;margin:0 0 30px}.artc-ph .photo,.artc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .artc-src{margin-top:34px;padding:18px 20px;background:#F7F8F6;border-radius:14px}.artc-src h2{font-size:14px;margin:0 0 8px}.artc-src ul{margin:0;padding-left:18px;font-size:14px;color:#4A5460}
 .btns{gap:12px 14px}
+/* 2분 찾기 */
+.find{background:#fff;border:1px solid rgba(38,49,61,.1);border-radius:24px;padding:clamp(22px,4vw,40px);box-shadow:0 12px 28px rgba(40,50,64,.06)}
+.fd-bar{height:6px;border-radius:999px;background:#EEF0EC;overflow:hidden}.fd-bar span{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .35s}
+.fd-no{margin:18px 0 6px;font-size:13px;font-weight:700;color:#646C74;font-variant-numeric:tabular-nums}
+.fd-q{margin:0;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.3;outline:none}
+.fd-hint{margin:8px 0 0;font-size:14px;color:#646C74}
+.fd-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+@media (max-width:620px){.fd-opts{grid-template-columns:minmax(0,1fr)}}
+.fd-opt{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;font-size:16px;font-weight:600;color:#26313D;background:#FAFAF8;border:1.5px solid rgba(38,49,61,.12);border-radius:16px;padding:16px 18px;cursor:pointer;transition:border-color .2s,background .2s}
+.fd-opt:hover{border-color:var(--green)}
+.fd-opt.on{border-color:var(--green);background:#EEF3EF}
+.fd-ck{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(38,49,61,.25);background:#fff;position:relative}
+.fd-opt.on .fd-ck{background:var(--green);border-color:var(--green)}.fd-opt.on .fd-ck::after{content:'';position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.fd-nav{margin-top:24px}.fd-nav .btn[disabled]{opacity:.45;pointer-events:none}
+.fd-res{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-top:22px;align-items:start}
+@media (max-width:760px){.fd-res{grid-template-columns:minmax(0,1fr)}}
+.fd-notes{margin:22px 0 0;padding:16px 18px 16px 34px;background:#F6F4EF;border-radius:16px;font-size:14.5px;line-height:1.7;color:#3A434D}
+.fd-mine{margin-top:16px;font-size:14px}.fd-mine summary{cursor:pointer;font-weight:700;color:#4A5460}
+.fd-mine ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}.fd-mine li{display:flex;flex-direction:column}.fd-mine small{color:#646C74}
+.fd-from{margin:-18px 0 26px;padding:12px 16px;border-radius:12px;background:#EEF3EF;font-size:14.5px;color:#2F4A3A}
+.fstrip{display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:20px;background:#fff;border:1px solid rgba(38,49,61,.1);text-decoration:none;color:inherit;box-shadow:0 8px 22px rgba(40,50,64,.05);transition:transform .2s}
+.fstrip:hover{transform:translateY(-2px)}
+.fs-ic{flex:none;width:44px;height:44px;border-radius:14px;background:#EEF3EF;display:grid;place-items:center}.fs-ic svg{width:22px;height:22px;fill:none;stroke:var(--green);stroke-width:1.8;stroke-linecap:round}
+.fs-t{flex:1;min-width:0;display:flex;flex-direction:column}.fs-t b{font-size:17px}.fs-t small{font-size:14px;color:#646C74}
+@media (max-width:560px){.fstrip{flex-wrap:wrap}.fs-b{width:100%;justify-content:center}}
+/* 도입 단계 */
+.buy{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:b}
+@media (max-width:900px){.buy{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:520px){.buy{grid-template-columns:minmax(0,1fr)}}
+.buy li{position:relative;background:#fff;border:1px solid rgba(38,49,61,.1);border-radius:20px;padding:22px 20px 20px;display:flex;flex-direction:column;gap:8px}
+.by-no{font-family:var(--en);font-size:28px;color:var(--green);line-height:1}
+.buy b{font-size:18px;letter-spacing:-.02em}.buy p{margin:0;font-size:14.5px;line-height:1.65;color:#4A5460;flex:1}
+.by-tag{align-self:flex-start;font-size:12.5px;font-weight:700;color:#4A5460;background:#F4F6F3;border-radius:999px;padding:5px 10px}
+/* 시즌 */
+.sbar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:11px 20px;background:#26313D;color:#fff;text-decoration:none;font-size:14.5px}
+.sbar b{font-weight:800}.sb-t{opacity:.85}.sb-dot{width:7px;height:7px;border-radius:50%;background:#C9A27E}
+.ss-list{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (max-width:900px){.ss-list{grid-template-columns:minmax(0,1fr)!important}}
+.ss-it{display:flex;flex-direction:column;gap:10px}.ss-why{margin:0;font-size:14.5px;font-weight:700;color:var(--green)}
+.ss-notes{font-size:15px}
 .pchips + .btns{margin-top:30px}
 .btns + .muted{margin-top:12px}
 </style>
@@ -1697,6 +1736,126 @@ function faqSection(){
   return '<section class="section"><div class="wrap faq" style="max-width:860px"><p class="eyebrow">FAQ</p><h2 class="h2" style="margin-bottom:12px">자주 묻는 질문</h2>' +
     FAQ_CORP.map(function(q){ return '<details><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>'; }).join('') + '</div></section>';
 }
+/* ===== 2분 워크샵 찾기 (#find): 질문 5개 → 추천 카드 → 견적 요청. 가격은 보여 주지 않음 ===== */
+var FINDQ = [
+  {k:'why', q:'어떤 자리를 찾고 있나요?', hint:'여러 개 골라도 돼요', multi:1, a:[['ax','AI를 실무에 쓰게 하는 교육'],['team','팀이 함께 쉬고 가까워지는 시간'],['year','연말·연초 모임'],['lead','대표·임원진만의 자리'],['guest','고객·파트너 초청'],['unsure','아직 잘 몰라요']]},
+  {k:'size', q:'몇 명이 함께하나요?', a:[['exec','임원 4~12명'],['s','20~40명'],['m','40~100명'],['l','100명 이상'],['unsure','아직 몰라요']]},
+  {k:'time', q:'시간은 얼마나 낼 수 있나요?', a:[['eve','저녁 3~4시간'],['half','오후 반나절'],['day','하루 종일'],['repeat','한 달에 한 번씩 여러 번'],['unsure','아직 몰라요']]},
+  {k:'place', q:'어디에서 하고 싶나요?', a:[['in','우리 회사 안에서'],['out','회사 밖 · 숲이나 한옥'],['unsure','상관없어요']]},
+  {k:'access', q:'회사에서 Claude 같은 외부 AI에 접속할 수 있나요?', a:[['yes','가능해요'],['no','막혀 있어요'],['unsure','잘 모르겠어요']]}
+];
+var FINDW = {
+  why:{ax:{office:2, evening:1, outdoor:1}, team:{outdoor:2, evening:1}, year:{outdoor:2, salon:2, evening:1}, lead:{private:3, club:1}, guest:{salon:3}},
+  size:{exec:{private:5, salon:1}, s:{evening:1, office:1, outdoor:1, club:1}, m:{office:1, outdoor:1}},
+  time:{eve:{evening:2, salon:2}, half:{office:3, private:1}, day:{outdoor:3, private:1}, repeat:{club:3, salon:1}},
+  place:{'in':{evening:1, office:2, club:1}, out:{outdoor:2, salon:1, private:1}}
+};
+var FIND = {i:0, ans:{}};
+function findLabel(k, v){ var q = FINDQ.filter(function(x){ return x.k === k; })[0]; var o = q && q.a.filter(function(x){ return x[0] === v; })[0]; return o ? o[1] : ''; }
+function findPick(ans){
+  var s = {};
+  W.forEach(function(w){ s[w.id] = 0; });
+  Object.keys(FINDW).forEach(function(k){ [].concat(ans[k] || []).forEach(function(v){ var m = FINDW[k][v]; if(m) Object.keys(m).forEach(function(id){ s[id] += m[id]; }); }); });
+  if(ans.size !== 'exec') s['private'] -= 3;
+  if(ans.size === 'l' || ans.size === 'm') s.salon -= 6;
+  var ids = W.map(function(w){ return w.id; }).sort(function(a, b){ return s[b] - s[a] || (a === 'evening' ? -1 : b === 'evening' ? 1 : 0); });
+  return ids.slice(0, 2);
+}
+function vFind(){
+  return '<section class="section tight find-wrap"><div class="wrap" style="max-width:820px">' +
+    '<p class="eyebrow">2-minute finder</p><h1 class="h1 one" style="font-size:clamp(28px,4vw,46px)">우리 팀에 맞는 워크샵 찾기</h1>' +
+    '<p class="lead" style="margin:14px 0 30px">질문 다섯 개에 답하면 맞는 워크샵을 골라 드려요. 2분이면 돼요.</p>' +
+    '<div class="find" id="find" aria-live="polite"></div>' +
+  '</div></section>';
+}
+function findDraw(){
+  var box = $('#find'); if(!box) return;
+  var n = FINDQ.length;
+  if(FIND.i >= n){ findResult(box); return; }
+  var q = FINDQ[FIND.i], cur = FIND.ans[q.k];
+  box.innerHTML = '<div class="fd-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + FIND.i + '"><span style="width:' + Math.round(FIND.i / n * 100) + '%"></span></div>' +
+    '<p class="fd-no">' + (FIND.i + 1) + ' / ' + n + '</p>' +
+    '<h2 class="fd-q">' + esc(q.q) + '</h2>' + (q.hint ? '<p class="fd-hint">' + esc(q.hint) + '</p>' : '') +
+    '<div class="fd-opts">' + q.a.map(function(o){ var on = q.multi ? (cur || []).indexOf(o[0]) >= 0 : cur === o[0];
+      return '<button type="button" class="fd-opt' + (on ? ' on' : '') + '" data-fv="' + o[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="fd-ck" aria-hidden="true"></span>' + esc(o[1]) + '</button>'; }).join('') + '</div>' +
+    '<div class="btns fd-nav">' + (FIND.i > 0 ? '<button type="button" class="btn btn-line" data-fback>이전</button>' : '') +
+      (q.multi ? '<button type="button" class="btn btn-lime" data-fnext' + ((cur || []).length ? '' : ' disabled') + '>다음</button>' : '') + '</div>';
+  var h = box.querySelector('.fd-q'); if(h && FIND.i > 0){ h.setAttribute('tabindex', '-1'); h.focus({preventScroll:true}); }
+}
+function findResult(box){
+  var a = FIND.ans, ids = findPick(a), top = wById(ids[0]), alt = wById(ids[1]);
+  var chips = FINDQ.map(function(q){ var v = a[q.k]; var t = [].concat(v || []).map(function(x){ return findLabel(q.k, x); }).filter(Boolean).join(', '); return t ? '<li><small>' + esc(q.q.replace(/\?$/, '')) + '</small><b>' + esc(t) + '</b></li>' : ''; }).join('');
+  var notes = [];
+  if(a.size === 'l') notes.push('100명이 넘으면 모두가 실습하기보다 5분 체험(AI 티 라운지)이나 찻자리 강연으로 열고, 원하는 팀만 워크샵으로 이어 가요.');
+  if(a.access === 'no') notes.push('외부 AI 접속이 막혀 있어도 괜찮아요. 3일 전에 보안 담당자와 확인하고, 교육용 실습 계정과 공개 자료로 진행해요.');
+  if(a.access === 'unsure') notes.push('접속 여부는 확정 뒤 3일 전 사전 진단에서 보안 담당자와 함께 확인해요.');
+  try { sessionStorage.setItem('chai_find', JSON.stringify({top:top.id, txt:FINDQ.map(function(q){ var t = [].concat(a[q.k] || []).map(function(x){ return findLabel(q.k, x); }).join(', '); return t ? q.q.replace(/\?$/, '') + ': ' + t : ''; }).filter(Boolean).join('\n'), place:a.place || '', access:a.access || ''})); } catch(e){}
+  track('find_done', top.id);
+  box.innerHTML = '<div class="fd-bar done"><span style="width:100%"></span></div>' +
+    '<p class="eyebrow" style="margin-top:22px">Our pick</p><h2 class="fd-q">이 워크샵이 가장 잘 맞아요</h2>' +
+    '<div class="fd-res">' + wCard(top) + (alt ? '<div class="fd-alt"><p class="fd-hint" style="margin:0 0 10px">함께 살펴볼 만한 워크샵</p>' + wCard(alt) + '</div>' : '') + '</div>' +
+    (notes.length ? '<ul class="fd-notes">' + notes.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    '<details class="fd-mine"><summary>내가 고른 답 보기</summary><ul>' + chips + '</ul></details>' +
+    '<div class="btns" style="margin-top:26px"><a class="btn btn-lime" href="#contact?type=' + top.id + '&from=find">이 구성으로 견적 받기</a><button type="button" class="btn btn-line" data-freset>처음부터 다시</button></div>' +
+    '<p class="muted" style="margin-top:12px;font-size:14px">견적 문의서에 지금 고른 답을 옮겨 둘게요. 최종 금액은 인원과 구성을 협의한 뒤 견적서로 드려요.</p>';
+}
+function bindFind(){
+  FIND = {i:0, ans:{}}; findDraw();
+  var box = $('#find');
+  box.addEventListener('click', function(e){
+    var o = e.target.closest('[data-fv]'), q = FINDQ[FIND.i];
+    if(o && q){ var v = o.getAttribute('data-fv');
+      if(q.multi){ var l = FIND.ans[q.k] || []; if(v === 'unsure') l = ['unsure']; else { l = l.filter(function(x){ return x !== 'unsure'; }); l = l.indexOf(v) >= 0 ? l.filter(function(x){ return x !== v; }) : l.concat(v); } FIND.ans[q.k] = l; findDraw(); }
+      else { FIND.ans[q.k] = v; FIND.i++; setTimeout(findDraw, 140); o.classList.add('on'); }
+      return; }
+    if(e.target.closest('[data-fnext]')){ FIND.i++; findDraw(); return; }
+    if(e.target.closest('[data-fback]')){ FIND.i = Math.max(0, FIND.i - 1); findDraw(); return; }
+    if(e.target.closest('[data-freset]')){ FIND = {i:0, ans:{}}; findDraw(); window.scrollTo({top:0, behavior:'instant'}); }
+  });
+}
+function findStrip(){
+  return '<section class="section tight"><div class="wrap"><a class="fstrip" href="#find">' +
+    '<span class="fs-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>' +
+    '<span class="fs-t"><b>어떤 워크샵이 맞을지 모르겠다면</b><small>질문 다섯 개에 답하면 골라 드려요</small></span>' +
+    '<span class="btn btn-lime btn-sm fs-b">2분 만에 찾기</span></a></div></section>';
+}
+/* ===== 도입은 이렇게: 문의부터 당일 뒤까지 (지킬 수 있는 약속만 적음. 회신 기한은 LEAD_CONFIG.reply에 넣으면 표시) ===== */
+var BUY = [['01','문의','2분 찾기나 문의서로 회사·인원·시기만 알려 주세요.','아는 만큼만'],['02','제안서 · 견적','협의한 구성으로 제안서와 견적서를 보내 드려요. 세금계산서도 돼요.','따로 견적'],['03','확정 · 사전 진단','최종 인원은 3일 전까지. 3일 전에 보안·접속을 함께 확인해요.','D-3'],['04','당일 · 그 뒤','다음 날 HR에 1쪽 리포트를 보내고, 90일까지 따라가요.','24시간 · 90일']];
+function buySteps(){
+  var rp = (typeof LEAD_CONFIG !== 'undefined' && LEAD_CONFIG.reply) ? LEAD_CONFIG.reply : '';
+  return '<section class="section"><div class="wrap">' +
+    '<div class="sec-head"><div><p class="eyebrow">How it works</p><h2 class="h2 one">도입은 이렇게 진행돼요</h2></div><p class="lead">문의부터 워크샵 다음 날까지, 담당자가 할 일은 많지 않아요.</p></div>' +
+    '<ol class="buy">' + BUY.map(function(s, i){ return '<li><span class="by-no">' + s[0] + '</span><b>' + esc(s[1]) + '</b><p>' + esc(i === 0 && rp ? s[2] + ' ' + rp : s[2]) + '</p><span class="by-tag">' + esc(s[3]) + '</span></li>'; }).join('') + '</ol>' +
+    '<div class="btns" style="margin-top:28px"><a class="btn btn-lime" href="#find">2분 만에 찾기</a><a class="btn btn-line" href="#contact">워크샵 문의</a></div>' +
+  '</div></section>';
+}
+/* ===== 시즌: 연말·연초 찻자리 (#season). 11~2월엔 홈 맨 위에 띠 배너 ===== */
+var SEASON = [
+  {en:'Year-end', h:'한 해를 닫는 자리', lead:'한 해 동안 쌓인 일 하나를 에이전트에게 넘기고 마무리해요.', items:[['outdoor','연말 팀 워크샵을 교육 성과로 남기고 싶을 때'],['salon','고객·파트너를 초청하는 연말 모임으로'],['evening','리더 모임을 차 한 잔으로 닫고 싶을 때']]},
+  {en:'New year', h:'새해를 여는 자리', lead:'올해 맡길 일을 정하고, 첫 달부터 쓰기 시작해요.', items:[['office','팀이 올해 바꿀 업무 하나로 킥오프할 때'],['club','새해에 4개월 시즌을 함께 시작할 때'],['private','임원 워크숍·전략 회의를 열기 전에']]}
+];
+function seasonOn(){ var m = new Date().getMonth(); return m >= 10 || m <= 1; }
+function seasonBar(){
+  if(!seasonOn()) return '';
+  return '<a class="sbar" href="#season"><span class="sb-dot" aria-hidden="true"></span><b>연말·연초 찻자리</b><span class="sb-t">한 해를 닫고 새해를 여는 워크샵 모아 보기</span><span aria-hidden="true">→</span></a>';
+}
+function vSeason(){
+  return '<section class="hero lite">' +
+    '<div class="hero-copy"><p class="eyebrow">Season · 연말 · 연초</p><h1 class="h1 one" style="font-size:clamp(30px,3.2vw,46px)">한 해를 닫고, 새해를 여는 찻자리</h1>' +
+    '<p class="lead ol">한 해 동안 쌓인 일 하나를 에이전트에게 넘기고, 차 한 잔으로 마무리해요.</p>' +
+    '<div class="btns"><a class="btn btn-lime" href="#contact?from=season">시즌 견적 받기</a><a class="btn btn-line" href="#find">2분 만에 찾기</a></div></div>' +
+    ph('teaPour', 1600, '', true) +
+  '</section>' +
+  SEASON.map(function(s, k){ return '<section class="section' + (k ? ' paper' : '') + '"><div class="wrap">' +
+    '<div class="sec-head"><div><p class="eyebrow">' + s.en + '</p><h2 class="h2 one">' + esc(s.h) + '</h2></div><p class="lead">' + esc(s.lead) + '</p></div>' +
+    '<div class="wlist ss-list">' + s.items.map(function(x){ var w = wById(x[0]); return w ? '<div class="ss-it"><p class="ss-why">' + esc(x[1]) + '</p>' + wCard(w) + '</div>' : ''; }).join('') + '</div>' +
+  '</div></section>'; }).join('') +
+  '<section class="section tight"><div class="wrap" style="max-width:860px"><ul class="checks ss-notes">' +
+    '<li>진행일 8일 전까지는 한 번 수수료 없이 일정을 바꿀 수 있어요.</li>' +
+    '<li>최종 인원은 진행일 3일 전까지 알려 주면 돼요.</li>' +
+    '<li>견적서·세금계산서로 결재할 수 있어요.</li></ul></div></section>' +
+  buySteps();
+}
 /* 인원별 고르기: 상품 카드 + 인원 선택 (R8) */
 var PCARD = [['저녁 찻자리','4시간','20~30명','네 잔의 차와 파트너 에이전트','#w-evening'],['오후 반나절','5~6시간','20~30명','하루를 비우기 어려운 팀에','#w-office'],['숲속 하루','7시간','20~40명','숲에서 보내는 팀 워크샵','#w-outdoor'],['찻자리 클럽','4개월','20~30명','같은 멤버, 매달 한 단계씩','#w-club'],['차와 술 사이 살롱','3시간','12~24명','AI × 차 × 전통주의 저녁','#w-salon'],['AI 티 라운지','2시간','20~100명','컨퍼런스·타운홀 5분 체험','#contact'],['찻자리 강연','60~90분','30~400명','전사 행사, 차와 AI 토크','#contact'],['사계절 프로그램','분기 1회','20~30명','계절마다 에이전트 점검','#program'],['리더의 찻자리','4~5시간','4~12명 · 임원','대표·임원진만, 따로 견적','#w-private']];
 var PSIZE = [['임원 4~12명','프라이빗 · 살롱',[8,4]],['20~40명','1인 1에이전트 + 팀 공용',[0,1,2,3,7]],['40~100명','팀 단위 에이전트 · 5분 체험',[1,5]],['100~400명','시연 관람 · 대표 실습',[6,5]]];
@@ -1824,6 +1983,8 @@ function route(){
   else if(h.indexOf('enroll') === 0){ page('my'); app.innerHTML = vEnroll(); bindEnroll(h.split('?')[1] || ''); }
   else if((m = h.match(/^p-(.+)$/)) && cById(m[1])){ page('my'); app.innerHTML = vPlay(m[1]); bindPlay(m[1]); }
   else if(h === 'notes'){ page('day'); app.innerHTML = vNotes(); }
+  else if(h === 'find'){ page('contact'); app.innerHTML = vFind(); bindFind(); }
+  else if(h === 'season'){ page('workshop'); app.innerHTML = vSeason(); }
   else if((m = h.match(/^n-(.+)$/)) && nById(m[1])){ page('day'); app.innerHTML = vNote(nById(m[1])); }
   else if(h.indexOf('review') === 0){ page('contact'); app.innerHTML = vReview(h.split('?')[1] || ''); bindReview(); }
   else if(h.indexOf('contact') === 0){ page('contact'); app.innerHTML = vContact(h.split('?')[1] || ''); bindContact(); }
@@ -1847,7 +2008,7 @@ function route(){
    화면 코드는 '#workshop'처럼 써도 됨 → pathify가 '/workshop'으로 바꾸고, 클릭은 nav가 처리.
    file:// 로 열 때(검사 스크립트)는 예전처럼 # 주소로 동작. 예전 # 링크로 들어오면 실제 주소로 바꿔 줌. */
 var HASH_MODE = location.protocol === 'file:';
-var ROUTE_RE = /^(intro|home|workshop|program|online|team|contact|proposal|brief|learn|privacy|terms|ai-policy|refund|copyright|day|login|my|enroll|review|notes)(\?.*)?$|^[wctpn]-[a-z0-9-]+$/;
+var ROUTE_RE = /^(intro|home|workshop|program|online|team|contact|proposal|brief|learn|privacy|terms|ai-policy|refund|copyright|day|login|my|enroll|review|notes|find|season)(\?.*)?$|^[wctpn]-[a-z0-9-]+$/;
 function isRoute(t){ return ROUTE_RE.test(t || ''); }
 var BASE = document.documentElement.lang === 'en' ? '/en' : '';
 function routeUrl(t){ return HASH_MODE ? '#' + t : (t === 'intro' ? (BASE || '/') : BASE + '/' + t); }
@@ -1916,7 +2077,7 @@ function afterRoute(h){
   var hsh = location.hash.slice(1); if(!HASH_MODE && hsh && !isRoute(hsh)){ var el = document.getElementById(hsh); if(el) setTimeout(function(){ el.scrollIntoView({block:'start'}); }, 60); }
   window.dispatchEvent(new Event('routechange'));
 }
-function titleFor(h){ var w, c; if((w = h.match(/^w-(.+)$/)) && wById(w[1])) return wById(w[1]).title; if((c = h.match(/^[cp]-(.+)$/)) && cById(c[1])) return cById(c[1]).title; var n; if((n = h.match(/^n-(.+)$/)) && nById(n[1])) return nById(n[1]).title; return {notes:'읽을거리', review:'후기 남기기', learn:'온라인 강의 문의', day:'현장 기록', privacy:'개인정보처리방침', brief:'결재용 한 페이지', workshop:'워크샵', program:'정기프로그램', online:'온라인강의', team:'강사', contact:'워크샵 문의', proposal:'제안서 받기', login:'로그인', my:'내 학습', terms:'이용약관', refund:'취소·환불정책', 'ai-policy':'AI 이용정책', copyright:'저작권정책', enroll:'수강 등록'}[h.split('?')[0]] || ''; }
+function titleFor(h){ var w, c; if((w = h.match(/^w-(.+)$/)) && wById(w[1])) return wById(w[1]).title; if((c = h.match(/^[cp]-(.+)$/)) && cById(c[1])) return cById(c[1]).title; var n; if((n = h.match(/^n-(.+)$/)) && nById(n[1])) return nById(n[1]).title; return {find:'우리 팀에 맞는 워크샵 찾기', season:'연말·연초 찻자리', notes:'읽을거리', review:'후기 남기기', learn:'온라인 강의 문의', day:'현장 기록', privacy:'개인정보처리방침', brief:'결재용 한 페이지', workshop:'워크샵', program:'정기프로그램', online:'온라인강의', team:'강사', contact:'워크샵 문의', proposal:'제안서 받기', login:'로그인', my:'내 학습', terms:'이용약관', refund:'취소·환불정책', 'ai-policy':'AI 이용정책', copyright:'저작권정책', enroll:'수강 등록'}[h.split('?')[0]] || ''; }
 function wById(id){ for(var i = 0; i < W.length; i++) if(W[i].id === id) return W[i]; return null; }
 function cById(id){ for(var i = 0; i < C.length; i++) if(C[i].id === id) return C[i]; return null; }
 function who(keys){ return keys.map(function(k){ return T[k].nm; }).join(' · '); }
@@ -2015,7 +2176,7 @@ function vIntro(){
   '</div></section>';
 }
 function vHome(){
-  return '' +
+  return seasonBar() +
   '<section class="hero lite">' +
     '<div class="hero-copy">' +
       '<p class="hero-tag"><span aria-hidden="true"></span>CHA&amp;I · 차와 AI, 삶에 스미다.</p>' +
@@ -2051,7 +2212,7 @@ function vHome(){
       dayCell('notes','PROMISE','2주 약속 — 다음 2주에 해 볼 한 가지') + dayCell('bookLaptop','REPORT','결과 리포트 — 다음 날 HR 1쪽') +
     '</div>' +
   '</div></section>' +
-  sizeSection(false) +
+  sizeSection(false) + findStrip() + buySteps() +
 
   '<section class="section"><div class="wrap">' +
     '<div class="sec-head"><div><p class="eyebrow">Start here</p><h2 class="h2">세 가지로 시작해요</h2></div><p class="lead">한 번의 워크샵으로 맛보고, 1년 프로그램으로 이어 가고, 온라인으로 복습해요.</p></div>' +
@@ -2172,11 +2333,11 @@ function vWorkshop(){
   '<section style="padding:56px 0"><div class="wrap">' +
     '<div class="wl-head"><h2 class="ol">모든 워크샵 <span>' + W.length + '</span></h2><p class="ol">카드를 누르면 진행 순서와 강사를 볼 수 있어요</p></div>' +
     '<div class="wlist" id="wlist">' + W.map(wCard).join('') + '</div>' +
-  '</div></section>' + wCompare() +
+  '</div></section>' + findStrip() + wCompare() +
   '<section class="section paper"><div class="wrap">' +
     '<div class="sec-head"><div><p class="eyebrow">Compare</p><h2 class="h2 one">어떤 걸 고를까요</h2></div></div>' +
     planCards() +
-  '</div></section>' + salonSection() + sizeSection(true) + flowSection() + faqSection();
+  '</div></section>' + salonSection() + sizeSection(true) + buySteps() + flowSection() + faqSection();
 }
 /* 워크샵 비교: SaaS 플랜 카드 (docs/ui-guide.md R8) — 칸마다 한 줄 */
 var PLANS = {
@@ -3309,11 +3470,13 @@ function vContact(q){
   var L = savedLead() || {};
   var v = function(k){ return L[k] ? ' value="' + esc(L[k]) + '"' : ''; };
   var opts = [['','선택해 주세요']].concat(W.map(function(w){ return [w.id, w.title + ' (' + w.kind + ')']; }), [['annual','1년 정기프로그램'],['etc','아직 모르겠어요']]);
+  var fd = null, sz = /from=season/.test(q);
+  if(/from=find/.test(q)){ try { fd = JSON.parse(sessionStorage.getItem('chai_find') || 'null'); } catch(e){} }
   return '<section class="ct-hero">' + ph('teapot', 1800, '', true) + '<div class="wrap"><p class="eyebrow" style="color:var(--lime)">Let&#39;s have tea</p><p class="h2 one" style="color:#fff">차 한 잔 하면서 이야기 나눠요.</p></div></section>' +
   '<section class="section tight"><div class="wrap" style="max-width:880px">' +
     '<p class="eyebrow">Contact</p><h1 class="h1" style="font-size:clamp(32px,4.6vw,52px)">워크샵 문의</h1>' +
     '<p class="lead" style="margin:16px 0 12px">아는 만큼만 적어 주세요. 확인하는 대로 연락드리고, 확정되면 출강 3일 전에 사전 진단 폼을 따로 보내 드려요.</p>' +
-    '<p style="margin:0 0 32px"><a class="lnk" href="#proposal">제안서만 먼저 받고 싶다면 → 제안서 받기</a></p>' +
+    '<p style="margin:0 0 32px;display:flex;flex-wrap:wrap;gap:0 18px"><a class="lnk" href="#proposal">제안서만 먼저 받고 싶다면 → 제안서 받기</a><a class="lnk" href="#find">어떤 워크샵이 맞을지 모르겠다면 → 2분 찾기</a></p>' + (fd ? '<p class="fd-from">2분 찾기에서 고른 답을 아래 ‘하고 싶은 이야기’에 옮겨 놨어요. 고쳐도 돼요.</p>' : '') + (sz ? '<p class="fd-from">연말·연초 시즌 문의예요. 희망 시기만 적어 주시면 맞는 구성을 제안해 드려요.</p>' : '') +
     '<form class="form" data-form="contact" novalidate>' +
       '<label class="field">회사명 *<input name="company" required autocomplete="organization"' + v('company') + '><span class="err">회사명을 입력해 주세요</span></label>' +
       '<label class="field">담당자 성함 *<input name="name" required autocomplete="name"' + v('name') + '><span class="err">성함을 입력해 주세요</span></label>' +
@@ -3322,10 +3485,10 @@ function vContact(q){
       '<label class="field full">관심 있는 프로그램 *<select name="type" required>' + opts.map(function(o){ return '<option value="' + o[0] + '"' + (o[0] === type ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select><span class="err">하나를 골라 주세요</span></label>' +
       '<label class="field">예상 인원<input name="size" type="number" min="1" max="400" inputmode="numeric" placeholder="예: 25"></label>' +
       '<label class="field">희망 시기<input name="when" placeholder="예: 2027년 1월 중"></label>' +
-      '<label class="field full">장소<select name="place"><option value="">아직 모르겠어요</option><option>우리 회사 공간에서</option><option>외부 장소를 연결해 주세요</option></select></label>' +
+      '<label class="field full">장소<select name="place"><option value="">아직 모르겠어요</option><option' + (fd && fd.place === 'in' ? ' selected' : '') + '>우리 회사 공간에서</option><option' + (fd && fd.place === 'out' ? ' selected' : '') + '>외부 장소를 연결해 주세요</option></select></label>' +
       '<fieldset class="field full" style="border:0;padding:0;margin:0"><legend style="margin-bottom:8px">참가자 직무 (여러 개 선택)</legend><div class="chips">' + ['기획·PM','마케팅','영업·CS','HR','재무·총무','개발','경영진'].map(function(x){ return '<label><input type="checkbox" name="role" value="' + x + '">' + x + '</label>'; }).join('') + '</div></fieldset>' +
-      '<label class="field full">외부 AI 서비스(Claude 등) 사내 접속<select name="access"><option value="">잘 모르겠어요</option><option>가능해요</option><option>막혀 있어요</option><option>일부만 가능해요</option></select></label>' +
-      '<label class="field full">하고 싶은 이야기<textarea name="msg" placeholder="교육 목적, 예산 범위, 리트리트 희망 지역 등"></textarea><small class="hint">건강 정보, 주민등록번호 같은 민감한 정보는 적지 말아 주세요. 차·다과 관련 유의 사항은 일정이 확정된 뒤 따로 여쭤볼게요.</small></label>' +
+      '<label class="field full">외부 AI 서비스(Claude 등) 사내 접속<select name="access"><option value="">잘 모르겠어요</option><option' + (fd && fd.access === 'yes' ? ' selected' : '') + '>가능해요</option><option' + (fd && fd.access === 'no' ? ' selected' : '') + '>막혀 있어요</option><option>일부만 가능해요</option></select></label>' +
+      '<label class="field full">하고 싶은 이야기<textarea name="msg" placeholder="교육 목적, 예산 범위, 리트리트 희망 지역 등">' + (fd ? esc('[2분 찾기]\n' + fd.txt) : (sz ? '[연말·연초 시즌 문의]\n' : '')) + '</textarea><small class="hint">건강 정보, 주민등록번호 같은 민감한 정보는 적지 말아 주세요. 차·다과 관련 유의 사항은 일정이 확정된 뒤 따로 여쭤볼게요.</small></label>' +
       '<label class="full check"><input type="checkbox" name="proposal" checked><span>제안서도 함께 받을게요 (내부 검토용)</span></label>' +
       CONSENT +
       '<div class="full"><button class="btn btn-lime" type="submit">문의 보내기</button></div>' +
