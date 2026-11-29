@@ -30,15 +30,15 @@
 "d": "대표·임원진만 모이는 닫힌 찻자리. 남이 하는 시연을 보는 대신 내 업무로 내 에이전트를 직접 만들고, 차 네 잔을 마시는 동안 우리 회사의 AI 원칙을 함께 정해요. 누가 왔고 무슨 이야기를 나눴는지는 밖으로 나가지 않아요",
 "i": "img/field/tea-table.jpg"
 },
-"/c-ai-onboard": {
-"t": "AI 입사식 키트: 클로드 세팅 + 나의 AI 파트너",
-"d": "클로드를 쓸 때마다 처음부터 설명하고 있나요? 파일을 붙여 넣기만 하면 나를 아는 클로드가 되고, 반복 업무 하나를 맡은 AI 파트너가 출근해요.",
-"i": "img/u/desk-1600.webp"
+"/c-claude-1010": {
+"t": "클로드 10+10",
+"d": "하루 영상 5분, 따라 하기 10분. 열흘 뒤엔 설명하지 않아도 내 말투, 내 양식으로 일하는 클로드가 남아요.",
+"i": "img/c1010/cover.jpg"
 },
-"/c-vibe-web": {
-"t": "바이브코딩으로 내 웹 만들기",
-"d": "코딩을 몰라도 말로 만들어요. 이 사이트도 같은 방법으로 결제까지 직접 만들었어요. AI 파트너와 함께 내 웹페이지를 만들어 인터넷에 공개합니다.",
-"i": "img/u/laptops-1600.webp"
+"/c-vibe-1010": {
+"t": "바이브코딩 10+10",
+"d": "하루 영상 5분, 따라 하기 10분. 아이디어 한 줄이 폰에서 열리는 내 주소가 되고, 신청을 받고, 로그인까지 돼요.",
+"i": "img/v1010/cover.jpg"
 },
 "/c-agent-team": {
 "t": "혼자서 팀처럼 일하기: AI 에이전트 팀 세팅",
@@ -82,15 +82,15 @@
 "d": "A closed tea table for CEOs and executives only. Instead of watching someone else’s demo, each leader builds their own agent from their own work, and ",
 "i": "/img/field/tea-table.jpg"
 },
-"/c-ai-onboard": {
-"t": "AI Onboarding Kit: Claude setup + my AI partner",
-"d": "Explaining yourself to Claude from scratch every time? Paste in a few files and Claude knows you, and an AI partner starts work on one repetitive task",
-"i": "img/u/desk-1600.webp"
+"/c-claude-1010": {
+"t": "Claude 10+10",
+"d": "5 minutes of video and 10 minutes of hands-on a day. After ten days, you have a Claude that works in your voice and your formats without being told.",
+"i": "img/c1010/cover.jpg"
 },
-"/c-vibe-web": {
-"t": "Build my website with vibe coding",
-"d": "No coding, you build by talking. This very site, payments included, was made the same way. With your AI partner you build your own web page and put it",
-"i": "img/u/laptops-1600.webp"
+"/c-vibe-1010": {
+"t": "Vibe Coding 10+10",
+"d": "5 minutes of video and 10 minutes of hands-on a day. One line of an idea becomes your own address that opens on a phone, takes sign-ups, and has login",
+"i": "img/v1010/cover.jpg"
 },
 "/c-agent-team": {
 "t": "Work like a team on your own: setting up an AI agent team",

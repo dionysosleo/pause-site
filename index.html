@@ -7,6 +7,7 @@
 <meta name="description" content="기업 워크샵 「차를 우리고, AI를 키우다」 — 차 한 잔이 우러나는 동안 팀마다 AI 에이전트 하나. 저녁 찻자리 · 오후 사무실 · 숲속 하루 워크샵, 정기 프로그램, 온라인 강의. 이유진(Bayu) · 한성희(Simon) · 이준혁(Leo).">
 <meta name="theme-color" content="#F5F3EE">
 <meta name="naver-site-verification" content="bdcd5a9c26e2e61c8a7aa368e274b4e172b8d955">
+<meta name="robots" content="noindex, nofollow" data-seo-block>
 <link rel="canonical" id="canon" href="https://www.chaand.ai/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.chaand.ai/#org","name":"CHA&I","alternateName":"차앤아이","url":"https://www.chaand.ai/","logo":"https://www.chaand.ai/apple-touch-icon.png","image":"https://www.chaand.ai/og.png","slogan":"차와 AI, 삶에 스미다","description":"차(茶)와 AI 에이전트를 함께 다루는 기업 워크샵·정기 프로그램·온라인 강의","email":"help@chaandai.com","areaServed":"KR","knowsLanguage":"ko"},{"@type":"WebSite","@id":"https://www.chaand.ai/#site","url":"https://www.chaand.ai/","name":"CHA&I","inLanguage":"ko-KR","publisher":{"@id":"https://www.chaand.ai/#org"}}]}</script>
 <script type="application/ld+json" id="ldRoute"></script>
@@ -2083,7 +2084,7 @@ function afterRoute(h){
   var ot = document.querySelector('meta[property="og:title"]'); if(ot){ if(!ot.dataset.base) ot.dataset.base = ot.content; ot.content = titleFor(h) ? titleFor(h) + ' — CHA&I' : ot.dataset.base; }
   if(faq.length) ld = ld ? [].concat(ld, {'@context':'https://schema.org', '@type':'FAQPage', mainEntity:faq}) : {'@context':'https://schema.org', '@type':'FAQPage', mainEntity:faq};
   $('#ldRoute').textContent = ld ? JSON.stringify(ld) : '';
-  var notFound = /페이지를 찾을 수 없어요/.test($('#app').textContent.slice(0, 200)) || /^(login|my|p-|enroll|review)/.test(h), rb = document.querySelector('meta[name="robots"]');
+  var notFound = /페이지를 찾을 수 없어요/.test($('#app').textContent.slice(0, 200)) || /^(login|my|p-|enroll|review)/.test(h), rb = document.querySelector('meta[name="robots"]:not([data-seo-block])');
   if(notFound && !rb){ rb = document.createElement('meta'); rb.name = 'robots'; rb.content = 'noindex'; document.head.appendChild(rb); } else if(!notFound && rb) rb.remove();
   var hsh = location.hash.slice(1); if(!HASH_MODE && hsh && !isRoute(hsh)){ var el = document.getElementById(hsh); if(el) setTimeout(function(){ el.scrollIntoView({block:'start'}); }, 60); }
   window.dispatchEvent(new Event('routechange'));
