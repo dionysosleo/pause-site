@@ -2720,12 +2720,12 @@ function clsPkg(){
   return '<div class="cls-tbl-wrap"><table class="cls-tbl cls-pkg"><thead><tr><th scope="col"></th>' +
     CLS_PKGS.map(function(p){ return '<th scope="col"' + (p.on ? ' class="on"' : '') + '>' + (p.on ? '<i class="cls-pkg-pick">Recommended</i>' : '') + '<em>' + p.en + '</em><b>' + esc(p.nm) + '</b><small>' + p.n + ' · ' + esc(p.d) + '</small></th>'; }).join('') + '</tr></thead><tbody>' +
     CLS_PKG_ROWS.map(function(r){ return '<tr><th scope="row">' + esc(r[0]) + '</th>' + cell(r[1],0) + cell(r[2],1) + cell(r[3],2) + '</tr>'; }).join('') +
-    '<tr class="cls-tbl-price"><th scope="row">Price</th>' + CLS_PKGS.map(function(p){ return '<td' + (p.on ? ' class="on"' : '') + '><a class="btn ' + (p.on ? 'btn-lime' : 'btn-line') + ' cls-pkg-btn" href="#learn?t=make">Ask for pricing</a></td>'; }).join('') + '</tr>' +
+    '<tr class="cls-tbl-price"><th scope="row">Price</th>' + CLS_PKGS.map(function(p){ return '<td' + (p.on ? ' class="on"' : '') + '><a class="btn ' + (p.on ? 'btn-lime' : 'btn-line') + ' cls-pkg-btn" href="#learn?t=make&c=' + p.k + '">Ask for pricing</a></td>'; }).join('') + '</tr>' +
     '</tbody></table></div>' +
     '<div class="cls-pkg-m">' + CLS_PKGS.map(function(p, i){
       return '<div class="cls-pkg-c' + (p.on ? ' on' : '') + '">' + (p.on ? '<i class="cls-pkg-pick">Recommended</i>' : '') + '<em>' + p.en + '</em><b>' + esc(p.nm) + '</b><small>' + p.n + ' · ' + esc(p.d) + '</small><ul>' +
         CLS_PKG_ROWS.filter(function(r){ return r[i + 1] !== 0; }).map(function(r){ var v = r[i + 1]; return '<li><span>' + esc(r[0]) + '</span>' + (v === 1 ? '<span class="cls-y" aria-label="Included">✓</span>' : '<span>' + esc(v) + '</span>') + '</li>'; }).join('') +
-        '</ul><a class="btn ' + (p.on ? 'btn-lime' : 'btn-line') + ' cls-pkg-btn" href="#learn?t=make">Ask for pricing</a></div>';
+        '</ul><a class="btn ' + (p.on ? 'btn-lime' : 'btn-line') + ' cls-pkg-btn" href="#learn?t=make&c=' + p.k + '">Ask for pricing</a></div>';
     }).join('') + '</div>';
 }
 function vtone(m, t, d){ return '<li><span>' + m + '</span><b class="ol">' + t + '</b><p class="ol">' + d + '</p></li>'; }
@@ -3845,6 +3845,7 @@ function learnFields(t, cid){
   var vod = C;
   if(t === 'make') return person.concat([
     lfield('Phone', 'phone', {type:'tel', ac:'tel'}),
+    lfield('Package of interest', 'pkg', {sel:cid || '', select:[['','Not sure yet'],['tasting','CHA&I Tasting · 10 lessons'],['signature','CHA&I Signature · 20 lessons'],['collection','CHA&I Collection · 30 lessons']]}),
     lfield('Course topic', 'topic', {req:1, full:1, ph:'e.g. First-meeting conversations for new sales staff', err:'Please enter the course topic'}),
     lfield('Target learners', 'target', {ph:'e.g. office workers in their first year'}),
     lfield('Preferred timing', 'when', {select:[['','Please select'],'Within a month','Within 2–3 months','Not sure about timing yet']}),
@@ -3906,7 +3907,7 @@ function bindLearn(){
   var t = f.getAttribute('data-t'), L = LEARN[t];
   bindForm(f, function(){
     var d = new FormData(f), data = {kind:'Online · ' + L.nm, channel:'online', type:t}, lines = [];
-    var label = {topic:'Course topic', target:'Target learners', ready:'What you have ready', company:'Company', name:(t === 'course' || t === 'cohort') ? 'Name' : 'Contact', email:'Email', phone:'Phone', role:'Department / title', course:'Course of interest', ask:'Questions', when:'Preferred timing', job:'Role', level:'AI experience', slot:'Available times', size:'Group size', plan:'Format', access:'AI access', pay:'Payment and receipts', pkg:'Package', place:'Venue', proposal:'Proposal needed', msg:'Content'};
+    var label = {pkg:'Package of interest', topic:'Course topic', target:'Target learners', ready:'What you have ready', company:'Company', name:(t === 'course' || t === 'cohort') ? 'Name' : 'Contact', email:'Email', phone:'Phone', role:'Department / title', course:'Course of interest', ask:'Questions', when:'Preferred timing', job:'Role', level:'AI experience', slot:'Available times', size:'Group size', plan:'Format', access:'AI access', pay:'Payment and receipts', pkg:'Package', place:'Venue', proposal:'Proposal needed', msg:'Content'};
     $$('input,select,textarea', f).forEach(function(el){
       var k = el.name; if(!k || k === 'website' || data.hasOwnProperty(k)) return;
       var v;

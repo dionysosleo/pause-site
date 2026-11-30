@@ -2871,12 +2871,12 @@ function clsPkg(){
   return '<div class="cls-tbl-wrap"><table class="cls-tbl cls-pkg"><thead><tr><th scope="col"></th>' +
     CLS_PKGS.map(function(p){ return '<th scope="col"' + (p.on ? ' class="on"' : '') + '>' + (p.on ? '<i class="cls-pkg-pick">추천</i>' : '') + '<em>' + p.en + '</em><b>' + esc(p.nm) + '</b><small>' + p.n + ' · ' + esc(p.d) + '</small></th>'; }).join('') + '</tr></thead><tbody>' +
     CLS_PKG_ROWS.map(function(r){ return '<tr><th scope="row">' + esc(r[0]) + '</th>' + cell(r[1],0) + cell(r[2],1) + cell(r[3],2) + '</tr>'; }).join('') +
-    '<tr class="cls-tbl-price"><th scope="row">가격</th>' + CLS_PKGS.map(function(p){ return '<td' + (p.on ? ' class="on"' : '') + '><a class="btn ' + (p.on ? 'btn-lime' : 'btn-line') + ' cls-pkg-btn" href="#learn?t=make">가격 문의</a></td>'; }).join('') + '</tr>' +
+    '<tr class="cls-tbl-price"><th scope="row">가격</th>' + CLS_PKGS.map(function(p){ return '<td' + (p.on ? ' class="on"' : '') + '><a class="btn ' + (p.on ? 'btn-lime' : 'btn-line') + ' cls-pkg-btn" href="#learn?t=make&c=' + p.k + '">가격 문의</a></td>'; }).join('') + '</tr>' +
     '</tbody></table></div>' +
     '<div class="cls-pkg-m">' + CLS_PKGS.map(function(p, i){
       return '<div class="cls-pkg-c' + (p.on ? ' on' : '') + '">' + (p.on ? '<i class="cls-pkg-pick">추천</i>' : '') + '<em>' + p.en + '</em><b>' + esc(p.nm) + '</b><small>' + p.n + ' · ' + esc(p.d) + '</small><ul>' +
         CLS_PKG_ROWS.filter(function(r){ return r[i + 1] !== 0; }).map(function(r){ var v = r[i + 1]; return '<li><span>' + esc(r[0]) + '</span>' + (v === 1 ? '<span class="cls-y" aria-label="포함">✓</span>' : '<span>' + esc(v) + '</span>') + '</li>'; }).join('') +
-        '</ul><a class="btn ' + (p.on ? 'btn-lime' : 'btn-line') + ' cls-pkg-btn" href="#learn?t=make">가격 문의</a></div>';
+        '</ul><a class="btn ' + (p.on ? 'btn-lime' : 'btn-line') + ' cls-pkg-btn" href="#learn?t=make&c=' + p.k + '">가격 문의</a></div>';
     }).join('') + '</div>';
 }
 function vtone(m, t, d){ return '<li><span>' + m + '</span><b class="ol">' + t + '</b><p class="ol">' + d + '</p></li>'; }
@@ -4113,6 +4113,7 @@ function learnFields(t, cid){
   var vod = C;
   if(t === 'make') return person.concat([
     lfield('연락처', 'phone', {type:'tel', ac:'tel'}),
+    lfield('관심 패키지', 'pkg', {sel:cid || '', select:[['','아직 모르겠어요'],['tasting','CHA&I 테이스팅 · 10강'],['signature','CHA&I 시그니처 · 20강'],['collection','CHA&I 컬렉션 · 30강']]}),
     lfield('강의 주제', 'topic', {req:1, full:1, ph:'예: 신입 영업사원을 위한 첫 미팅 대화법', err:'강의 주제를 적어 주세요'}),
     lfield('수강 대상', 'target', {ph:'예: 입사 1년 차 직장인'}),
     lfield('희망 시기', 'when', {select:[['','선택해 주세요'],'한 달 안','2~3개월 안','시기는 아직 몰라요']}),
@@ -4174,7 +4175,7 @@ function bindLearn(){
   var t = f.getAttribute('data-t'), L = LEARN[t];
   bindForm(f, function(){
     var d = new FormData(f), data = {kind:'온라인 · ' + L.nm, channel:'online', type:t}, lines = [];
-    var label = {topic:'강의 주제', target:'수강 대상', ready:'준비된 것', company:'회사', name:(t === 'course' || t === 'cohort') ? '성함' : '담당자', email:'이메일', phone:'연락처', role:'부서·직책', course:'관심 강의', ask:'궁금한 점', when:'희망 시기', job:'하는 일', level:'AI 경험', slot:'가능한 시간', size:'인원', plan:'형태', access:'AI 접속', pay:'결제·증빙', pkg:'패키지', place:'장소', proposal:'제안서 필요', msg:'내용'};
+    var label = {pkg:'관심 패키지', topic:'강의 주제', target:'수강 대상', ready:'준비된 것', company:'회사', name:(t === 'course' || t === 'cohort') ? '성함' : '담당자', email:'이메일', phone:'연락처', role:'부서·직책', course:'관심 강의', ask:'궁금한 점', when:'희망 시기', job:'하는 일', level:'AI 경험', slot:'가능한 시간', size:'인원', plan:'형태', access:'AI 접속', pay:'결제·증빙', pkg:'패키지', place:'장소', proposal:'제안서 필요', msg:'내용'};
     $$('input,select,textarea', f).forEach(function(el){
       var k = el.name; if(!k || k === 'website' || data.hasOwnProperty(k)) return;
       var v;

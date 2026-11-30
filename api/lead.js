@@ -83,7 +83,7 @@ module.exports = async (req, res) => {
   if (id && sheetOk) await S.rest('PATCH', 'leads?id=eq.' + id, { sheet_ok: true }, 'return=minimal');
   if (id && !sheetOk && kind !== '사전 진단') await OPS.alert('lead_sheet_fail', 'L' + id, '새 접수 (시트 저장 실패, 관리자 화면에는 있어요) · ' + kind, [['회사', d.company || '-'], ['이름', d.name || '-'], ['이메일', email]], '/admin#leads');
   /* 받은 사람에게 접수 확인 메일 (메일 서버가 연결돼 있을 때만, 실패해도 접수는 그대로) */
-  if ((id || sheetOk) && MAIL.ready() && (kind === '워크샵 문의' || kind === '제안서 요청')) {
+  if ((id || sheetOk) && MAIL.ready() && (kind === '워크샵 문의' || kind.indexOf('CHA&I 워크샵 문의') === 0 || kind === '제안서 요청')) {
     try { await MAIL.leadAck({ email, kind, name: clip(d.name, 80), company: clip(d.company, 120), program: clip(d.program, 120), size: clip(d.size, 20), when: clip(d.when, 60), estimate: clip(d.estimate, 30), proposalUrl: process.env.PROPOSAL_URL || '' }); } catch (e) { console.error('lead ack', e && e.message); }
   }
   return (id || sheetOk) ? out(200, 'ok') : out(502, 'fail');
