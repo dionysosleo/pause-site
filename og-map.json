@@ -44,6 +44,11 @@
 "t": "하루 한 잔 홈티, 그리고 나만의 차 브랜드",
 "d": "내 하루에 맞는 차 한 잔을 찾고, 그 차를 내 이름의 첫 상품까지 만들어요. 블렌딩은 티 디렉터와, 이름·라벨·알리기는 AI와 함께해요.",
 "i": "img/u/teaPour-1600.webp"
+},
+"/class": {
+"t": "CHA&I 클래스",
+"d": "가진 대본·전자책·자료로, 촬영 없이 바로 판매할 강의를 만들어요.",
+"i": "img/genre/general.jpg"
 }
 },
 "en": {
@@ -91,6 +96,11 @@
 "t": "A cup a day at home, and your own tea brand",
 "d": "Find the cup that fits your day, then turn it into your first product under your own name. Blend with a tea director; name, label and promote it with ",
 "i": "img/u/teaPour-1600.webp"
+},
+"/class": {
+"t": "CHA&I Class",
+"d": "From the scripts, e-books and materials you have, we make a course ready to sell, with no filming.",
+"i": "img/genre/general.jpg"
 }
 }
 }
