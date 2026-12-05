@@ -2020,6 +2020,8 @@ function vSoon(){
    vProgram() and related code are kept. To bring it back: set PROGRAM_HIDDEN = false,
    메뉴·홈 문구는 git 브랜치 backup/program-2026-11-30 (숨기기 직전 상태)에서 되살려요. */
 var PROGRAM_HIDDEN = true;
+var COURSE_HIDDEN = true;
+function cList(){ return COURSE_HIDDEN ? [] : C; }
 function route(){
   var h = curRoute();
   var m, anchor = !isRoute(h) && document.getElementById(h);
@@ -2034,6 +2036,7 @@ function route(){
   else if(h === 'online'){ nav(routeUrl('class'), true); return; }
   else if(h === 'class'){ page('class'); app.innerHTML = vClass(); }
   else if(h === 'c-ai-onboard' || h === 'c-vibe-web'){ nav(routeUrl(h === 'c-ai-onboard' ? 'c-claude-1010' : 'c-vibe-1010'), true); return; }
+  else if(COURSE_HIDDEN && /^c-/.test(h)){ nav(routeUrl('class'), true); return; }
   else if((m = h.match(/^c-(.+)$/)) && FRAG[m[1]] && !BASE){ page('course'); app.innerHTML = vCFrag(m[1]); bindCFrag(m[1]); }
   else if((m = h.match(/^c-(.+)$/)) && cBySlug(m[1])){ var cs = cBySlug(m[1]); page('course'); app.innerHTML = vCourse(cs) + cBar(cs); bindCourse(cs); detailNav('#online', 'Online courses', cs.title); }
   else if((m = h.match(/^c-(.+)$/)) && cById(m[1])){ page('course'); app.innerHTML = vCourse(cById(m[1])) + cBar(cById(m[1])); bindCourse(cById(m[1])); detailNav('#online', 'Online courses', cById(m[1]).title); }
@@ -2046,6 +2049,7 @@ function route(){
   else if(/^contact\?type=(online|package)/.test(h)){ nav(routeUrl('learn?t=' + (h.indexOf('package') > 0 ? 'package' : 'group')), true); return; }
   else if(h.indexOf('login') === 0){ page('login'); app.innerHTML = vLogin(h.split('?')[1] || ''); bindLogin(); }
   else if(h === 'my'){ page('my'); app.innerHTML = vMy(); bindMy(); }
+  else if(h.indexOf('enroll') === 0 && COURSE_HIDDEN){ nav(routeUrl('class'), true); return; }
   else if(h.indexOf('enroll') === 0){ page('my'); app.innerHTML = vEnroll(); bindEnroll(h.split('?')[1] || ''); }
   else if((m = h.match(/^p-(.+)$/)) && cById(m[1])){ page('my'); app.innerHTML = vPlay(m[1]); bindPlay(m[1]); }
   else if(h === 'notes'){ page('day'); app.innerHTML = vNotes(); }

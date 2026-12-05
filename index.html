@@ -1607,7 +1607,7 @@ html[lang=en] .wpick a{grid-template-columns:108px minmax(0,1fr) auto 16px}
   </div>
   <div class="mega" id="mega" aria-hidden="true">
     <div class="mega-in" data-mm-p="workshop"><div class="mega-c"><p>워크샵 고르기</p><a href="#workshop">모든 워크샵</a><a href="#find">2분 만에 워크샵 찾기</a><a href="#season">연말·연초 찻자리</a></div><div class="mega-c"><p>인원·시간별</p><a href="#w-evening">CHA&amp;I 살롱 · 4시간</a><a href="#w-office">CHA&amp;I 블렌드 · 반나절</a><a href="#w-outdoor">CHA&amp;I 브루 · 하루</a><a href="#w-party">CHA&amp;I 인퓨전 · 대규모</a><a href="#w-private">CHA&amp;I 퍼스트클래스 · 임원</a></div><div class="mega-c"><p>도입 준비</p><a href="#contact">워크샵 문의</a><a href="#proposal">제안서 받기</a><a href="#brief">한 장 요약</a></div></div>
-    <div class="mega-in" data-mm-p="class"><div class="mega-c"><p>강의 제작</p><a href="#class">CHA&amp;I 클래스</a><a href="#learn?t=make">강의 제작 신청하기</a></div><div class="mega-c"><p>무료 온라인 강의</p><a href="#c-claude-1010">클로드 10+10</a><a href="#c-vibe-1010">바이브코딩 10+10</a></div><div class="mega-c"><p>내 강의</p><a href="#my">내 학습</a></div></div>
+    <div class="mega-in" data-mm-p="class"><div class="mega-c"><p>강의 제작</p><a href="#class">CHA&amp;I 클래스</a><a href="#learn?t=make">강의 제작 신청하기</a></div><div class="mega-c"><p>내 강의</p><a href="#my">내 학습</a></div></div>
     <div class="mega-in" data-mm-p="intro"><div class="mega-c"><p>CHA&amp;I</p><a href="#intro">CHA&amp;I 소개</a><a href="#home">한눈에 보기</a></div><div class="mega-c"><p>더 알아보기</p><a href="#notes">읽을거리</a><a href="#brief">한 장 요약</a></div><div class="mega-c"><p>함께하기</p><a href="#contact">CHA&amp;I 문의</a></div></div>
     <div class="mega-in" data-mm-p="team"><div class="mega-c"><p>강사</p><a href="#team">강사 전체</a></div><div class="mega-c"><p>함께하는 사람</p><a href="#t-han">한성희 · AI COACH</a><a href="#t-jun">이준혁 · AGENT BUILDER</a><a href="#t-lee">이유진 · TEA DIRECTOR</a></div></div>
     <div class="mega-in" data-mm-p="day"><div class="mega-c"><p>현장</p><a href="#day">현장 기록</a></div><div class="mega-c"><p>읽을거리</p><a href="#notes">읽을거리 모아 보기</a></div></div>
@@ -2146,6 +2146,10 @@ function vSoon(){
    vProgram()과 관련 코드는 그대로 두었어요. 다시 꺼낼 때: PROGRAM_HIDDEN = false 로 바꾸고,
    메뉴·홈 문구는 git 브랜치 backup/program-2026-11-30 (숨기기 직전 상태)에서 되살려요. */
 var PROGRAM_HIDDEN = true;
+/* 무료 온라인 강의(클로드 10+10·바이브코딩 10+10) 숨김 (2026-12-01 CEO). 메뉴·추천·후기 목록에서 빼고, 강의 주소는 CHA&I 클래스로 보내요.
+   이미 등록한 회원의 재생(#p-…)과 내 학습은 그대로예요. 다시 꺼낼 때: false 로 바꾸고 클래스 메뉴에 무료 온라인 강의 열을 되살려요. */
+var COURSE_HIDDEN = true;
+function cList(){ return COURSE_HIDDEN ? [] : C; }
 function route(){
   var h = curRoute();
   var m, anchor = !isRoute(h) && document.getElementById(h);
@@ -2161,6 +2165,7 @@ function route(){
   else if(h === 'class'){ page('class'); app.innerHTML = vClass(); }
   else if((m = h.match(/^x-(.+)$/)) && XFRAG[m[1]]){ page('class'); app.innerHTML = vXFrag(m[1]); bindXFrag(m[1]); }
   else if(h === 'c-ai-onboard' || h === 'c-vibe-web'){ nav(routeUrl(h === 'c-ai-onboard' ? 'c-claude-1010' : 'c-vibe-1010'), true); return; }
+  else if(COURSE_HIDDEN && /^c-/.test(h)){ nav(routeUrl('class'), true); return; }
   else if((m = h.match(/^c-(.+)$/)) && FRAG[m[1]] && !BASE){ page('course'); app.innerHTML = vCFrag(m[1]); bindCFrag(m[1]); }
   else if((m = h.match(/^c-(.+)$/)) && cBySlug(m[1])){ var cs = cBySlug(m[1]); page('course'); app.innerHTML = vCourse(cs) + cBar(cs); bindCourse(cs); detailNav('#online', '온라인강의', cs.title); }
   else if((m = h.match(/^c-(.+)$/)) && cById(m[1])){ page('course'); app.innerHTML = vCourse(cById(m[1])) + cBar(cById(m[1])); bindCourse(cById(m[1])); detailNav('#online', '온라인강의', cById(m[1]).title); }
@@ -2173,6 +2178,7 @@ function route(){
   else if(/^contact\?type=(online|package)/.test(h)){ nav(routeUrl('learn?t=' + (h.indexOf('package') > 0 ? 'package' : 'group')), true); return; }
   else if(h.indexOf('login') === 0){ page('login'); app.innerHTML = vLogin(h.split('?')[1] || ''); bindLogin(); }
   else if(h === 'my'){ page('my'); app.innerHTML = vMy(); bindMy(); }
+  else if(h.indexOf('enroll') === 0 && COURSE_HIDDEN){ nav(routeUrl('class'), true); return; }
   else if(h.indexOf('enroll') === 0){ page('my'); app.innerHTML = vEnroll(); bindEnroll(h.split('?')[1] || ''); }
   else if((m = h.match(/^p-(.+)$/)) && cById(m[1])){ page('my'); app.innerHTML = vPlay(m[1]); bindPlay(m[1]); }
   else if(h === 'notes'){ page('day'); app.innerHTML = vNotes(); bindNotes(); }
@@ -2952,7 +2958,7 @@ function vClass(){
   '</div></section>' +
   '<section class="section" style="text-align:center"><div class="wrap" style="max-width:720px">' +
     '<h2 class="h2 one">써 둔 내용, 이번엔 강의로.</h2>' +
-    '<p class="lead ol" style="margin-top:12px">대본 또는 전자책과 1분 목소리 샘플을 보내 주세요.<br>1강을 먼저 만들고, 전체 강의로 이어가요.</p>' +
+    '<p class="lead" style="margin-top:12px">대본 또는 전자책과 1분 목소리 샘플을 보내 주세요.<br>1강을 먼저 만들고, 전체 강의로 이어가요.</p>' +
     clsCta(true) +
   '</div></section>';
 }
@@ -3352,7 +3358,7 @@ function bindNote(){
 }
 /* ===== 후기 남기기 (워크샵 끝에 QR로 열기: /review?w=evening) — 비공개 저장, 관리자가 확인 후 공개 ===== */
 function vReview(q){
-  var wid = (q.match(/w=([a-z0-9-]+)/) || [])[1] || '', progs = W.map(function(w){ return [w.id, w.title]; }).concat(C.map(function(c){ return [cHref(c).slice(1), c.title]; }));
+  var wid = (q.match(/w=([a-z0-9-]+)/) || [])[1] || '', progs = W.map(function(w){ return [w.id, w.title]; }).concat(cList().map(function(c){ return [cHref(c).slice(1), c.title]; }));
   return '<section class="section tight"><div class="wrap" style="max-width:640px">' +
     '<p class="eyebrow">Review</p><h1 class="h1" style="font-size:clamp(30px,4.4vw,46px)">오늘 어떠셨어요?</h1>' +
     '<p class="lead" style="margin:14px 0 26px">한두 문장이면 충분해요. 남겨 주신 후기는 운영진이 먼저 읽고, 공개에 동의한 것만 사이트에 올려요.</p>' +
@@ -3705,7 +3711,7 @@ function myDash(c, u){
             '<div class="my-bar" role="progressbar" aria-valuenow="' + v + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + v + '%"></i></div>' +
             '<div class="my-c-bot"><span class="muted">진도 ' + v + '%</span><a class="btn btn-lime btn-sm" href="#p-' + esc(e.course_id) + '">' + (v ? '이어 보기' : '시작하기') + '</a></div></li>'; }).join('') + '</ul>'
       : '<div class="my-empty"><p class="my-empty-t">아직 수강 중인 강의가 없어요</p><p class="muted">강의를 사면 여기에서 바로 이어 볼 수 있어요.</p></div>' +
-        '<p class="my-sub">이런 강의가 있어요</p><ul class="my-reco">' + C.map(function(x){ var it = sale(x.opts[0]);
+        (cList().length ? '<p class="my-sub">이런 강의가 있어요</p>' : '') + '<ul class="my-reco">' + cList().map(function(x){ var it = sale(x.opts[0]);
           return '<li><a href="' + esc(cHref(x)) + '"><span class="my-tag">' + esc(x.level) + '</span><b class="ol">' + esc(x.title) + '</b><span class="muted ol">' + esc(x.short) + '</span>' + (it ? '<span class="my-price">' + priceTxt(it) + '</span>' : '') + '</a></li>'; }).join('') + '</ul>';
     var orders = od.length
       ? '<ul class="my-rows">' + od.map(function(o){ var it = SHOP && SHOP[o.item_id];
