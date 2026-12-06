@@ -1616,7 +1616,7 @@ html[lang="en"] .plan .pf li.lv{grid-template-columns:8.6em minmax(0,1fr)}html[l
   </div>
   <div class="mega" id="mega" aria-hidden="true">
     <div class="mega-in" data-mm-p="workshop"><div class="mega-c"><p>Choose a workshop</p><a href="#workshop">All workshops</a><a href="#find">Find a workshop in 2 minutes</a><a href="#season">Year-end & New-year tea</a></div><div class="mega-c"><p>By group size and time</p><a href="#w-evening">CHA&amp;I Salon · 4 hours</a><a href="#w-office">CHA&amp;I Blend · Half day</a><a href="#w-outdoor">CHA&amp;I Brew · Full day</a><a href="#w-party">CHA&amp;I Infusion · Large groups</a><a href="#w-private">CHA&amp;I First Class · executives</a></div><div class="mega-c"><p>Getting ready</p><a href="#contact">Workshop inquiry</a><a href="#proposal">Get the brochure</a><a href="#brief">One-page summary</a></div></div>
-    <div class="mega-in" data-mm-p="class"><div class="mega-c"><p>Course production</p><a href="#class">CHA&amp;I Class</a><a href="#learn?t=make">Request course production</a></div><div class="mega-c"><p>My courses</p><a href="#my">My learning</a></div></div>
+    <div class="mega-in" data-mm-p="class"><div class="mega-c"><p>Course production</p><a href="#class">CHA&amp;I Class</a><a href="#learn?t=make">Request course production</a></div></div>
     <div class="mega-in" data-mm-p="intro"><div class="mega-c"><p>CHA&amp;I</p><a href="#intro">About CHA&amp;I</a><a href="#home">At a glance</a></div><div class="mega-c"><p>Learn more</p><a href="#notes">Notes</a><a href="#brief">One-page summary</a></div><div class="mega-c"><p>Work with us</p><a href="#contact">Contact CHA&amp;I</a></div></div>
     <div class="mega-in" data-mm-p="team"><div class="mega-c"><p>Hosts</p><a href="#team">All instructors</a></div><div class="mega-c"><p>Who we are</p><a href="#t-han">Sunghee Han · AI COACH</a><a href="#t-jun">Junhyuck Lee · AGENT BUILDER</a><a href="#t-lee">Yoojin Lee · TEA DIRECTOR</a></div></div>
     <div class="mega-in" data-mm-p="day"><div class="mega-c"><p>In the field</p><a href="#day">Field notes</a></div><div class="mega-c"><p>Notes</p><a href="#notes">All reading</a></div></div>
@@ -2159,9 +2159,9 @@ var PROGRAM_HIDDEN = true;
    이미 등록한 회원의 재생(#p-…)과 내 학습은 그대로예요. 다시 꺼낼 때: false 로 바꾸고 클래스 메뉴에 무료 온라인 강의 열을 되살려요. */
 var COURSE_HIDDEN = true;
 function cList(){ return COURSE_HIDDEN ? [] : C; }
-/* 회원 기능(로그인·가입·내 학습·강의 재생) 숨김 (2026-12-06 CEO). 머리글 로그인 링크를 빼고 회원 주소는 홈으로 보내요.
-   후기는 익명 후기만 받아요. 코드는 그대로 두었어요. 다시 꺼낼 때: false 로 바꿔요. */
-var MEMBER_HIDDEN = true;
+/* 내 학습(강의 재생·진도·재생 기기) 숨김 (2026-12-06 CEO). 회원가입·로그인과 마이페이지(주문 내역·내 후기·계정 설정)는 그대로 써요.
+   전자책·책 판매, 오프라인 강의 결제도 회원 주문으로 이어져요. 강의 재생 주소(#p-…)와 강의 등록은 홈으로 보내요. 다시 꺼낼 때: false */
+var LEARN_HIDDEN = true;
 function route(){
   var h = curRoute();
   var m, anchor = !isRoute(h) && document.getElementById(h);
@@ -2188,7 +2188,7 @@ function route(){
   else if(h === 'proposal'){ page('contact'); app.innerHTML = vProposal(); bindProposal(); }
   else if(h.indexOf('learn') === 0){ page('learn'); app.innerHTML = vLearn(h.split('?')[1] || ''); bindLearn(); }
   else if(/^contact\?type=(online|package)/.test(h)){ nav(routeUrl('learn?t=' + (h.indexOf('package') > 0 ? 'package' : 'group')), true); return; }
-  else if(MEMBER_HIDDEN && (h.indexOf('login') === 0 || h === 'my' || h.indexOf('enroll') === 0 || /^p-/.test(h))){ nav(routeUrl('home'), true); return; }
+  else if(LEARN_HIDDEN && (h.indexOf('enroll') === 0 || /^p-/.test(h))){ nav(routeUrl('home'), true); return; }
   else if(h.indexOf('login') === 0){ page('login'); app.innerHTML = vLogin(h.split('?')[1] || ''); bindLogin(); }
   else if(h === 'my'){ page('my'); app.innerHTML = vMy(); bindMy(); }
   else if(h.indexOf('enroll') === 0 && COURSE_HIDDEN){ nav(routeUrl('class'), true); return; }
@@ -2289,7 +2289,7 @@ function afterRoute(h){
   var hsh = location.hash.slice(1); if(!HASH_MODE && hsh && !isRoute(hsh)){ var el = document.getElementById(hsh); if(el) setTimeout(function(){ el.scrollIntoView({block:'start'}); }, 60); }
   window.dispatchEvent(new Event('routechange'));
 }
-function titleFor(h){ if(SITE_SOON && !soonOpen(h)) return 'Coming soon'; var w, c; if((w = h.match(/^w-(.+)$/)) && wById(w[1])) return wById(w[1]).title; if((c = h.match(/^[cp]-(.+)$/)) && (cById(c[1]) || cBySlug(c[1]))) return (cById(c[1]) || cBySlug(c[1])).title; var n; if((n = h.match(/^n-(.+)$/)) && nById(n[1])) return nById(n[1]).title; return {find:'Find the right workshop for your team', season:'Year-end & New-year tea', notes:'Notes', review:'Leave a review', learn:'Course production consultation', day:'Field notes', privacy:'Privacy Policy', brief:'One page for approval', workshop:'CHA&I Workshops', program:'Programs', online:'CHA&I Class', class:'CHA&I Class', team:'Hosts', contact:'Contact CHA&I', proposal:'Get the brochure', login:'Log in', my:'My learning', terms:'Terms of Service', refund:'Cancellation & Refund Policy', 'ai-policy':'AI Use Policy', copyright:'Copyright Policy', enroll:'Enroll'}[h.split('?')[0]] || ''; }
+function titleFor(h){ if(SITE_SOON && !soonOpen(h)) return 'Coming soon'; var w, c; if((w = h.match(/^w-(.+)$/)) && wById(w[1])) return wById(w[1]).title; if((c = h.match(/^[cp]-(.+)$/)) && (cById(c[1]) || cBySlug(c[1]))) return (cById(c[1]) || cBySlug(c[1])).title; var n; if((n = h.match(/^n-(.+)$/)) && nById(n[1])) return nById(n[1]).title; return {find:'Find the right workshop for your team', season:'Year-end & New-year tea', notes:'Notes', review:'Leave a review', learn:'Course production consultation', day:'Field notes', privacy:'Privacy Policy', brief:'One page for approval', workshop:'CHA&I Workshops', program:'Programs', online:'CHA&I Class', class:'CHA&I Class', team:'Hosts', contact:'Contact CHA&I', proposal:'Get the brochure', login:'Log in', my:'My account', terms:'Terms of Service', refund:'Cancellation & Refund Policy', 'ai-policy':'AI Use Policy', copyright:'Copyright Policy', enroll:'Enroll'}[h.split('?')[0]] || ''; }
 function wById(id){ for(var i = 0; i < W.length; i++) if(W[i].id === id) return W[i]; return null; }
 /* 강의 주소: slug가 있으면 그걸로 (클로드 10+10 = c-claude-1010, 내부 id는 ai-onboard 유지) */
 /* 강의 대표 이미지(움직임): 움직임 줄이기 설정이면 정지 이미지 */
@@ -3402,15 +3402,14 @@ function bindReview(){
   var f = $('form[data-form="review"]'); if(!f) return;
   var who = null, blob = null;
   var head = document.createElement('div'); head.className = 'rv-who'; f.parentNode.insertBefore(head, f);
-  (MEMBER_HIDDEN ? Promise.reject(0) : sb()).then(function(c){ return c.auth.getSession().then(function(r){ var s = r.data && r.data.session; if(!s || staffOut(s.user)) throw 0; who = {c:c, s:s};
+  sb().then(function(c){ return c.auth.getSession().then(function(r){ var s = r.data && r.data.session; if(!s || staffOut(s.user)) throw 0; who = {c:c, s:s};
     return c.from('profiles').select('name').eq('id', s.user.id).maybeSingle().then(function(p){ return (p && p.data && p.data.name) || ''; }); }); }).then(function(nm){
-    head.innerHTML = '<p><b>' + esc(nm || who.s.user.email) + '</b> Saved to your account</p><p class="muted">You can add a photo too, and see whether it is public in  <a href="#my">My learning › My reviews</a>.</p>';
+    head.innerHTML = '<p><b>' + esc(nm || who.s.user.email) + '</b> Saved to your account</p><p class="muted">You can add a photo too, and see whether it is public in  <a href="#my">My account › My reviews</a>.</p>';
     if(nm && !f.elements.name.value) f.elements.name.placeholder = nm.charAt(0) + 'You can write it like Kim OO';
     $('.rv-photo', f).hidden = false; pathify(head);
   }).catch(function(){
-    if(MEMBER_HIDDEN){ head.remove(); return; }
     var back = 'review' + (location.search || (location.hash.indexOf('?') > 0 ? '?' + location.hash.split('?')[1] : ''));
-    head.innerHTML = '<p class="muted">Log in to add a photo from the day and see in My learning whether it is public. <a href="#login" data-rv-login>Log in to leave a review</a></p>'; pathify(head);
+    head.innerHTML = '<p class="muted">Sign in to add photos from the day and see whether your review is published in My account. <a href="#login" data-rv-login>Log in to leave a review</a></p>'; pathify(head);
     var a = $('[data-rv-login]', head); if(a) a.addEventListener('click', function(){ try { sessionStorage.setItem('chai_after_login', back.replace(/^\/?/, '')); } catch(e){} });
   });
   var inp = f.elements.photo, prev = $('.rv-prev', f);
@@ -3495,7 +3494,7 @@ function sb(){
 /* 관리자 전용 계정은 사이트(수강)에서 쓰지 않음 → 바로 로그아웃하고 안내 */
 function staffOut(u){ if(!(u && u.app_metadata && u.app_metadata.role === 'staff')) return false; sb().then(function(c){ return c.auth.signOut({scope:'local'}); }).then(function(){ authUI(); nav(routeUrl('home')); toast('Staff accounts cannot be used on the site. Please use a personal account to take courses.'); }); return true; }
 function hasSession(){ try { return !!localStorage.getItem('sb-' + AUTH.url.split('//')[1].split('.')[0] + '-auth-token'); } catch(e){ return false; } }
-function authUI(){ if(MEMBER_HIDDEN){ $$('[data-auth]').forEach(function(a){ a.remove(); }); return; } var on = hasSession(); $$('[data-auth]').forEach(function(a){ a.textContent = on ? 'My learning' : 'Log in'; a.setAttribute('href', on ? '#my' : '#login'); }); pathify(document.querySelector('header')); }
+function authUI(){ var on = hasSession(); $$('[data-auth]').forEach(function(a){ a.textContent = on ? 'My account' : 'Log in'; a.setAttribute('href', on ? '#my' : '#login'); }); pathify(document.querySelector('header')); }
 function providers(){
   if(PROV) return Promise.resolve(PROV);
   return fetch(AUTH.url + '/auth/v1/settings', {headers:{apikey:AUTH.key}}).then(function(r){ return r.json(); }).then(function(j){ PROV = j.external || {}; return PROV; }, function(){ return {}; });
@@ -3543,7 +3542,7 @@ function vLogin(q){
         '<button class="lnk aforgot" type="button" data-forgot>Forgot password</button></form>';
   return '<section class="section tight"><div class="wrap auth" style="max-width:480px">' +
     '<p class="eyebrow">' + (su ? 'Sign up' : 'Log in') + '</p><h1 class="h1 auth-h">' + (su ? 'Sign up' : 'Log in') + '</h1>' +
-    '<p class="lead auth-lead">Pick up your courses and progress in one place.</p>' + tabs +
+    '<p class="lead auth-lead">See your orders and reviews in one place.</p>' + tabs +
     (su && !AUTH.signup ? '' : '<div class="sso"><button type="button" class="btn sso-k" data-sso="kakao">Continue with Kakao</button><button type="button" class="btn sso-g" data-sso="google">Continue with Google</button></div>' +
     '<p class="muted sso-note">New here? We will ask for your consent on the next screen.</p>' +
     '<p class="or"><span>or with email</span></p>') + form +
@@ -3682,15 +3681,15 @@ function bindEnroll(q){
 }
 function vMy(){
   return '<section class="section tight my-pg"><div class="wrap" style="max-width:960px">' +
-    '<p class="eyebrow">My</p><h1 class="h2 my-title">My learning</h1>' +
+    '<p class="eyebrow">My</p><h1 class="h2 my-title">My account</h1>' +
     '<div id="myBody" aria-live="polite"><div class="my-skel" aria-hidden="true"></div><p class="sr">Loading</p></div>' +
   '</div></section>';
 }
 function myOut(){
-  return '<div class="my-gate"><p class="my-gate-t">Log in to continue your courses</p><p class="muted my-gate-s">See your courses, progress and orders in one place.</p>' +
+  return '<div class="my-gate"><p class="my-gate-t">Sign in to see your orders and reviews in one place</p><p class="muted my-gate-s">Check your orders, shipping address and the reviews you left.</p>' +
     '<p class="my-gate-b"><a class="btn btn-lime" href="#login">Log in</a><a class="btn btn-line" href="#login?mode=signup">Sign up</a></p></div>';
 }
-var MY_TAB = 'learn';
+var MY_TAB = LEARN_HIDDEN ? 'orders' : 'learn';
 function myVoices(c){
   var box = $('#myVoices'); if(!box) return;
   c.auth.getSession().then(function(r){ var s = r.data && r.data.session; if(!s) return {};
@@ -3719,7 +3718,7 @@ function myDash(c, u){
     var d = function(t){ return t ? new Date(t).toLocaleDateString('ko-KR') : '-'; };
     var st = {paid:'Paid', partial_refunded:'Partly refunded', refunded:'Refunded', canceled:'Canceled', waiting:'Awaiting deposit', expired:'Deposit expired'};
     var name = p.name || (u.email || '').split('@')[0], fin = en.filter(function(e){ return pct(e.course_id) === 100; }).length;
-    var tabs = [['learn','My courses', en.length], ['orders','Orders', od.length], ['voices','My reviews', ''], ['account','Account', '']];
+    var tabs = [['learn','My courses', en.length], ['orders','Orders', od.length], ['voices','My reviews', ''], ['account','Account', '']].filter(function(t){ return !(LEARN_HIDDEN && t[0] === 'learn'); });
     var learn = en.length
       ? '<ul class="my-courses">' + en.map(function(e){ var cc = cById(e.course_id), v = pct(e.course_id);
           return '<li class="my-course"><div class="my-c-top"><span class="my-tag">' + (e.source === 'company' ? 'Assigned by company' : 'Purchased') + '</span><span class="muted my-c-d">' + d(e.started_at) + ' Start</span></div>' +
@@ -3740,15 +3739,15 @@ function myDash(c, u){
       '<li><span class="muted">Login method</span><b>' + (LOGIN_BY[p.login_method] || 'Email') + '</b></li>' +
       '<li><span class="muted">One Cup Letter & course news email</span><label class="sw"><input type="checkbox" data-mk' + (p.marketing_ok ? ' checked' : '') + '><i aria-hidden="true"></i><span class="sr">Updates</span></label></li>' +
       (p.login_method === 'email' || !p.login_method ? '<li><span class="muted">Password</span><button type="button" class="btn btn-line btn-sm" data-pw>Change</button></li>' : '') +
-      '<li><span class="muted">Playback devices ' + dv.length + '/4</span><button type="button" class="btn btn-line btn-sm" data-dev>Admin</button></li>' + '<li><span class="muted">Use as a company or group</span><a class="btn btn-line btn-sm" href="#learn?t=group">Group inquiry</a></li>' + '</ul><p class="my-leave"><button type="button" class="lnk" data-leave>Close account</button></p>';
+      (LEARN_HIDDEN ? '' : '<li><span class="muted">Playback devices ' + dv.length + '/4</span><button type="button" class="btn btn-line btn-sm" data-dev>Admin</button></li>') + '<li><span class="muted">Use as a company or group</span><a class="btn btn-line btn-sm" href="#learn?t=group">Group inquiry</a></li>' + '</ul><p class="my-leave"><button type="button" class="lnk" data-leave>Close account</button></p>';
     myBox(
       '<div class="my-head"><span class="my-av" aria-hidden="true">' + esc(name.charAt(0).toUpperCase()) + '</span>' +
         '<div class="my-id"><p class="my-name ol">' + esc(name) + '</p><p class="muted ol">' + esc(p.email || u.email) + '</p></div>' +
         '<span class="my-chip">' + (LOGIN_BY[p.login_method] || 'Email') + '</span>' +
         '<button type="button" class="btn btn-line btn-sm my-outb" data-out>Log out</button></div>' +
-      '<ul class="my-stats"><li><b>' + en.length + '</b><span>In progress</span></li><li><b>' + fin + '</b><span>Done</span></li><li><b>' + od.length + '</b><span>Orders</span></li></ul>' +
+      (LEARN_HIDDEN ? '' : '<ul class="my-stats"><li><b>' + en.length + '</b><span>In progress</span></li><li><b>' + fin + '</b><span>Done</span></li><li><b>' + od.length + '</b><span>Orders</span></li></ul>') +
       '<div class="atabs my-tabs" role="tablist">' + tabs.map(function(t){ return '<button type="button" role="tab" data-tab="' + t[0] + '"' + (t[0] === MY_TAB ? ' aria-selected="true"' : '') + '>' + t[1] + (t[2] !== '' ? ' <small>' + t[2] + '</small>' : '') + '</button>'; }).join('') + '</div>' +
-      '<div class="my-panel" data-panel="learn"' + (MY_TAB === 'learn' ? '' : ' hidden') + '>' + learn + '</div>' +
+      (LEARN_HIDDEN ? '' : '<div class="my-panel" data-panel="learn"' + (MY_TAB === 'learn' ? '' : ' hidden') + '>' + learn + '</div>') +
       '<div class="my-panel" data-panel="orders"' + (MY_TAB === 'orders' ? '' : ' hidden') + '>' + orders + '</div>' +
       '<div class="my-panel" data-panel="voices"' + (MY_TAB === 'voices' ? '' : ' hidden') + '><div id="myVoices"><p class="muted">Loading</p></div></div>' +
       '<div class="my-panel" data-panel="account"' + (MY_TAB === 'account' ? '' : ' hidden') + '>' + account + '</div>'
@@ -3765,7 +3764,7 @@ function myDash(c, u){
     });
     $$('[data-ship]').forEach(function(b){ b.addEventListener('click', function(){ var o = od.filter(function(x){ return x.id === b.getAttribute('data-ship'); })[0]; myShip(c, o, function(){ MY_TAB = 'orders'; myDash(c, u); }); }); });
     $$('[data-myrf]').forEach(function(b){ b.addEventListener('click', function(){ myRefund(c, b.getAttribute('data-myrf'), function(){ MY_TAB = 'orders'; myDash(c, u); }); }); });
-    $('[data-dev]').addEventListener('click', function devDlg(){
+    if($('[data-dev]')) $('[data-dev]').addEventListener('click', function devDlg(){
       var me = deviceId(), name = function(l){ l = l || ''; return (/iPhone|iPad/.test(l) ? 'iPhone·iPad' : /Android/.test(l) ? 'Android' : /Mac/.test(l) ? 'Mac' : /Windows/.test(l) ? 'Windows' : 'Device') + (/Edg\//.test(l) ? ' · Edge' : /Chrome/.test(l) ? ' · Chrome' : /Safari/.test(l) ? ' · Safari' : /Firefox/.test(l) ? ' · Firefox' : ''); };
       openDialog('<h2>Playback devices</h2><p class="muted" style="margin:0">You can watch on up to 4 devices. Remove one you no longer use to add a new one.</p>' +
         (dv.length ? '<ul class="my-rows">' + dv.map(function(x){ return '<li><div><b class="ol">' + esc(name(x.label)) + (x.device_id === me ? ' <span class="my-tag">This device</span>' : '') + '</b><span class="muted ol">Last used ' + d(x.last_seen) + '</span></div><button type="button" class="btn btn-line btn-sm" data-dd="' + esc(x.device_id) + '">Remove</button></li>'; }).join('') + '</ul>' : '<p class="muted" style="margin:0">No devices yet.</p>') +

@@ -108,10 +108,10 @@ var CAT={biz:'기업 워크샵',salon:'살롱·원데이',cohort:'기수·라이
 function catOf(id){var r=String((SHOP[id]||{}).refund||'');return /기업/.test(r)?'biz':/살롱|원데이/.test(r)?'salon':/기수|라이브|정기/.test(r)?'cohort':/VOD/.test(r)?'vod':'etc';}
 var LOGIN={email:'이메일',kakao:'카카오',google:'구글'};
 var SRC={purchase:'직접 구매',company:'회사 배정',grant:'운영자 부여',free:'무료 수강'};
-/* 회원 기능 숨김 (2026-12-06 CEO): 회원·기업·강의·키트 발송 메뉴와 대시보드의 회원·학습 칸을 감춰요. 다시 꺼낼 때 false */
-var MEMBER_HIDDEN=true,MEMBER_MENUS=['members','companies','courses','ship'];
+/* 내 학습 숨김 (2026-12-06 CEO): 회원·키트 발송은 쓰고, 기업 수강권·강의 편 관리 메뉴와 대시보드 학습 현황만 감춰요. 다시 꺼낼 때 LEARN_HIDDEN=false */
+var MEMBER_HIDDEN=false,LEARN_HIDDEN=true,MEMBER_MENUS=['companies','courses'];
 var MENU=[['home','대시보드','dash'],['orders','주문·환불','orders'],['leads','문의 접수함','leads'],['members','회원','members'],['companies','기업','companies'],['courses','강의·키트','courses'],['voices','후기','courses'],['ship','키트 발송','ship'],['coupons','할인 코드','coupons'],['news','한 잔 레터','news'],['logs','작업 기록','logs'],['settings','설정','admins']];
-var PERMS=[];function can(p){return PERMS.indexOf('all')>=0||PERMS.indexOf(p)>=0;}function menu(){return MENU.filter(function(x){return can(x[2])&&!(MEMBER_HIDDEN&&MEMBER_MENUS.indexOf(x[0])>=0);});}
+var PERMS=[];function can(p){return PERMS.indexOf('all')>=0||PERMS.indexOf(p)>=0;}function menu(){return MENU.filter(function(x){return can(x[2])&&!(LEARN_HIDDEN&&MEMBER_MENUS.indexOf(x[0])>=0);});}
 function itemName(id){var it=SHOP[id];return it?(it.name||it.label||id):id;}
 function courseName(id){var c=COURSES.find(function(x){return x.id===id;});return c?c.title:id;}
 function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove();},2600);}
@@ -289,10 +289,10 @@ V.home=function(m){
       '<section class="box cbox"><div class="ch"><div><h3>'+mk[0]+' 추이</h3><p class="small muted">'+mk[1]+' · 위 카드를 누르면 지표가 바뀌어요</p></div><b class="tot">'+fmtM(c[DASH.metric],mk[2])+'</b></div><div class="chart" id="cMain"></div></section>'+
       (MEMBER_HIDDEN?'':'<section class="box cbox"><div class="ch"><div><h3>회원 추이</h3><p class="small muted"><i class="lg br"></i>신규 가입 <i class="lg ln"></i>누적 회원(오른쪽 눈금)</p></div><b class="tot">'+tm.toLocaleString('ko-KR')+'명</b></div><div class="chart" id="cMem"></div></section>')+
       '<section class="box" id="funnel"></section>'+
-      '<div class="'+(MEMBER_HIDDEN?'grid2':'grid3')+'"'+(MEMBER_HIDDEN?' style="margin-bottom:16px"':'')+'>'+
+      '<div class="'+(LEARN_HIDDEN?'grid2':'grid3')+'"'+(LEARN_HIDDEN?' style="margin-bottom:16px"':'')+'>'+
         '<section class="box"><h3>분야별 순매출</h3>'+listBars(cats,won)+'<h4>상품별 순매출'+(DASH.cat?' · '+CAT[DASH.cat]:'')+'</h4>'+listBars(items,won)+'</section>'+
         '<section class="box"><h3>결제 수단</h3>'+listBars(methods,won)+'</section>'+
-        (MEMBER_HIDDEN?'':'<section class="box"><h3>학습 현황</h3><dl class="kv2"><dt>수강 중인 수강권</dt><dd>'+actE.length+'개</dd><dt>이 기간 학습한 회원</dt><dd>'+c.learners+'명 '+delta(c.learners,p.learners)+'</dd><dt>이 기간 완료한 편</dt><dd>'+c.done+'편 '+delta(c.done,p.done)+'</dd><dt>수강권 경로</dt><dd>'+(Object.keys(src).map(function(k){return (SRC[k]||k)+' '+src[k];}).join(' · ')||'-')+'</dd></dl><h4>강의별 수강생</h4>'+listBars(courses,function(v){return v+'명';})+'</section>')+
+        (LEARN_HIDDEN?'':'<section class="box"><h3>학습 현황</h3><dl class="kv2"><dt>수강 중인 수강권</dt><dd>'+actE.length+'개</dd><dt>이 기간 학습한 회원</dt><dd>'+c.learners+'명 '+delta(c.learners,p.learners)+'</dd><dt>이 기간 완료한 편</dt><dd>'+c.done+'편 '+delta(c.done,p.done)+'</dd><dt>수강권 경로</dt><dd>'+(Object.keys(src).map(function(k){return (SRC[k]||k)+' '+src[k];}).join(' · ')||'-')+'</dd></dl><h4>강의별 수강생</h4>'+listBars(courses,function(v){return v+'명';})+'</section>')+
       '</div>'+
       (MEMBER_HIDDEN?'<div>':'<div class="grid2">')+
         '<section class="box"><div class="ch"><h3>최근 주문</h3><a class="small" href="#orders">전체 보기</a></div>'+(recentO.length?'<ul class="rl">'+recentO.map(function(o){var s=ST[o.status]||[o.status,''];return '<li><div><b>'+esc(itemName(o.item))+'</b>'+(o.test?' '+tag('테스트'):'')+'<div class="small muted">'+esc(o.name||o.email||'')+' · '+dt(o.paid)+'</div></div><div class="num">'+won(o.amount)+'<div>'+tag(s[0],s[1])+'</div></div></li>';}).join('')+'</ul>':'<p class="muted small">아직 주문이 없어요.</p>')+'</section>'+
