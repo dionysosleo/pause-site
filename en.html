@@ -2159,6 +2159,9 @@ var PROGRAM_HIDDEN = true;
    이미 등록한 회원의 재생(#p-…)과 내 학습은 그대로예요. 다시 꺼낼 때: false 로 바꾸고 클래스 메뉴에 무료 온라인 강의 열을 되살려요. */
 var COURSE_HIDDEN = true;
 function cList(){ return COURSE_HIDDEN ? [] : C; }
+/* 회원 기능(로그인·가입·내 학습·강의 재생) 숨김 (2026-12-06 CEO). 머리글 로그인 링크를 빼고 회원 주소는 홈으로 보내요.
+   후기는 익명 후기만 받아요. 코드는 그대로 두었어요. 다시 꺼낼 때: false 로 바꿔요. */
+var MEMBER_HIDDEN = true;
 function route(){
   var h = curRoute();
   var m, anchor = !isRoute(h) && document.getElementById(h);
@@ -2185,6 +2188,7 @@ function route(){
   else if(h === 'proposal'){ page('contact'); app.innerHTML = vProposal(); bindProposal(); }
   else if(h.indexOf('learn') === 0){ page('learn'); app.innerHTML = vLearn(h.split('?')[1] || ''); bindLearn(); }
   else if(/^contact\?type=(online|package)/.test(h)){ nav(routeUrl('learn?t=' + (h.indexOf('package') > 0 ? 'package' : 'group')), true); return; }
+  else if(MEMBER_HIDDEN && (h.indexOf('login') === 0 || h === 'my' || h.indexOf('enroll') === 0 || /^p-/.test(h))){ nav(routeUrl('home'), true); return; }
   else if(h.indexOf('login') === 0){ page('login'); app.innerHTML = vLogin(h.split('?')[1] || ''); bindLogin(); }
   else if(h === 'my'){ page('my'); app.innerHTML = vMy(); bindMy(); }
   else if(h.indexOf('enroll') === 0 && COURSE_HIDDEN){ nav(routeUrl('class'), true); return; }
@@ -3397,12 +3401,13 @@ function bindReview(){
   var f = $('form[data-form="review"]'); if(!f) return;
   var who = null, blob = null;
   var head = document.createElement('div'); head.className = 'rv-who'; f.parentNode.insertBefore(head, f);
-  sb().then(function(c){ return c.auth.getSession().then(function(r){ var s = r.data && r.data.session; if(!s || staffOut(s.user)) throw 0; who = {c:c, s:s};
+  (MEMBER_HIDDEN ? Promise.reject(0) : sb()).then(function(c){ return c.auth.getSession().then(function(r){ var s = r.data && r.data.session; if(!s || staffOut(s.user)) throw 0; who = {c:c, s:s};
     return c.from('profiles').select('name').eq('id', s.user.id).maybeSingle().then(function(p){ return (p && p.data && p.data.name) || ''; }); }); }).then(function(nm){
     head.innerHTML = '<p><b>' + esc(nm || who.s.user.email) + '</b> Saved to your account</p><p class="muted">You can add a photo too, and see whether it is public in  <a href="#my">My learning › My reviews</a>.</p>';
     if(nm && !f.elements.name.value) f.elements.name.placeholder = nm.charAt(0) + 'You can write it like Kim OO';
     $('.rv-photo', f).hidden = false; pathify(head);
   }).catch(function(){
+    if(MEMBER_HIDDEN){ head.remove(); return; }
     var back = 'review' + (location.search || (location.hash.indexOf('?') > 0 ? '?' + location.hash.split('?')[1] : ''));
     head.innerHTML = '<p class="muted">Log in to add a photo from the day and see in My learning whether it is public. <a href="#login" data-rv-login>Log in to leave a review</a></p>'; pathify(head);
     var a = $('[data-rv-login]', head); if(a) a.addEventListener('click', function(){ try { sessionStorage.setItem('chai_after_login', back.replace(/^\/?/, '')); } catch(e){} });
@@ -3489,7 +3494,7 @@ function sb(){
 /* 관리자 전용 계정은 사이트(수강)에서 쓰지 않음 → 바로 로그아웃하고 안내 */
 function staffOut(u){ if(!(u && u.app_metadata && u.app_metadata.role === 'staff')) return false; sb().then(function(c){ return c.auth.signOut({scope:'local'}); }).then(function(){ authUI(); nav(routeUrl('home')); toast('Staff accounts cannot be used on the site. Please use a personal account to take courses.'); }); return true; }
 function hasSession(){ try { return !!localStorage.getItem('sb-' + AUTH.url.split('//')[1].split('.')[0] + '-auth-token'); } catch(e){ return false; } }
-function authUI(){ var on = hasSession(); $$('[data-auth]').forEach(function(a){ a.textContent = on ? 'My learning' : 'Log in'; a.setAttribute('href', on ? '#my' : '#login'); }); pathify(document.querySelector('header')); }
+function authUI(){ if(MEMBER_HIDDEN){ $$('[data-auth]').forEach(function(a){ a.remove(); }); return; } var on = hasSession(); $$('[data-auth]').forEach(function(a){ a.textContent = on ? 'My learning' : 'Log in'; a.setAttribute('href', on ? '#my' : '#login'); }); pathify(document.querySelector('header')); }
 function providers(){
   if(PROV) return Promise.resolve(PROV);
   return fetch(AUTH.url + '/auth/v1/settings', {headers:{apikey:AUTH.key}}).then(function(r){ return r.json(); }).then(function(j){ PROV = j.external || {}; return PROV; }, function(){ return {}; });
