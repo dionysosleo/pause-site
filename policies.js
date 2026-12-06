@@ -2,10 +2,10 @@
    2026-12-06 주인 개정본 v1.1 반영(전자상거래법·개인정보 보호법·AI 기본법, CHA&I 클래스 계약서 v1.2).
    오픈 뒤부터는 회원 공지와 함께 version을 올리고 POLICY_CHANGES에 한 줄 추가 (주인 요청 시).
    art:true 인 문서는 "제N조 제목" 조문식으로 표시 */
-var POLICY_META = { version: '1.1', announced: '', effective: '2026. 12. 06.' };
+var POLICY_META = { version: '1.1', announced: '', effective: '2027. 01. 01.' };
 var POLICY_CHANGES = [
   { v: '1.0', d: '2026. 11. 25.', t: '최초 제정' },
-  { v: '1.1', d: '2026. 12. 06.', t: '전자상거래법 사업자 표시 항목 보완, CHA&I 클래스 청약철회·목소리 파기 시점·AI 표시 정비, 국내 수탁자 공개와 국외 이전 연락처 보완, 개인정보 보호책임자 기재 항목 추가' }
+  { v: '1.1', d: '2027. 01. 01.', t: '전자상거래법 사업자 표시 항목 보완, CHA&I 클래스 청약철회·목소리 파기 시점·AI 표시 정비, 국내 수탁자 공개와 국외 이전 연락처 보완, 개인정보 보호책임자 기재 항목 추가' }
 ];
 var POLICY_ORDER = ['terms', 'privacy', 'ai-policy', 'refund', 'copyright'];
 var POLICIES = {
