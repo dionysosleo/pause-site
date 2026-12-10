@@ -28,6 +28,19 @@ module.exports = async (req, res) => {
   });
   await step('access_logs', async () => { const r = await S.rest('DELETE', 'access_logs?at=lt.' + encodeURIComponent(iso(now - 365 * 864e5)), undefined, 'return=representation'); return r.ok ? r.data.length : 'db ' + r.status; });
   await step('leads', async () => { const r = await S.rest('DELETE', 'leads?created_at=lt.' + encodeURIComponent(iso(now - 365 * 864e5)) + '&kind=not.in.' + encodeURIComponent('("오픈 알림","뉴스레터 구독")'), undefined, 'return=representation'); return r.ok ? r.data.length : 'db ' + r.status; });
+  await step('partner_uploads', async () => {
+    /* 강의 자료 제출 파일: 접수 기록과 같이 1년 지나면 지움. 폴더 이름이 YYYYMMDD-… */
+    const cut = new Date(now - 365 * 864e5 + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
+    const top = await S.storage('POST', 'object/list/partner_uploads', { prefix: '', limit: 1000, offset: 0 });
+    if (!top.ok || !Array.isArray(top.data)) return 'list ' + top.status;
+    let n = 0;
+    for (const f of top.data.filter(x => !x.id && /^\d{8}-/.test(x.name) && x.name.slice(0, 8) < cut)) {
+      const l = await S.storage('POST', 'object/list/partner_uploads', { prefix: f.name + '/', limit: 200, offset: 0 });
+      const ps = (l.ok && Array.isArray(l.data) ? l.data : []).map(x => f.name + '/' + x.name);
+      if (ps.length) { await S.storage('DELETE', 'object/partner_uploads', { prefixes: ps }); n += ps.length; }
+    }
+    return n;
+  });
   await step('vbank', async () => {
     const w = await S.rest('GET', 'orders?select=id&status=eq.waiting&due_at=lt.' + encodeURIComponent(iso(now)) + '&limit=50');
     let n = 0; for (const o of (w.ok ? w.data : [])) { await W.sync(o.id); n++; } return n;

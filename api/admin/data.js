@@ -59,7 +59,7 @@ const PERM_READ = { voices: 'courses', brief: 'dash', funnel: 'dash', dashboard:
 const PERM_ACT = { refund: 'refund', cancel_waiting: 'refund', order_manual: 'refund', pg_sync: 'orders', order_memo: 'orders', grant: 'members', revoke: 'members',
   company_create: 'companies', company_admin: 'companies', seat_add: 'companies', company_invite: 'companies', company_assign: 'companies', company_unassign: 'companies', company_remove: 'companies',
   course_open: 'courses', lesson_save: 'courses', lesson_delete: 'courses', lesson_publish: 'courses', voice_save: 'courses', voice_photo_take: 'courses', voice_delete: 'courses', media_upload: 'courses', video_init: 'courses', video_status: 'courses', kit_upload: 'courses', kit_save: 'courses', kit_delete: 'courses',
-  shipped: 'ship', lead_update: 'leads', coupon_save: 'coupons', coupon_toggle: 'coupons', admin_save: 'admins', admin_remove: 'admins', convert_self: 'admins', staff_reset: 'admins', pw_changed: 'self', backup_now: 'admins', backup_get: 'admins', purge_test: 'admins', news_save: 'news', news_delete: 'news', news_test: 'news', news_send: 'news' };
+  shipped: 'ship', lead_update: 'leads', partner_file: 'leads', coupon_save: 'coupons', coupon_toggle: 'coupons', admin_save: 'admins', admin_remove: 'admins', convert_self: 'admins', staff_reset: 'admins', pw_changed: 'self', backup_now: 'admins', backup_get: 'admins', purge_test: 'admins', news_save: 'news', news_delete: 'news', news_test: 'news', news_send: 'news' };
 const PRESETS = {
   owner:   { label: '대표 (전체 권한)', perms: ['all'] },
   biz:     { label: '기업강의 관리자', perms: ['dash', 'companies', 'leads', 'members', 'orders', 'coupons', 'news'] },
@@ -307,6 +307,13 @@ const ACT = {
   async pg_sync(b) {
     const id = String(b.orderId || ''); if (!/^[A-Za-z0-9_-]{6,64}$/.test(id)) throw new Error('BAD_REQUEST');
     return { result: await W.sync(id) };
+  },
+  /* 강의 자료 제출 파일 내려받기 (비공개 저장소, 2분짜리 주소) */
+  async partner_file(b) {
+    const p = String(b.path || ''); if (!/^\d{8}-[a-z0-9]{8}\/[a-z]+-\d{2}\.[a-z0-9]{1,5}$/.test(p)) throw new Error('BAD_REQUEST');
+    const url = await S.signedGet('partner_uploads', p, 120, String(b.name || p.split('/')[1]).slice(0, 120));
+    if (!url) throw new Error('NOT_FOUND');
+    return { url };
   },
   async lead_update(b) {
     const id = int(b.id); if (!(id > 0)) throw new Error('BAD_REQUEST');

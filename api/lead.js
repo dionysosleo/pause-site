@@ -63,6 +63,8 @@ module.exports = async (req, res) => {
     } catch (e) { return out(502, 'fail'); }
     return out(200, 'ok');
   }
+  /* 강사·의뢰자 강의 자료 제출 (/partner): 접수 코드 확인 → 비공개 저장소 올리기 → 접수함 기록 */
+  if (d.partner === true) { if (d.website) return out(200, 'ok'); return require('./_partner.js')(d, req, out); }
   if (d.website) return out(200, 'ok');                                   // 스팸 방지 칸이 채워지면 저장하지 않음
   const email = clip(d.email, 160).toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return out(400, 'bad');
