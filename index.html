@@ -2242,7 +2242,7 @@ document.addEventListener('click', function(e){
     if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); if(el.focus) el.focus({preventScroll:true}); }
     return;
   }
-  if(/^\/(checkout|admin|pay\/|api\/|shop\/)/.test(href)) return;   /* 결제 경로는 일반 페이지 이동 */
+  if(/^\/(checkout|admin|partner|pay\/|api\/|shop\/|partner-files\/)/.test(href)) return;   /* 결제·자료 제출(partner.html) 경로는 일반 페이지 이동 */
   if(!HASH_MODE && href.charAt(0) === '/' && href.charAt(1) !== '/' && !/\.[a-z0-9]+(\?|$)/i.test(href.split('#')[0])){ e.preventDefault(); nav(href); }
 });
 if(!HASH_MODE) window.addEventListener('popstate', route);
