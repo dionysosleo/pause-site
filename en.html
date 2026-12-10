@@ -2167,7 +2167,7 @@ function route(){
   var m, anchor = !isRoute(h) && document.getElementById(h);
   if(anchor){ anchor.scrollIntoView({behavior:'smooth', block:'start'}); if(anchor.focus) anchor.focus({preventScroll:true}); return; }
   hideSticky();
-  if(SITE_SOON && !soonOpen(h)){ page(''); app.innerHTML = vSoon(); }
+  if(SITE_SOON && !soonOpen(h)){ page(/^w-/.test(h) ? 'wdetail' : h.split(/[?\/#]/)[0]); app.innerHTML = vSoon(); } /* 준비 중이어도 누른 메뉴에 밑줄 */
   else if(h === 'intro'){ page(''); app.innerHTML = vIntro(); }
   else if(h === 'home'){ page('home'); app.innerHTML = vHome(); bindHome(); }
   else if(h === 'workshop'){ page('workshop'); app.innerHTML = vWorkshop(); bindWorkshop(); }
