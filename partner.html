@@ -1,695 +1,294 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>강의 제작 안내 · 자료 제출 — CHA&amp;I</title>
+<title>CHA&amp;I 강의 제작 파트너 — 카메라 없이, 내 목소리로</title>
+<meta name="description" content="대본과 1분 목소리만 보내 주세요. 화면·음성·편집은 CHA&I가 맡아요.">
 <link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* 강사·의뢰자 전용(링크 받은 사람만) · CHA&I 네이비·세이지 · 읽는 안내서 + 제출 창구 한 장 */
-:root{color-scheme:light dark;--bg:light-dark(#F7F6F2,#1d242c);--ink:light-dark(#26313D,#eef1f3);--mut:light-dark(#6B727A,#a7aeb5);--line:light-dark(#E3E1DA,#38424c);--sage:#5E6F5E;--soft:light-dark(#EFEEE8,#27313b);--card:light-dark(#fff,#232c35);--gold:#B9A27E;--err:#B4553F}
+/* 강사·의뢰자 모집 겸 제출 창구. VOICE 찻자리처럼 차분하고 다정하게 · CHA&I 네이비·세이지·크림 · 실제 결과물 화면으로 보여 주기 */
+:root{--bg:#F7F5EF;--ink:#26313D;--mut:#6B727A;--line:#E4E0D6;--sage:#5E6F5E;--sage2:#E6EBE3;--cream:#F1EBDD;--gold:#B08D57;--card:#fff;--navy:#26313D;--err:#B4553F}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .in{max-width:880px;margin:0 auto;padding:12px max(5vw,16px);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.logo{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:.2em;font-size:20px;text-decoration:none}.logo em{font-style:italic;font-weight:400;color:#7E8F7E}
-.top nav{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:14px;color:var(--mut)}.top nav a{text-decoration:none}.top nav a:hover{color:var(--ink)}
-.wrap{max-width:880px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 120px}
-.eyebrow{font-size:13px;letter-spacing:.12em;color:var(--sage);font-weight:500;margin:0}
-h1{font-size:clamp(28px,4.4vw,40px);line-height:1.25;margin:10px 0 12px;font-weight:500;text-wrap:balance}
-.lead{color:var(--mut);margin:0 0 6px;max-width:640px}
-.note{font-size:13px;color:var(--mut);margin:0}
-h2{font-size:22px;font-weight:500;margin:0 0 6px}
-.sec{margin-top:56px}.sec>p.sub{color:var(--mut);margin:0 0 20px}
-.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.box .n{font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1;color:var(--gold)}
-.box h3{font-size:17px;font-weight:500;margin:10px 0 4px}.box p{margin:0;color:var(--mut);font-size:14.5px}
-ol.flow{list-style:none;margin:0;padding:0;counter-reset:f;display:grid;gap:10px}
-ol.flow li{counter-increment:f;display:grid;grid-template-columns:44px 1fr;gap:4px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-ol.flow li::before{content:counter(f);grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font-weight:500}
-ol.flow b{font-weight:500}ol.flow span{color:var(--mut);font-size:14.5px}
-ol.flow .who{font-size:12px;color:var(--sage);margin-left:6px;font-weight:500}
-.lock{margin-top:14px;padding:14px 16px;border-left:3px solid var(--gold);background:var(--soft);border-radius:0 10px 10px 0;font-size:14.5px}
-.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-.tab{appearance:none;font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
-.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-details.doc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
-details.doc summary{cursor:pointer;padding:16px 20px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:12px}
-details.doc summary::-webkit-details-marker{display:none}
-details.doc summary::after{content:'+';color:var(--mut);font-size:20px;line-height:1}details.doc[open] summary::after{content:'−'}
-.md{padding:0 20px 18px;font-size:15px}
-.md h2{font-size:17px;margin:22px 0 8px}.md h3{font-size:16px;margin:18px 0 6px;font-weight:500}
-.md p,.md li{color:var(--ink)}.md ul,.md ol{padding-left:22px}
-.md code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:.9em}
-.md pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:13.5px;line-height:1.55}.md pre code{background:none;padding:0}
-.tw{overflow-x:auto;margin:10px 0}
-.md table{border-collapse:collapse;width:100%;font-size:14px}.md th,.md td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.md th{font-weight:500;color:var(--mut)}
-.dls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
-.dl{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.dl b{font-weight:500}.dl span{font-size:13.5px;color:var(--mut)}.dl:hover{border-color:var(--sage)}
-form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);display:grid;gap:18px}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;height:auto;display:block}
+.in{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+/* 머리 */
+.top{position:sticky;top:0;z-index:10;background:rgba(247,245,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:22px;height:62px}
+.logo{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:.2em;font-size:21px;text-decoration:none}.logo em{font-style:italic;font-weight:400;color:#7E8F7E}
+.top nav{display:flex;gap:20px;font-size:14.5px;color:var(--mut);margin-left:auto}.top nav a{text-decoration:none}.top nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:500;font-size:15px;border-radius:999px;padding:12px 22px;min-height:46px;text-decoration:none;cursor:pointer;border:1px solid transparent}
+.btn.p{background:var(--navy);color:#fff}.btn.p:hover{background:#1b242e}
+.btn.g{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn.s{padding:8px 16px;min-height:38px;font-size:14px}
+@media (max-width:760px){.top nav{display:none}.top .btn{margin-left:auto}}
+/* 첫 화면 */
+.hero{padding:clamp(40px,7vw,88px) 0 clamp(40px,6vw,72px)}
+.hero .in{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+@media (max-width:860px){.hero .in{grid-template-columns:1fr}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.08em;color:var(--sage);font-weight:500;background:var(--sage2);border-radius:999px;padding:6px 14px;margin:0}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.22;margin:18px 0 16px;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h1 span{color:var(--gold)}
+.hero p.sub{font-size:clamp(16px,1.8vw,19px);color:var(--mut);margin:0 0 28px;max-width:30em}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.small{font-size:13px;color:var(--mut);margin-top:18px}
+/* 첫 화면 그림: 대본 + 목소리 → 영상 */
+.vis{position:relative;padding:18px 0 34px}
+.screen{border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -20px rgba(38,49,61,.35);border:1px solid #ddd6c6;background:#fff}
+.screen .bar{height:26px;background:#ECE7DC;display:flex;align-items:center;gap:6px;padding:0 12px}.screen .bar i{width:9px;height:9px;border-radius:50%;background:#D3CBBA}
+.chip{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px -14px rgba(38,49,61,.35);padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:13.5px}
+.chip b{display:block;font-weight:500;font-size:14px}.chip small{color:var(--mut)}
+.chip.a{left:-14px;top:-6px}.chip.b{right:-10px;bottom:0}
+@media (max-width:520px){.chip.a{left:0}.chip.b{right:0}}
+.ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none}
+.ico.cr{background:var(--cream)}.ico.sg{background:var(--sage2)}
+/* 공통 구간 */
+section.s{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--line)}
+section.s.alt{background:#FBFAF6}
+.kicker{font-size:13px;letter-spacing:.12em;color:var(--gold);font-weight:500;margin:0 0 8px;text-transform:uppercase}
+h2{font-size:clamp(25px,3.3vw,34px);line-height:1.3;margin:0 0 12px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.lead{color:var(--mut);margin:0 0 34px;max-width:36em;font-size:17px}
+/* 나눠서 만들어요 */
+.split{display:grid;grid-template-columns:1fr 1.35fr;gap:16px}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+.side{border-radius:20px;padding:clamp(22px,3vw,32px)}
+.side.you{background:var(--cream)}.side.we{background:var(--navy);color:#fff}
+.side h3{margin:0 0 4px;font-size:19px;font-weight:700}.side .who{font-size:13px;opacity:.7;margin:0 0 20px}
+.side ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.side li{display:flex;gap:12px;align-items:flex-start}.side li b{display:block;font-weight:500}.side li span{font-size:14px;opacity:.75}
+.side.we ul{grid-template-columns:1fr 1fr}@media (max-width:520px){.side.we ul{grid-template-columns:1fr}}
+.dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:13px;font-weight:700}
+.you .dot{background:#fff;color:var(--gold)}.we .dot{background:rgba(255,255,255,.12);color:#E9D9B8}
+/* 결과물 */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gal figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.gal figcaption{padding:12px 16px;font-size:14px}.gal figcaption b{font-weight:500;display:block}.gal figcaption span{color:var(--mut);font-size:13px}
+@media (max-width:760px){.gal{grid-template-columns:1fr}}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+/* 보내 주실 것 */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:820px){.three{grid-template-columns:1fr}}
+.need{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 24px 24px;position:relative}
+.need .n{position:absolute;top:20px;right:22px;font-family:'Cormorant Garamond',serif;font-size:34px;color:#D9CBB0;line-height:1}
+.need svg{display:block;margin-bottom:18px}
+.need h3{margin:0 0 6px;font-size:19px;font-weight:700}.need p{margin:0;color:var(--mut);font-size:15px}
+.need .tag{display:inline-block;margin-top:14px;font-size:12.5px;background:var(--sage2);color:var(--sage);border-radius:999px;padding:4px 10px}
+/* 진행 과정 */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:s}
+@media (max-width:900px){.steps{grid-template-columns:1fr}}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 18px;position:relative}
+.steps li::before{content:'STEP ' counter(s);font-size:12px;letter-spacing:.1em;color:var(--gold);font-weight:500;display:block;margin-bottom:12px}
+.steps li.key{background:var(--navy);color:#fff;border-color:var(--navy)}.steps li.key::before{color:#E9D9B8}
+.steps li.key p{color:rgba(255,255,255,.78)}
+.steps h3{margin:10px 0 6px;font-size:17px;font-weight:700}.steps p{margin:0;font-size:14px;color:var(--mut)}
+.steps .badge{position:absolute;top:-11px;right:14px;background:var(--gold);color:#fff;font-size:12px;border-radius:999px;padding:3px 10px}
+.who2{font-size:12px;color:var(--sage);font-weight:500}.key .who2{color:#B7C7B4}
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media (max-width:760px){.tips{grid-template-columns:1fr}}
+.tip{border-radius:16px;padding:18px 20px;background:var(--cream);font-size:15px;display:flex;gap:12px}.tip b{font-weight:500}
+.tip code{background:#fff;border-radius:6px;padding:1px 6px;font-size:14px}
+/* 자주 묻는 질문 */
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:500;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-size:22px;line-height:1;color:var(--gold)}.faq details[open] summary::after{content:'−'}
+.faq p{margin:0;padding:0 22px 20px;color:var(--mut)}
+/* 양식 */
+.dls{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.dl{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none}
+.dl:hover{border-color:var(--sage)}.dl b{font-weight:500;display:block}.dl span{font-size:13px;color:var(--mut)}
+.dl .ico{width:40px;height:40px}
+.grp{font-size:14px;color:var(--mut);margin:22px 0 10px;font-weight:500}.grp:first-of-type{margin-top:0}
+/* 제출 */
+.formwrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,56px);align-items:start}
+@media (max-width:900px){.formwrap{grid-template-columns:1fr}}
+.aside{position:sticky;top:90px}
+.aside ol{margin:18px 0 0;padding-left:20px;color:var(--mut);font-size:15px}.aside ol li{margin-bottom:6px}
+form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:26px}
 fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}
-legend{font-weight:500;margin-bottom:8px;padding:0}
+legend{font-weight:700;margin-bottom:10px;padding:0;display:flex;align-items:center;gap:10px;font-size:16px}
+legend i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:12.5px;display:grid;place-items:center}
 label.f{display:grid;gap:6px;font-size:15px}
 label.f small,.hint{color:var(--mut);font-size:13px}
-input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
-textarea{min-height:84px;resize:vertical}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.seg{display:flex;gap:8px;flex-wrap:wrap}.seg label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#FBFAF6;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sage);background:#fff}
+textarea{min-height:80px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:560px){.g2{grid-template-columns:1fr}}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;background:#FBFAF6}
+.seg label:has(input:checked){border-color:var(--sage);background:var(--sage2)}
 .seg input{accent-color:var(--sage)}
-.drop{border:1.5px dashed var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px;background:var(--bg)}
-.drop.over{border-color:var(--sage);background:var(--soft)}
-.drop .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.drop b{font-weight:500}.pick{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
-.drop ul{list-style:none;margin:0;padding:0;font-size:14px}.drop li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-top:1px solid var(--line)}
-.drop li button{border:0;background:none;color:var(--mut);cursor:pointer;font:inherit}
-.drop li .pg{color:var(--sage)}
+.drop{border:1.5px dashed #D6CFBF;border-radius:14px;padding:14px 16px;display:grid;gap:6px;background:#FBFAF6}
+.drop.over{border-color:var(--sage);background:var(--sage2)}
+.drop .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.drop .row>div{display:flex;align-items:center;gap:12px}
+.drop b{font-weight:500;display:block}.pick{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px;white-space:nowrap}
+.drop ul{list-style:none;margin:0;padding:0;font-size:14px}.drop li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.drop li button{border:0;background:none;color:var(--mut);cursor:pointer;font:inherit}.drop .pg{color:var(--sage)}
+details.more summary{cursor:pointer;font-weight:500;list-style:none;color:var(--sage)}details.more summary::-webkit-details-marker{display:none}
+details.more[open] summary{margin-bottom:12px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}.chk input{margin-top:5px;accent-color:var(--sage);width:18px;height:18px;flex:none}
-.go{font:inherit;font-weight:500;font-size:16px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:14px 26px;min-height:50px;cursor:pointer;justify-self:start}
+.go{justify-self:stretch;font-size:16px;min-height:54px}
 .go[disabled]{opacity:.5;cursor:default}
-.msg{font-size:14.5px;margin:0}.msg.err{color:var(--err)}.msg.ok{color:var(--sage)}
-.done{display:none;text-align:left}.done h3{font-weight:500;margin:0 0 6px}
+.msg{font-size:14.5px;margin:0}.msg.err{color:var(--err)}
+.done{display:none;background:#fff;border:1px solid var(--line);border-radius:22px;padding:36px 30px;text-align:center}
+.done h3{font-size:22px;margin:14px 0 6px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-footer{margin-top:64px;font-size:13px;color:var(--mut)}
+footer{padding:40px 0 60px;font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
 </style></head>
 <body>
 <header class="top"><div class="in"><a class="logo" href="/">CHA<em>&amp;</em>I</a>
-<nav aria-label="이 페이지"><a href="#need">보내 주실 것</a><a href="#flow">제작 흐름</a><a href="#guide">안내서</a><a href="#files">양식</a><a href="#upload">자료 올리기</a></nav></div></header>
-<main class="wrap">
-<p class="eyebrow">강사 · 제작 의뢰자 전용</p>
-<h1>대본과 목소리만 보내 주세요.<br>강의 영상은 저희가 만들어요.</h1>
-<p class="lead">카메라 앞에 서지 않아도 <b>본인 목소리로</b> 강의 영상이 나와요. 이 페이지에서 안내서를 읽고, 양식을 받고, 자료를 올리시면 돼요.</p>
-<p class="note">링크를 받은 분만 볼 수 있는 페이지예요. 다른 분께 옮기지 말아 주세요.</p>
+<nav aria-label="이 페이지"><a href="#how">어떻게 만드나요</a><a href="#result">결과물</a><a href="#steps">진행 과정</a><a href="#faq">자주 묻는 질문</a><a href="#files">양식</a></nav>
+<a class="btn p s" href="#upload">자료 올리기</a></div></header>
 
-<section class="sec" id="need"><h2>보내 주실 것 세 가지</h2><p class="sub">이 세 가지가 모이면 제작을 시작해요.</p>
-<div class="three">
-<div class="box"><div class="n">1</div><h3>목소리 샘플 1분</h3><p>본인 목소리만, 조용한 곳에서 평소 강의하듯 1분 이상. 3~5분이면 더 자연스러워요. 기준은 안내서의 '목소리 녹음 기준'.</p></div>
-<div class="box"><div class="n">2</div><h3>강의 대본</h3><p>강마다 한 파일. 양식대로 쓰면 화면 작업이 바로 이어져요. 대본은 1강 샘플 전에 확정해요.</p></div>
-<div class="box"><div class="n">3</div><h3>실습자료</h3><p>실습 파일·예제·프롬프트 원문. 저희가 실제로 한 번 돌려 보고 대본과 맞춰요. 실습이 없으면 생략.</p></div>
+<main>
+<section class="hero"><div class="in">
+ <div>
+  <p class="eyebrow">CHA&amp;I 강의 제작 파트너</p>
+  <h1>카메라 없이,<br><span>내 목소리로</span> 만드는<br>온라인 강의</h1>
+  <p class="sub">대본과 1분 목소리만 보내 주세요. 실습 확인, 화면, 음성, 편집은 CHA&amp;I가 맡아요.</p>
+  <div class="cta"><a class="btn p" href="#upload">자료 올리기</a><a class="btn g" href="#steps">진행 과정 보기</a></div>
+  <p class="small">이 페이지는 안내를 받은 강사님·의뢰자님께만 보여 드리는 페이지예요.</p>
+ </div>
+ <div class="vis">
+  <div class="screen"><div class="bar"><i></i><i></i><i></i></div><img src="/img/partner/sample-6.webp" width="960" height="540" alt="CHA&amp;I가 만든 강의 화면 예시: 강의 제목 카드, 강사 이름표, 아래 자막"></div>
+  <div class="chip a"><span class="ico cr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B08D57" stroke-width="1.8" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg></span><span><b>01강 대본.md</b><small>강사님이 쓴 대본</small></span></div>
+  <div class="chip b"><span class="ico sg"><svg width="22" height="20" viewBox="0 0 26 20" fill="none" stroke="#5E6F5E" stroke-width="2" stroke-linecap="round"><path d="M2 10v0M6 6v8M10 3v14M14 7v6M18 4v12M22 8v4"/></svg></span><span><b>목소리 샘플 1분</b><small>본인 목소리로 음성 생성</small></span></div>
+ </div>
 </div></section>
 
-<section class="sec" id="flow"><h2>제작 흐름</h2><p class="sub">1강 샘플로 기준을 함께 정한 뒤, 나머지는 10강씩 만들어요.</p>
-<ol class="flow">
-<li><b>자료 확인 <span class="who">CHA&amp;I</span></b><span>형식을 확인하고, 고칠 곳이 있으면 목록으로 알려 드려요.</span></li>
-<li><b>실습 실제로 돌려 보기 <span class="who">CHA&amp;I</span></b><span>실습자료로 한 번 돌려 보고, 결과가 대본과 다른 문장만 고쳐서 확인을 받아요.</span></li>
-<li><b>콘티 <span class="who">CHA&amp;I</span></b><span>대본 구절마다 어떤 화면이 나올지 짝지어요.</span></li>
-<li><b>1강 샘플 <span class="who">함께</span></b><span>목소리 샘플로 음성을 만들어 1강을 보내 드려요. 화면 스타일, 목소리가 본인처럼 들리는지, 영어 용어·고유명사 발음, 말 속도를 함께 정해요.</span></li>
-<li><b>10강씩 제작·확인 <span class="who">함께</span></b><span>고칠 곳은 <code>3강 2:15 — 무엇을</code>처럼 강과 시각으로 알려 주세요. 한 묶음은 보통 두 번, 길어도 세 번 안에 끝나요.</span></li>
-<li><b>완성</b><span>전체 영상과 함께 강의 소개에 쓸 자료를 정리해 드려요.</span></li>
-</ol>
-<p class="lock"><b>대본은 1강 샘플 전에 확정해요.</b> 샘플 뒤에 대본을 고치면 음성부터 다시 만들어야 해요. 확인 단계에서 고칠 수 있는 것은 내용이 틀린 곳, 실습이 빠진 곳, 글이나 음성이 잘린 곳, 1강에서 정한 기준과 다른 곳이에요. 새로 더하고 싶은 것은 다음 판에서 반영해요.</p>
-</section>
+<section class="s" id="how"><div class="in">
+ <p class="kicker">How it works</p>
+ <h2>강사님은 내용에만 집중하세요</h2>
+ <p class="lead">촬영, 녹음, 편집 때문에 강의를 미뤄 왔다면, 그 부분은 저희가 맡을게요.</p>
+ <div class="split">
+  <div class="side you"><h3>강사님이 하는 일</h3><p class="who">세 가지면 충분해요</p>
+   <ul><li><span class="dot">1</span><div><b>강의 대본 쓰기</b><span>양식대로 강마다 한 파일</span></div></li>
+   <li><span class="dot">2</span><div><b>목소리 1분 녹음</b><span>휴대폰으로도 돼요</span></div></li>
+   <li><span class="dot">3</span><div><b>1강 샘플 보고 정하기</b><span>화면 스타일, 목소리, 발음, 속도</span></div></li></ul></div>
+  <div class="side we"><h3>CHA&amp;I가 하는 일</h3><p class="who">나머지는 모두</p>
+   <ul><li><span class="dot">✓</span><div><b>실습 직접 돌려 보기</b><span>대본과 실제 결과 맞추기</span></div></li>
+   <li><span class="dot">✓</span><div><b>콘티</b><span>문장마다 나올 화면 정하기</span></div></li>
+   <li><span class="dot">✓</span><div><b>음성 만들기</b><span>강사님 목소리로</span></div></li>
+   <li><span class="dot">✓</span><div><b>화면 제작</b><span>개념 그림, 실습 화면, 결과 화면</span></div></li>
+   <li><span class="dot">✓</span><div><b>편집·자막</b><span>강사 이름표, 시작 카드 포함</span></div></li>
+   <li><span class="dot">✓</span><div><b>강의 소개 자료</b><span>상세페이지에 쓸 화면 정리</span></div></li></ul></div>
+ </div>
+</div></section>
 
-<section class="sec" id="guide"><h2>안내서</h2><p class="sub">해당하는 쪽을 골라 읽어 주세요.</p>
-<div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-t="client">제작을 맡기시는 분</button><button class="tab" role="tab" aria-selected="false" data-t="chai">CHA&amp;I 강사</button></div>
-<div data-p="client"><details class="doc" open><summary>C1. 강의 자료 제출 안내</summary><div class="md"><p>강의를 맡겨 주셔서 감사합니다. 대본과 목소리만 보내 주시면 카메라 앞에 서지 않고 <strong>본인 목소리로</strong> 강의 영상을 만들어 드려요.
-아래 모양대로 보내 주시면 바로 제작에 들어갈 수 있어요. 모양이 다르면 고쳐서 다시 보내 달라고 부탁드릴 수 있어요.</p>
-<h2>1. 보내 주실 것</h2>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>무엇</th>
-<th>양식</th>
-<th>꼭 필요?</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>강의 개요 한 장</td>
-<td><code>C2_강의개요_양식.md</code></td>
-<td>필요</td>
-</tr>
-<tr>
-<td>강마다 대본 한 파일</td>
-<td><code>C3_강별_대본_양식.md</code></td>
-<td>필요</td>
-</tr>
-<tr>
-<td>목소리 샘플</td>
-<td><code>C4_목소리_녹음_기준.md</code></td>
-<td>필요</td>
-</tr>
-<tr>
-<td>실습자료 (실습 파일·예제·프롬프트 원문)</td>
-<td>강마다 쓰는 것을 <code>실습/</code>에</td>
-<td>실습이 있으면 필요</td>
-</tr>
-<tr>
-<td>강의에 쓸 사진·영상</td>
-<td>파일 이름 규칙은 3장</td>
-<td>있으면</td>
-</tr>
-<tr>
-<td>강별 녹음 (직접 녹음하실 때)</td>
-<td><code>C4_목소리_녹음_기준.md</code></td>
-<td>선택</td>
-</tr>
-</tbody>
-</table></div>
-<h2>2. 폴더 모양</h2>
-<pre><code>&lt;강사 이름&gt;_&lt;강의 제목&gt;/
-├── 00_강의개요.md
-├── 대본/
-│   ├── 01강.md
-│   ├── 02강.md
-│   └── …
-├── 음성/
-│   ├── 목소리샘플.wav
-│   └── 01강.wav   (선택)
-├── 실습/
-│   └── 01강_예제.xlsx   (실습이 있으면, 파일 이름에 강 번호)
-└── 자료/
-    └── &lt;강사 이름&gt;_01강_사진01.jpg   (있으면)
-</code></pre>
-<p>제출 페이지(chaand.ai/partner)의 <strong>자료 올리기</strong>에서 종류별로 올려 주세요. 폴더째 압축(zip)해서 올려도 돼요.</p>
-<h2>3. 파일 이름</h2>
-<ul>
-<li>대본: <code>01강.md</code>, <code>02강.md</code> … (강 번호는 두 자리)</li>
-<li>목소리 샘플: <code>목소리샘플.wav</code> (또는 .mp3 / .m4a)</li>
-<li>강별 녹음: <code>01강.wav</code> …</li>
-<li>사진·영상: <code>&lt;강사 이름&gt;_&lt;NN&gt;강_사진&lt;번호&gt;.jpg</code>, <code>&lt;강사 이름&gt;_&lt;NN&gt;강_영상&lt;번호&gt;.mp4</code>
-  대본의 화면 칸에 <code>화면: 사진 01</code> 이라고 쓰시면 그 강의 사진 01을 찾아 넣어요.</li>
-</ul>
-<h2>4. 진행 순서</h2>
-<ol>
-<li>자료를 보내 주시면 형식을 확인해요. 고칠 곳이 있으면 목록으로 알려 드려요.</li>
-<li>실습이 있으면 저희가 <strong>실습을 실제로 한 번 돌려 봐요.</strong> 결과가 대본과 다르면 그 문장만 고쳐서 확인을 받아요.</li>
-<li>대본 구절마다 화면을 짝지은 <strong>콘티</strong>를 만들어요.</li>
-<li>목소리 샘플로 음성을 만들어 <strong>1강 샘플</strong>을 보내 드려요. 함께 보면서 화면 스타일, 목소리가 본인처럼 들리는지, 영어 용어·고유명사 발음, 말 속도를 정해요.</li>
-<li><strong>대본은 1강 샘플 전에 확정해요.</strong> 샘플 뒤에 대본을 고치면 음성부터 다시 만들어야 해요.</li>
-<li>나머지 강은 <strong>10강씩</strong> 만들어 보내 드려요. 고칠 곳은 <code>3강 2:15 — 무엇을</code>처럼 강과 시각으로 알려 주시면 돼요. 한 묶음은 보통 두 번, 길어도 세 번 안에 끝나요.</li>
-<li>고칠 수 있는 것은 내용이 틀린 곳, 실습이 빠진 곳, 글이나 음성이 잘린 곳, 1강에서 정한 기준과 다른 곳이에요. 새로 더하고 싶은 것은 다음 판에서 반영해요.</li>
-</ol>
-<h2>5. 대본에 쓰지 않는 것</h2>
-<p>강의를 올리는 플랫폼의 심사 기준과 수강생 보호를 위해 아래는 쓰지 않아요.</p>
-<ul>
-<li>결과를 장담하는 말: "보장", "1위", "누구나 월 ○○만 원", "부작용 없음" 같은 표현</li>
-<li>근거 없는 숫자 (수익·성과·수강생 수 등은 증빙이 있을 때만)</li>
-<li>다른 사람의 글·사진·영상·음악을 허락 없이 쓰는 것</li>
-<li>전화번호·주소 같은 개인정보, 고객 이름이나 회사 이름</li>
-<li>실제 있었던 일처럼 보이는 지어낸 사례 (예시가 필요하면 "가상의 예"라고 밝혀요)</li>
-</ul>
-<h2>6. 목소리 사용 동의</h2>
-<p>보내 주신 목소리 샘플은 <strong>이 강의 영상의 음성을 만드는 데만</strong> 써요. 제작 전에 목소리 사용 동의서에 서명을 받아요.
-다른 사람의 목소리는 받을 수 없어요. 본인 목소리만 보내 주세요.</p>
-<h2>7. 궁금한 점</h2>
-<p>대본 맨 아래 "메모" 칸에 적어 주시면 함께 답해 드려요.</p></div></details><details class="doc"><summary>강의 개요</summary><div class="md"><h1>강의 개요</h1>
-<ul>
-<li>강의 제목: &lt;수강생에게 보일 강의 제목&gt;</li>
-<li>강사 이름: &lt;화면에 보일 이름&gt;</li>
-<li>패키지: &lt;테이스팅 / 시그니처 / 컬렉션 중 하나&gt;</li>
-<li>강 수: &lt;숫자만. 예: 20&gt;</li>
-<li>한 강 길이: &lt;예: 10~12분&gt;</li>
-<li>수강 대상: &lt;누가 들으면 좋은지 한 줄&gt;</li>
-<li>다 들으면 할 수 있게 되는 것: &lt;한 줄&gt;</li>
-<li>첫 강 첫 문장 (자기소개): &lt;예: 안녕하세요, ○○○입니다.&gt;</li>
-</ul>
-<h2>강 목록</h2>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>강</th>
-<th>제목</th>
-<th>이 강이 끝나면 남는 것</th>
-<th>사진·영상</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>01</td>
-<td>&lt;제목&gt;</td>
-<td>&lt;결과물 한 줄&gt;</td>
-<td>있음 / 없음</td>
-</tr>
-<tr>
-<td>02</td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
-<h2>분량 참고</h2>
-<p>말하는 글을 공백 빼고 세었을 때 <strong>약 310자가 1분</strong>이에요.</p>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>한 강 길이</th>
-<th>강마다 대본 글자 수 (공백 제외)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>9분대</td>
-<td>2,790 ~ 3,099자</td>
-</tr>
-<tr>
-<td>10~12분</td>
-<td>3,100 ~ 3,720자</td>
-</tr>
-<tr>
-<td>13~15분</td>
-<td>4,030 ~ 4,650자</td>
-</tr>
-</tbody>
-</table></div>
-<p>직접 세기 어려우시면 그냥 보내 주세요. 글자 수는 저희가 세어서 알려 드려요.</p></div></details><details class="doc"><summary>&lt;01&gt;강. &lt;강 제목&gt;</summary><div class="md"><h1>&lt;01&gt;강. &lt;강 제목&gt;</h1>
-<ul>
-<li>결과물: &lt;이 강이 끝나면 수강생 손에 남는 것 한 줄&gt;</li>
-<li>준비물: &lt;수강생이 미리 준비할 것. 없으면 "없음"&gt;</li>
-<li>사용 자료: &lt;이 강에 쓰는 사진·영상 파일 이름. 없으면 "없음"&gt;</li>
-</ul>
-<hr />
-<h2>대본</h2>
-<p><strong>[인사 — 화면: &lt;화면에 띄울 것&gt;]</strong></p>
-<p>→ 화면이 바뀌는 곳마다 위처럼 한 줄을 넣어요. 모양: 별표 두 개, 대괄호, 구간 이름, 긴 줄표(—), "화면:", 띄울 것.
-→ 대본은 반드시 이 한 줄로 시작해요.</p>
-<p>&lt;말할 내용&gt;</p>
-<p><strong>[&lt;구간 이름&gt; — 화면: &lt;화면에 띄울 것&gt;]</strong></p>
-<p>→ 화면 칸 예: <code>화면: 사진 01</code> · <code>화면: 오늘 배울 세 가지</code> · <code>화면: 완성된 결과물</code></p>
-<p>&lt;말할 내용&gt;</p>
-<p><strong>[&lt;구간 이름&gt; — 화면: 화면에 그대로 띄울 글]</strong></p>
-<p>→ 화면에 그대로 보여 줄 글(목록·표·예시 문장)은 아래처럼 ``` 로 감싸요. 이 안의 글은 읽지 않아요.</p>
-<pre><code>&lt;화면에 그대로 띄울 글&gt;
-</code></pre>
-<p>&lt;말할 내용&gt;</p>
-<p><strong>[마무리 — 화면: &lt;화면에 띄울 것&gt;]</strong></p>
-<p>&lt;말할 내용&gt;</p>
-<hr />
-<h2>메모</h2>
-<ul>
-<li>궁금한 것:</li>
-<li>보내는 사진·영상:</li>
-</ul></div></details><details class="doc"><summary>C4. 목소리 녹음 기준</summary><div class="md"><p>목소리 샘플로 강의 음성을 만들어요. 샘플이 깨끗할수록 결과가 자연스러워요.</p>
-<h2>1. 목소리 샘플 (꼭 필요)</h2>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>기준</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>길이</td>
-<td>1분 이상. 3~5분이면 더 자연스러워요</td>
-</tr>
-<tr>
-<td>내용</td>
-<td>본인 대본 중 아무 부분이나 평소 강의하듯 읽기</td>
-</tr>
-<tr>
-<td>사람</td>
-<td>본인 한 사람만</td>
-</tr>
-<tr>
-<td>파일</td>
-<td>wav 권장 (mp3, m4a도 받아요) · 파일 이름 <code>목소리샘플.wav</code></td>
-</tr>
-<tr>
-<td>음질</td>
-<td>44.1kHz 이상</td>
-</tr>
-</tbody>
-</table></div>
-<h2>2. 녹음하는 법</h2>
-<ol>
-<li>조용한 방에서 녹음해요. 에어컨·냉장고 소리, 배경 음악, TV 소리가 없게 해요.</li>
-<li>마이크(또는 휴대폰)와 입 사이를 한 뼘쯤 두어요. 너무 가까우면 소리가 찢어져요.</li>
-<li>처음 10초를 녹음해서 들어 보고, 소리가 작거나 지직거리면 거리를 조정해요.</li>
-<li>평소 강의하는 속도와 톤으로 읽어요. 일부러 또박또박 읽지 않아도 돼요.</li>
-<li>말을 멈추는 시간이 너무 길지 않게 해요 (긴 공백은 잘라 주셔도 돼요).</li>
-<li>편집 효과(에코, 음성 변조, 배경음)는 넣지 않아요.</li>
-</ol>
-<h2>3. 강별 녹음 (선택)</h2>
-<p>직접 녹음한 목소리를 그대로 쓰고 싶으시면 강마다 녹음해서 <code>음성/01강.wav</code> 처럼 보내 주세요.
-같은 기준(조용한 방, 한 사람, 효과 없음)으로 녹음하고, 그 강 대본과 같은 판을 읽어 주세요.</p>
-<h2>4. 다시 부탁드릴 수 있는 경우</h2>
-<ul>
-<li>1분보다 짧을 때</li>
-<li>소리가 찢어지거나(클리핑) 너무 작을 때</li>
-<li>말없는 구간이 너무 많을 때</li>
-<li>배경 소리나 다른 사람 목소리가 섞였을 때</li>
-</ul></div></details></div>
-<div data-p="chai" hidden><details class="doc" open><summary>B1. CHA&amp;I 강사용 대본 가이드</summary><div class="md"><p>강사님 대본은 강사님 목소리 그대로 갑니다. 이 가이드는 <strong>모든 CHA&amp;I 강의가 같은 모양으로 나오게 하는 틀</strong>만 정해요. 틀이 같아야 음성·화면·상세페이지 작업이 한 번에 이어지고, 강의끼리 품질이 들쭉날쭉하지 않아요.</p>
-<h2>1. 지키는 것과 자유로운 것</h2>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>꼭 지키는 것 (틀)</th>
-<th>강사님 마음대로 (개성)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>한 강 = 한 파일, 맨 위 머리말 (B3 빈틀 그대로)</td>
-<td>말투, 어미, 존댓말 정도</td>
-</tr>
-<tr>
-<td>구간 표기 <code>**[시간 구간 이름 — 화면: …]**</code></td>
-<td>비유, 농담, 이야기 순서</td>
-</tr>
-<tr>
-<td>한 강 분량 (강의안에서 정한 길이)</td>
-<td>강조하는 곳, 반복하는 말</td>
-</tr>
-<tr>
-<td>실습이 있으면 "잘 됐는지 보는 법" 넣기</td>
-<td>강사님 실제 경험담</td>
-</tr>
-<tr>
-<td>사실 규칙 (아래 2번)</td>
-<td>구간 이름, 구간 수</td>
-</tr>
-<tr>
-<td>화면 칸에 띄울 것 적기</td>
-<td>첫 인사와 마지막 인사</td>
-</tr>
-</tbody>
-</table></div>
-<h2>2. 사실 규칙 (모든 강사 공통)</h2>
-<ol>
-<li>실제로 있었던 일만 써요. 예시 인물이 필요하면 "가상 인물"이라고 밝혀요.</li>
-<li>숫자(연차, 매출, 가격, 수강생 수)는 증빙이 있을 때만 써요.</li>
-<li>회사명·고객명은 쓰지 않아요.</li>
-<li>앱 메뉴 이름은 실제 화면이나 공식 안내로 확인한 것만 써요. 모르면 <code>[확인 필요]</code>라고 적어 두세요. 넘기기 전에 함께 확인해요.</li>
-<li>"딸깍", "다 해줌", "무조건", "보장", "1위", "N배" 같은 과장 표현은 쓰지 않아요.</li>
-<li>"무료"라는 말은 쓰지 않아요. 단, 앱의 요금제 이름("무료 플랜")을 안내할 때는 괜찮아요. 비용이 안 든다는 말은 "따로 결제하지 않아도 돼요"처럼 써요.</li>
-<li>다른 강의의 문장·예제를 그대로 가져오지 않아요.</li>
-</ol>
-<h2>3. 쓰는 순서</h2>
-<ol>
-<li>이준혁이 <strong>강의 준비 패키지</strong>(B5)를 드려요. 리서치 요약, 강의안 초안, 키트·스킬셋 초안이 들어 있어요.</li>
-<li>패키지를 보고 <strong>강의안 한 장</strong>(B2)을 강사님 생각대로 고쳐서 확정해요.</li>
-<li><strong>1강만 먼저</strong> B3 빈틀로 써서 보내요. 틀이 맞는지 확인하고 나머지를 써요.</li>
-<li>보내 주신 대본은 이준혁이 <strong>전달 전 검사</strong>를 돌려요.</li>
-<li>고칠 곳이 있으면 "수정 요청" 목록을 드려요. 고쳐서 다시 보내 주세요.</li>
-<li>통과하면 틀 맞추기(머리말·구간 시간 채우기)를 하고 "통일본"과 "바뀐 곳 목록"을 돌려드려요. 강사님이 확인하면 확정이에요.</li>
-<li>2강부터는 한 번에 몇 강씩 보내도 돼요.</li>
-</ol>
-<h3>대본이 확정된 뒤 (영상 만들기)</h3>
-<p>보내 주실 것은 세 가지예요: <strong>1분 목소리 샘플</strong>(C4 기준, 본인 목소리만) · <strong>강의 대본</strong> · <strong>실습자료</strong>.</p>
-<ol>
-<li>실습자료로 <strong>실습을 실제로 한 번 돌려 봐요.</strong> 결과가 대본과 다르면 그 문장만 고쳐서 확인을 받아요.</li>
-<li>대본 구절마다 화면을 짝지은 <strong>콘티</strong>를 만들어요.</li>
-<li>목소리 샘플로 음성을 만들어 <strong>1강 샘플</strong>을 드려요. 강사님과 이준혁이 함께 보고 화면, 목소리, 영어 용어·고유명사 발음, 말 속도를 정해요. <strong>대본은 이 전에 확정해요.</strong></li>
-<li>나머지 강은 <strong>10강씩</strong> 만들어 드려요. 고칠 곳은 <code>3강 2:15 — 무엇을</code>처럼 알려 주세요. 한 묶음은 보통 두 번, 길어도 세 번 안에 끝나요.</li>
-</ol>
-<h2>4. 분량 맞추기</h2>
-<ul>
-<li>공백을 빼고 글자를 세요. 310자가 약 1분이에요.</li>
-<li>9분대 강이면 2,790 ~ 3,099자, 10~12분 강이면 3,100 ~ 3,720자. 강의안에서 정한 길이로 맞춰요.</li>
-<li>수강생이 영상을 멈추고 하는 실습 시간은 대본 분량에 넣지 않아요.</li>
-<li>직접 세기 어려우면 비워서 보내세요. 검사에서 세어서 알려드려요.</li>
-<li>짧다고 내용을 지어내 채우지 마세요. 짧으면 실습 확인이나 강사님 실제 시연을 더해요.</li>
-</ul>
-<h2>5. 화면 칸 쓰는 법</h2>
-<p>화면은 한성희 대표 쪽에서 만들어요. 강사님은 <strong>무엇을 보여 주고 싶은지</strong>만 적어 주세요.</p>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>이럴 때</th>
-<th>화면 칸에 이렇게</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>개념을 설명할 때</td>
-<td><code>화면: 개념 — 차의 산화 정도 3단계</code></td>
-</tr>
-<tr>
-<td>강사님 사진·영상을 쓸 때</td>
-<td><code>화면: 사진 03 — 개완에 물 붓는 손</code> (파일 이름 03으로 따로 보냄)</td>
-</tr>
-<tr>
-<td>프롬프트·설정을 보여 줄 때</td>
-<td><code>화면: 프롬프트 원문</code> + 대본에 ``` 블록으로 원문</td>
-</tr>
-<tr>
-<td>앱 화면이 필요할 때</td>
-<td><code>화면: 코파일럿 채팅 창 — 질문 입력</code></td>
-</tr>
-</tbody>
-</table></div>
-<h2>6. 보낼 때</h2>
-<p>제출 페이지(chaand.ai/partner)의 <strong>자료 올리기</strong>에서 올려 주세요. 폴더째 압축(zip)해서 올려도 돼요. 모양이 다르면 검사에서 걸려요.</p>
-<pre><code>&lt;강사&gt;_&lt;강의 가칭&gt;/
-├── 00_강의안.md          B2를 채운 것
-├── 대본/
-│   ├── 01강.md           B3 빈틀로 쓴 대본 (파일 이름에 강 번호)
-│   └── …
-├── 강사자료/
-│   └── &lt;강사&gt;_01강_사진03.jpg   화면 칸에 &quot;사진 03&quot;이라고 쓴 파일
-└── 키트/                 (키트·실습지가 있으면)
-</code></pre>
-<ul>
-<li>대본 파일 이름: <code>01강.md</code> 또는 <code>&lt;강사&gt;_&lt;강의 가칭&gt;_01강_v0.1.md</code> (강 번호가 들어가면 돼요)</li>
-<li>사진·영상: <code>&lt;강사&gt;_NN강_사진03.jpg</code>처럼 강 번호와 번호를 붙여요.</li>
-<li>대본 맨 아래 "메모" 칸에 확인받고 싶은 것을 적어 주세요.</li>
-<li>이 가이드와 양식은 CHA&amp;I 강의 제작용이에요. 다른 곳에 옮기거나 다른 강의에 쓰지 않아요.</li>
-</ul>
-<h2>7. 자주 생기는 일</h2>
-<ul>
-<li>구간 표기를 빠뜨림 → 화면이 바뀌는 곳마다 한 줄씩 넣어 주세요.</li>
-<li>실습 뒤 확인이 없음 → "이렇게 나오면 잘 된 거예요" 한 문장이면 돼요.</li>
-<li>이 강에서 무엇이 남는지 흐림 → 머리말 "결과물" 한 줄을 먼저 쓰고 대본을 쓰면 쉬워요.</li>
-</ul></div></details><details class="doc"><summary>B2. 강의안 한 장 (강사가 채움 · B5 초안을 바탕으로)</summary><div class="md"><ul>
-<li>강사: </li>
-<li>강의 제목: &lt;강의 가칭&gt;</li>
-<li>강 수: &lt;숫자만. 예: 20&gt;</li>
-<li>한 강 길이: &lt;예: 10~12분&gt;</li>
-<li>작성일: </li>
-</ul>
-<h2>1. 한눈에</h2>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>내용</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>이 강의를 한 문장으로</td>
-<td></td>
-</tr>
-<tr>
-<td>누가 들으면 좋나</td>
-<td></td>
-</tr>
-<tr>
-<td>누구에게는 맞지 않나</td>
-<td></td>
-</tr>
-<tr>
-<td>다 들으면 손에 남는 것</td>
-<td></td>
-</tr>
-<tr>
-<td>강 수 × 한 강 길이</td>
-<td>예: 20강 × 10분</td>
-</tr>
-<tr>
-<td>영상 밖 실습 시간</td>
-<td>예: 강마다 15~20분 (없으면 "없음")</td>
-</tr>
-<tr>
-<td>수강생이 준비할 것 (도구·준비물·구독 비용)</td>
-<td></td>
-</tr>
-<tr>
-<td>첫 강 첫 문장 (자기소개)</td>
-<td></td>
-</tr>
-<tr>
-<td>마지막 강 마지막 문장</td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
-<h2>2. 강별 계획</h2>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>강</th>
-<th>제목</th>
-<th>이 강에서 남는 것 (결과물)</th>
-<th>실습 / 시연</th>
-<th>준비물·키트·실습지</th>
-<th>사진·영상 필요</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>01</td>
-<td></td>
-<td></td>
-<td>있음 / 없음</td>
-<td></td>
-<td>있음 / 없음</td>
-</tr>
-<tr>
-<td>02</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
-<h2>3. 강사님 실제 경험 중 강의에 쓸 것</h2>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>경험</th>
-<th>어느 강에</th>
-<th>증빙 (사진·기록·자료)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
-<h2>4. 다른 강의와 겹치지 않게</h2>
-<ul>
-<li>참고한 강의 (있으면 이름·링크):</li>
-<li>그 강의와 다른 점:</li>
-</ul>
-<h2>5. 확인받고 싶은 것</h2>
-<ul>
-<li></li>
-</ul></div></details><details class="doc"><summary>&lt;NN&gt;강. &lt;강 제목&gt;</summary><div class="md"><h1><NN>강. &lt;강 제목&gt;</h1>
-<ul>
-<li>판매용 제목: &lt;상세페이지에 보일 한 줄&gt;</li>
-<li>키트: &lt;키트·실습지·준비물 이름, 없으면 "없음"&gt;</li>
-<li>결과물: &lt;이 강이 끝나면 수강생 손에 남는 것 한 줄&gt;</li>
-<li>준비: &lt;수강생이 미리 열어 둘 것·준비할 것&gt;</li>
-<li>분량: </li>
-<li>화면: </li>
-<li>근거: &lt;숫자·사실·메뉴 이름의 출처. 강사 자료면 "강사 자료: 파일 이름"&gt;</li>
-</ul>
-<hr />
-<h2>대본</h2>
-<p><strong>[00:00 &lt;구간 이름&gt; — 화면: &lt;띄울 것&gt;]</strong></p>
-<p>→ 이 강에서 얻을 것을 한두 문장으로. (구간 이름은 자유: 핵심, 오늘의 질문, 인사 등)</p>
-<p>&lt;대본&gt;</p>
-<p><strong>[&lt;시간&gt; &lt;구간 이름&gt; — 화면: &lt;띄울 것&gt;]</strong></p>
-<p>→ 본론. 화면이 바뀌는 곳마다 구간을 새로 열어요. 시간은 모르면 비워 두세요.</p>
-<p>&lt;대본&gt;</p>
-<p><strong>[&lt;시간&gt; 실습 — 화면: &lt;띄울 것&gt;]</strong></p>
-<p>→ 실습이 있으면. 프롬프트·설정처럼 화면에 그대로 띄울 글은 아래처럼 감싸요 (녹음 때 읽지 않음).</p>
-<pre><code>&lt;화면에 띄울 원문&gt;
-</code></pre>
-<p>&lt;대본&gt;</p>
-<p><strong>[&lt;시간&gt; 확인 — 화면: &lt;띄울 것&gt;]</strong></p>
-<p>→ 잘 됐는지 보는 법. "이렇게 나오면 잘 된 거예요."</p>
-<p>&lt;대본&gt;</p>
-<p><strong>[&lt;시간&gt; 다음 강 — 화면: &lt;띄울 것&gt;]</strong></p>
-<p>→ 다음 강과 이어지는 한두 문장.</p>
-<p>&lt;대본&gt;</p>
-<hr />
-<h2>메모 (강사 → 이준혁)</h2>
-<ul>
-<li>확인받고 싶은 것:</li>
-<li>보낼 사진·영상: &lt;파일 이름 목록&gt;</li>
-</ul></div></details><details class="doc"><summary>C4. 목소리 녹음 기준</summary><div class="md"><p>목소리 샘플로 강의 음성을 만들어요. 샘플이 깨끗할수록 결과가 자연스러워요.</p>
-<h2>1. 목소리 샘플 (꼭 필요)</h2>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>기준</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>길이</td>
-<td>1분 이상. 3~5분이면 더 자연스러워요</td>
-</tr>
-<tr>
-<td>내용</td>
-<td>본인 대본 중 아무 부분이나 평소 강의하듯 읽기</td>
-</tr>
-<tr>
-<td>사람</td>
-<td>본인 한 사람만</td>
-</tr>
-<tr>
-<td>파일</td>
-<td>wav 권장 (mp3, m4a도 받아요) · 파일 이름 <code>목소리샘플.wav</code></td>
-</tr>
-<tr>
-<td>음질</td>
-<td>44.1kHz 이상</td>
-</tr>
-</tbody>
-</table></div>
-<h2>2. 녹음하는 법</h2>
-<ol>
-<li>조용한 방에서 녹음해요. 에어컨·냉장고 소리, 배경 음악, TV 소리가 없게 해요.</li>
-<li>마이크(또는 휴대폰)와 입 사이를 한 뼘쯤 두어요. 너무 가까우면 소리가 찢어져요.</li>
-<li>처음 10초를 녹음해서 들어 보고, 소리가 작거나 지직거리면 거리를 조정해요.</li>
-<li>평소 강의하는 속도와 톤으로 읽어요. 일부러 또박또박 읽지 않아도 돼요.</li>
-<li>말을 멈추는 시간이 너무 길지 않게 해요 (긴 공백은 잘라 주셔도 돼요).</li>
-<li>편집 효과(에코, 음성 변조, 배경음)는 넣지 않아요.</li>
-</ol>
-<h2>3. 강별 녹음 (선택)</h2>
-<p>직접 녹음한 목소리를 그대로 쓰고 싶으시면 강마다 녹음해서 <code>음성/01강.wav</code> 처럼 보내 주세요.
-같은 기준(조용한 방, 한 사람, 효과 없음)으로 녹음하고, 그 강 대본과 같은 판을 읽어 주세요.</p>
-<h2>4. 다시 부탁드릴 수 있는 경우</h2>
-<ul>
-<li>1분보다 짧을 때</li>
-<li>소리가 찢어지거나(클리핑) 너무 작을 때</li>
-<li>말없는 구간이 너무 많을 때</li>
-<li>배경 소리나 다른 사람 목소리가 섞였을 때</li>
-</ul></div></details></div>
-</section>
+<section class="s alt" id="result"><div class="in">
+ <p class="kicker">Result</p>
+ <h2>이런 영상이 만들어져요</h2>
+ <p class="lead">설명은 그림으로, 실습은 실제 화면으로, 결과는 표와 숫자로 보여 드려요.</p>
+ <div class="gal">
+  <figure><img src="/img/partner/sample-2.webp" width="960" height="540" alt="강의 시작 타이틀 화면 예시" loading="lazy"><figcaption><b>강마다 시작 카드</b><span>오늘의 목표와 결과물을 먼저 보여 줘요</span></figcaption></figure>
+  <figure><img src="/img/partner/sample-150.webp" width="960" height="540" alt="실습 화면 예시: 프로그램 창 안에서 파일 상태표가 만들어지는 모습" loading="lazy"><figcaption><b>실습은 실제 화면으로</b><span>사람이 직접 하는 것처럼 붙여 넣고, 보내고, 결과 파일을 열어요</span></figcaption></figure>
+  <figure><img src="/img/partner/sample-270.webp" width="960" height="540" alt="결과 정리 화면 예시: 지점별 합계 표" loading="lazy"><figcaption><b>결과는 한눈에</b><span>무엇이 남았는지 표와 숫자로 정리해요</span></figcaption></figure>
+ </div>
+ <p class="note">화면 예시: CHA&amp;I가 만든 「Claude Code 실전 바이블 35」 14강</p>
+</div></section>
 
-<section class="sec" id="files"><h2>양식 내려받기</h2><p class="sub">받아서 채운 뒤 아래 '자료 올리기'로 보내 주세요.</p>
-<div class="dls"><a class="dl" href="/partner-files/c2-course-overview.md" download="00_강의개요.md"><b>00_강의개요.md</b><span>외부 의뢰 · 강의 개요 한 장</span></a><a class="dl" href="/partner-files/c3-lesson-script.md" download="01강.md"><b>01강.md</b><span>외부 의뢰 · 강마다 대본 한 파일</span></a><a class="dl" href="/partner-files/b2-course-plan.md" download="00_강의안.md"><b>00_강의안.md</b><span>CHA&amp;I 강사 · 강의안 한 장</span></a><a class="dl" href="/partner-files/b3-lesson-script.md" download="01강.md"><b>01강.md</b><span>CHA&amp;I 강사 · 강별 대본 빈틀</span></a><a class="dl" href="/partner-files/c4-voice.md" download="목소리_녹음_기준.md"><b>목소리_녹음_기준.md</b><span>공통 · 목소리 녹음 기준</span></a></div></section>
+<section class="s" id="need"><div class="in">
+ <p class="kicker">What to send</p>
+ <h2>보내 주실 것은 세 가지예요</h2>
+ <p class="lead">세 가지가 모이면 바로 제작을 시작해요.</p>
+ <div class="three">
+  <div class="need"><span class="n">01</span><svg width="56" height="56" viewBox="0 0 56 56" fill="none"><rect width="56" height="56" rx="14" fill="#F1EBDD"/><path d="M19 14h13l7 7v21H19z" stroke="#B08D57" stroke-width="2" stroke-linejoin="round"/><path d="M32 14v7h7M24 28h10M24 33h10M24 38h6" stroke="#B08D57" stroke-width="2" stroke-linecap="round"/></svg>
+   <h3>강의 대본</h3><p>강마다 한 파일로 써 주세요. 양식을 쓰면 화면 작업이 바로 이어져요.</p><span class="tag">양식 내려받기 있음</span></div>
+  <div class="need"><span class="n">02</span><svg width="56" height="56" viewBox="0 0 56 56" fill="none"><rect width="56" height="56" rx="14" fill="#E6EBE3"/><rect x="23" y="13" width="10" height="19" rx="5" stroke="#5E6F5E" stroke-width="2"/><path d="M18 27a10 10 0 0 0 20 0M28 37v6M23 43h10" stroke="#5E6F5E" stroke-width="2" stroke-linecap="round"/></svg>
+   <h3>목소리 1분</h3><p>조용한 곳에서 평소 강의하듯 읽어 주세요. 3~5분이면 더 자연스러워요. 본인 목소리만 받아요.</p><span class="tag">녹음 기준 안내 있음</span></div>
+  <div class="need"><span class="n">03</span><svg width="56" height="56" viewBox="0 0 56 56" fill="none"><rect width="56" height="56" rx="14" fill="#F1EBDD"/><path d="M13 20a3 3 0 0 1 3-3h8l3 4h13a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3z" stroke="#B08D57" stroke-width="2" stroke-linejoin="round"/><path d="M23 31l4 4 7-8" stroke="#B08D57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <h3>실습자료</h3><p>예제 파일, 실습지, 프롬프트 원문이요. 저희가 실제로 한 번 돌려 보고 대본과 맞춰요.</p><span class="tag">실습이 없으면 생략</span></div>
+ </div>
+</div></section>
 
-<section class="sec" id="upload"><h2>자료 올리기</h2><p class="sub">파일 하나는 50MB까지예요. 더 큰 파일은 구글 드라이브 같은 곳에 올리고 링크를 적어 주세요. 고친 파일만 다시 올려도 돼요.</p>
-<form id="pf" novalidate>
-<fieldset><legend>보내시는 분</legend>
-<label class="f">접수 코드 <small>안내 메일·메시지로 받은 코드예요</small><input type="text" id="code" autocomplete="off" required placeholder="CHAI-······-······"></label>
-<div class="seg" role="radiogroup" aria-label="구분"><label><input type="radio" name="role" value="client" checked> 제작을 맡기시는 분</label><label><input type="radio" name="role" value="chai"> CHA&amp;I 강사</label></div>
-<div class="grid2"><label class="f">이름<input type="text" id="name" autocomplete="name" required></label><label class="f">이메일<input type="email" id="email" autocomplete="email" required></label></div>
-<div class="grid2"><label class="f">연락처 <small>선택</small><input type="tel" id="phone" autocomplete="tel"></label><label class="f">강의 제목 (가칭)<input type="text" id="course" required></label></div>
-</fieldset>
-<fieldset><legend>파일</legend>
-<div class="drop" data-k="voice" data-acc=".wav,.mp3,.m4a,.aac,.flac,.ogg"><div class="row"><div><b>목소리 샘플</b> <span class="hint">wav · mp3 · m4a</span></div><button type="button" class="pick">파일 고르기</button></div><ul></ul></div>
-<div class="drop" data-k="script" data-acc=".md,.txt,.doc,.docx,.hwp,.hwpx,.pdf,.zip"><div class="row"><div><b>강의 대본</b> <span class="hint">강마다 한 파일 또는 zip</span></div><button type="button" class="pick">파일 고르기</button></div><ul></ul></div>
-<div class="drop" data-k="practice" data-acc=".md,.txt,.doc,.docx,.hwp,.hwpx,.pdf,.xls,.xlsx,.csv,.ppt,.pptx,.json,.zip,.png,.jpg,.jpeg,.webp,.mp4,.mov"><div class="row"><div><b>실습자료</b> <span class="hint">실습이 있으면</span></div><button type="button" class="pick">파일 고르기</button></div><ul></ul></div>
-<div class="drop" data-k="etc" data-acc=".png,.jpg,.jpeg,.webp,.gif,.mp4,.mov,.pdf,.zip,.md,.txt,.doc,.docx,.xls,.xlsx,.ppt,.pptx"><div class="row"><div><b>사진·영상·기타</b> <span class="hint">선택</span></div><button type="button" class="pick">파일 고르기</button></div><ul></ul></div>
-<label class="f">큰 파일 링크 <small>선택 · 50MB가 넘는 파일. 링크를 연 사람 누구나 볼 수 있게 열어 두세요</small><input type="url" id="link" placeholder="https://"></label>
-</fieldset>
-<fieldset><legend>음성 만들 때 참고 <span class="hint">(선택)</span></legend>
-<label class="f">영어 용어·고유명사 발음 <small>예: Claude → 클로드, Notion → 노션</small><textarea id="pron"></textarea></label>
-<label class="f">말 속도<select id="speed"><option value="">평소 강의 속도 그대로</option><option>조금 느리게</option><option>조금 빠르게</option></select></label>
-<label class="f">남기실 말 <small>선택</small><textarea id="msg"></textarea></label>
-</fieldset>
-<input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="chk"><input type="checkbox" id="c1"><span><b>목소리 사용 동의</b> — 올린 목소리는 본인 목소리이고, 이 강의 영상의 음성을 만드는 데만 쓰는 것에 동의해요. (목소리 샘플을 올릴 때 필수. 제작 전에 서면 동의서를 따로 받아요.)</span></label>
-<label class="chk"><input type="checkbox" id="c2"><span><b>개인정보 수집·이용 동의 (필수)</b> — 이름·이메일·연락처를 강의 제작 연락에만 쓰고, 올린 파일과 함께 1년 뒤 지워요.</span></label>
-<button class="go" type="submit" id="go">자료 올리기</button>
-<p class="msg" id="st" role="status" aria-live="polite"></p>
-</form>
-<div class="box done" id="done"><h3>잘 받았어요.</h3><p>확인하고 이메일로 연락드릴게요. 고친 파일이 생기면 이 페이지에서 다시 올려 주시면 돼요.</p></div>
-</section>
-<footer>CHA&amp;I · 문의 help@chaandai.com</footer>
+<section class="s alt" id="steps"><div class="in">
+ <p class="kicker">Process</p>
+ <h2>1강으로 먼저 맞추고, 나머지는 10강씩</h2>
+ <p class="lead">처음에 기준을 함께 정해 두면, 뒤에서 다시 만드는 일이 거의 없어요.</p>
+ <ol class="steps">
+  <li><span class="who2">CHA&amp;I</span><h3>자료 확인</h3><p>형식을 보고, 고칠 곳이 있으면 목록으로 알려 드려요.</p></li>
+  <li><span class="who2">CHA&amp;I</span><h3>실습 돌려 보기</h3><p>실제 결과가 대본과 다른 문장만 고쳐서 확인을 받아요.</p></li>
+  <li><span class="who2">CHA&amp;I</span><h3>콘티</h3><p>대본 구절마다 어떤 화면이 나올지 짝지어요.</p></li>
+  <li class="key"><span class="badge">여기서 함께 정해요</span><span class="who2">함께</span><h3>1강 샘플</h3><p>화면 스타일, 목소리, 발음, 말 속도를 1강으로 확정해요.</p></li>
+  <li><span class="who2">함께</span><h3>10강씩 완성</h3><p>묶음마다 보통 두 번, 길어도 세 번 안에 확인이 끝나요.</p></li>
+ </ol>
+ <div class="tips">
+  <div class="tip"><span class="ico cr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B08D57" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><b>대본은 1강 샘플 전에 확정해요.</b><br>샘플 뒤에 대본이 바뀌면 음성부터 다시 만들어야 해서, 고칠 것은 실습 확인 단계에서 모두 받아요.</div></div>
+  <div class="tip"><span class="ico sg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5E6F5E" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>고칠 곳은 강과 시각으로 알려 주세요.</b><br><code>3강 2:15 — 표 제목 글자 바꿔 주세요</code>처럼요. 한 번에 모아서 보내 주시면 더 빨라요.</div></div>
+ </div>
+</div></section>
+
+<section class="s" id="faq"><div class="in">
+ <p class="kicker">FAQ</p>
+ <h2>자주 묻는 질문</h2>
+ <div class="faq">
+  <details><summary>목소리 1분이면 정말 충분한가요?</summary><p>1분 이상이면 만들 수 있고, 3~5분이면 더 자연스러워요. 1강 샘플에서 함께 들어 보고, 부족하면 그때 조금 더 부탁드려요.</p></details>
+  <details><summary>제 목소리가 다른 곳에 쓰이지는 않나요?</summary><p>보내 주신 목소리는 그 강의의 음성을 만드는 데만 써요. 제작 전에 목소리 사용 동의서를 따로 받고, 올리신 파일은 1년 뒤 지워요. 다른 사람의 목소리는 받지 않아요.</p></details>
+  <details><summary>영상에 제 얼굴이 나오나요?</summary><p>기본은 얼굴 없이 화면과 목소리로 만들어요. 강의에 쓰고 싶은 사진이나 영상을 보내 주시면 원하시는 자리에 넣어 드려요.</p></details>
+  <details><summary>대본은 꼭 양식대로 써야 하나요?</summary><p>양식대로 쓰시면 가장 빨라요. 형식이 다르면 어디를 고치면 되는지 목록으로 알려 드려요. 글자 수 같은 분량은 저희가 세어 드려요.</p></details>
+  <details><summary>수정은 몇 번까지 할 수 있나요?</summary><p>10강 묶음마다 보통 두 번, 길어도 세 번이면 끝나요. 내용이 틀린 곳, 실습이 빠진 곳, 글이나 음성이 잘린 곳, 1강에서 정한 기준과 다른 곳을 고쳐요. 새로 더하고 싶은 내용은 다음 판에 반영해요.</p></details>
+  <details><summary>실습이 없는 강의도 만들 수 있나요?</summary><p>네. 실습자료는 실습이 있는 강의만 보내 주시면 돼요.</p></details>
+  <details><summary>CHA&amp;I 강사는 무엇이 다른가요?</summary><p>CHA&amp;I 강사님은 리서치와 강의안 초안이 담긴 '강의 준비 패키지'를 먼저 받아서 시작해요. 아래 양식에서 'CHA&amp;I 강사 안내서'를 받아 보세요.</p></details>
+ </div>
+</div></section>
+
+<section class="s alt" id="files"><div class="in">
+ <p class="kicker">Templates</p>
+ <h2>양식과 안내서</h2>
+ <p class="lead">받아서 채운 뒤 아래 '자료 올리기'로 보내 주세요.</p>
+ <p class="grp">제작을 맡기시는 분</p><div class="dls"><a class="dl" href="/partner-files/c1-guide.md" download="CHAI_제출_안내.md"><span class="ico cr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B08D57" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><div><b>제출 안내</b><span>보낼 것·폴더 모양·진행 순서</span></div></a><a class="dl" href="/partner-files/c2-course-overview.md" download="00_강의개요.md"><span class="ico sg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E6F5E" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><div><b>강의 개요 양식</b><span>제목·대상·강 목록 한 장</span></div></a><a class="dl" href="/partner-files/c3-lesson-script.md" download="01강.md"><span class="ico sg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E6F5E" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><div><b>강별 대본 양식</b><span>강마다 복사해서 쓰는 대본 틀</span></div></a></div><p class="grp">CHA&amp;I 강사</p><div class="dls"><a class="dl" href="/partner-files/b1-guide.md" download="CHAI_강사_안내서.md"><span class="ico cr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B08D57" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><div><b>CHA&amp;I 강사 안내서</b><span>대본 틀·사실 규칙·분량·진행 순서</span></div></a><a class="dl" href="/partner-files/b2-course-plan.md" download="00_강의안.md"><span class="ico sg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E6F5E" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><div><b>강의안 한 장</b><span>강의 준비 패키지를 바탕으로 확정</span></div></a><a class="dl" href="/partner-files/b3-lesson-script.md" download="01강.md"><span class="ico sg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E6F5E" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><div><b>강별 대본 빈틀</b><span>강마다 복사해서 쓰는 대본 틀</span></div></a></div><p class="grp">공통</p><div class="dls"><a class="dl" href="/partner-files/c4-voice.md" download="목소리_녹음_기준.md"><span class="ico cr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B08D57" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><div><b>목소리 녹음 기준</b><span>1분 목소리, 이렇게 녹음해요</span></div></a></div>
+</div></section>
+
+<section class="s" id="upload"><div class="in formwrap">
+ <div class="aside">
+  <p class="kicker">Upload</p>
+  <h2>자료 올리기</h2>
+  <p class="lead" style="margin-bottom:0">파일 하나는 50MB까지 올라가요. 더 큰 파일은 드라이브에 올리고 링크를 적어 주세요.</p>
+  <ol><li>안내받은 접수 코드를 넣어요</li><li>대본, 목소리, 실습자료를 올려요</li><li>확인 후 이메일로 연락드려요</li></ol>
+  <p class="small">고친 파일만 다시 올리셔도 돼요.</p>
+ </div>
+ <div>
+ <form id="pf" novalidate>
+  <fieldset><legend><i>1</i>보내시는 분</legend>
+   <label class="f">접수 코드 <small>안내 메일이나 메시지로 받은 코드예요</small><input type="text" id="code" autocomplete="off" required placeholder="CHAI-······-······"></label>
+   <div class="seg" role="radiogroup" aria-label="구분"><label><input type="radio" name="role" value="client" checked> 제작을 맡기시는 분</label><label><input type="radio" name="role" value="chai"> CHA&amp;I 강사</label></div>
+   <div class="g2"><label class="f">이름<input type="text" id="name" autocomplete="name" required></label><label class="f">이메일<input type="email" id="email" autocomplete="email" required></label></div>
+   <div class="g2"><label class="f">강의 제목 (가칭)<input type="text" id="course" required></label><label class="f">연락처 <small>선택</small><input type="tel" id="phone" autocomplete="tel"></label></div>
+  </fieldset>
+  <fieldset><legend><i>2</i>파일</legend>
+   <div class="drop" data-k="script" data-acc=".md,.txt,.doc,.docx,.hwp,.hwpx,.pdf,.zip"><div class="row"><div><span class="ico cr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B08D57" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/></svg></span><div><b>강의 대본</b><span class="hint">강마다 한 파일, 또는 zip</span></div></div><button type="button" class="pick">파일 고르기</button></div><ul></ul></div>
+   <div class="drop" data-k="voice" data-acc=".wav,.mp3,.m4a,.aac,.flac,.ogg"><div class="row"><div><span class="ico sg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E6F5E" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></svg></span><div><b>목소리 샘플</b><span class="hint">wav, mp3, m4a</span></div></div><button type="button" class="pick">파일 고르기</button></div><ul></ul></div>
+   <div class="drop" data-k="practice" data-acc=".md,.txt,.doc,.docx,.hwp,.hwpx,.pdf,.xls,.xlsx,.csv,.ppt,.pptx,.json,.zip,.png,.jpg,.jpeg,.webp,.mp4,.mov"><div class="row"><div><span class="ico cr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B08D57" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><div><b>실습자료</b><span class="hint">실습이 있으면</span></div></div><button type="button" class="pick">파일 고르기</button></div><ul></ul></div>
+   <div class="drop" data-k="etc" data-acc=".png,.jpg,.jpeg,.webp,.gif,.mp4,.mov,.pdf,.zip,.md,.txt,.doc,.docx,.xls,.xlsx,.ppt,.pptx"><div class="row"><div><span class="ico sg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E6F5E" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></span><div><b>사진·영상·기타</b><span class="hint">선택</span></div></div><button type="button" class="pick">파일 고르기</button></div><ul></ul></div>
+   <label class="f">큰 파일 링크 <small>선택 · 50MB가 넘는 파일. 링크가 있는 사람은 누구나 볼 수 있게 열어 주세요</small><input type="url" id="link" placeholder="https://"></label>
+  </fieldset>
+  <details class="more"><summary>+ 음성 만들 때 참고할 것 (선택)</summary>
+   <fieldset>
+    <label class="f">영어 용어·고유명사 읽는 법 <small>예: Claude → 클로드, Notion → 노션</small><textarea id="pron"></textarea></label>
+    <label class="f">말 속도<select id="speed"><option value="">평소 강의 속도 그대로</option><option>조금 느리게</option><option>조금 빠르게</option></select></label>
+    <label class="f">남기실 말<textarea id="msg"></textarea></label>
+   </fieldset>
+  </details>
+  <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <fieldset><legend><i>3</i>동의</legend>
+   <label class="chk"><input type="checkbox" id="c1"><span><b>목소리 사용 동의</b> — 올린 목소리는 본인 목소리이고, 이 강의의 음성을 만드는 데만 쓰는 것에 동의해요. (목소리를 올릴 때 필수. 제작 전에 서면 동의서를 따로 받아요.)</span></label>
+   <label class="chk"><input type="checkbox" id="c2"><span><b>개인정보 수집·이용 동의 (필수)</b> — 이름, 이메일, 연락처는 강의 제작 연락에만 쓰고, 올린 파일과 함께 1년 뒤 지워요.</span></label>
+  </fieldset>
+  <button class="btn p go" type="submit" id="go">자료 올리기</button>
+  <p class="msg" id="st" role="status" aria-live="polite"></p>
+ </form>
+ <div class="done" id="done"><svg width="56" height="56" viewBox="0 0 56 56" fill="none" style="margin:0 auto"><circle cx="28" cy="28" r="28" fill="#E6EBE3"/><path d="M18 29l7 7 13-15" stroke="#5E6F5E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>잘 받았어요</h3><p style="color:var(--mut);margin:0">확인하고 이메일로 연락드릴게요. 고친 파일이 생기면 이 페이지에서 다시 올려 주세요.</p></div>
+ </div>
+</div></section>
 </main>
+<footer><div class="in">CHA&amp;I · 문의 help@chaandai.com</div></footer>
 <script>
 (function(){
 var $=function(s){return document.querySelector(s);},$$=function(s){return [].slice.call(document.querySelectorAll(s));};
-$$('.tab').forEach(function(t){t.onclick=function(){$$('.tab').forEach(function(x){x.setAttribute('aria-selected',x===t);});$$('[data-p]').forEach(function(p){p.hidden=p.getAttribute('data-p')!==t.getAttribute('data-t');});var r=document.querySelector('[name=role][value='+t.getAttribute('data-t')+']');if(r)r.checked=true;};});
 var MAX=50*1024*1024,picked={voice:[],script:[],practice:[],etc:[]};
 var kb=function(n){return n>1048576?(n/1048576).toFixed(1)+'MB':Math.max(1,Math.round(n/1024))+'KB';};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
