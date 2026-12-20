@@ -3148,7 +3148,10 @@ function contactMail(){ return OPERATOR.email ? '<a href="mailto:' + esc(OPERATO
 function bizRows(){
   return [['상호', OPERATOR.name], ['대표자 성명', OPERATOR.ceo], ['사업자등록번호', OPERATOR.regNo], ['통신판매업 신고번호', OPERATOR.mailOrder], ['영업소 소재지 주소', OPERATOR.address], ['이메일', OPERATOR.email], ['고객센터 전화번호', OPERATOR.phone], ['호스팅 제공자', OPERATOR.host]].filter(function(r){ return r[1]; });
 }
-function policyTokens(html){
+function policyMeta(key){ return (typeof POLICY_OWN !== 'undefined' && POLICY_OWN[key] && POLICY_OWN[key].meta) || POLICY_META; }
+function policyChanges(key){ return (typeof POLICY_OWN !== 'undefined' && POLICY_OWN[key] && POLICY_OWN[key].changes) || POLICY_CHANGES; }
+function policyTokens(html, key){
+  var PM = policyMeta(key), PC = policyChanges(key);
   var rows = bizRows();
   var biz = rows.length ? '<table class="ptbl kv"><tbody>' + rows.map(function(r){ return '<tr><th scope="row">' + r[0] + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</tbody></table>' : '<p>사업자 정보는 웹사이트 하단에서 확인할 수 있어요.</p>';
   var contact = OPERATOR.email || OPERATOR.phone ? '<p class="pcontact">' + [contactMail(), OPERATOR.phone ? esc(OPERATOR.phone) : ''].filter(Boolean).join(' · ') + '</p>' : '<p class="pcontact"><a href="#contact">CHA&amp;I 문의</a> 페이지로 연락해 주세요.</p>';
@@ -3157,17 +3160,17 @@ function policyTokens(html){
   var vendors = VENDORS.length
     ? '<p>원활한 업무를 위해 아래와 같이 처리를 맡기고 있어요. 맡긴 업체가 개인정보를 안전하게 처리하는지 위탁계약으로 정하고 관리·감독해요.</p><p>국외 이전은 개인정보 보호법 제28조의8 제1항 제3호(계약 이행을 위한 처리위탁·보관)에 따르며, 원치 않으면 아래 개인정보 보호책임자 연락처로 이전 거부를 요청할 수 있어요. 다만 이 경우 해당 서비스 이용이 어려울 수 있어요.</p><table class="ptbl"><thead><tr><th scope="col">받는 곳 (정보관리 연락처)</th><th scope="col">맡기는 일</th><th scope="col">항목</th><th scope="col">국가·시기·방법</th><th scope="col">보유 기간</th></tr></thead><tbody>' + VENDORS.map(function(v){ return '<tr><td>' + esc(v.name) + (v.contact ? '<br><small>' + esc(v.contact) + '</small>' : '') + '</td><td>' + esc(v.task) + '</td><td>' + esc(v.items) + '</td><td>' + esc([v.country, v.when, v.how].filter(Boolean).join(' · ')) + '</td><td>' + esc(v.period) + '</td></tr>'; }).join('') + '</tbody></table>'
     : '<p>현재 웹사이트로 받은 개인정보를 다른 회사에 맡겨 처리하거나 국외로 이전하지 않아요. 문의 접수 도구나 메일 서비스를 쓰게 되면 받는 곳, 맡기는 일, 국가, 이전 시기와 방법을 이 항목에 미리 공개해요.</p>';
-  var changes = '<table class="ptbl"><thead><tr><th scope="col">버전</th><th scope="col">시행일</th><th scope="col">내용</th></tr></thead><tbody>' + POLICY_CHANGES.map(function(c){ return '<tr><td>' + esc(c.v) + '</td><td>' + esc(c.d || POLICY_META.effective || '게시일') + '</td><td>' + esc(c.t) + '</td></tr>'; }).join('') + '</tbody></table>';
-  return html.replace(/\{\{BIZNAME\}\}/g, esc(bizName())).replace('{{BIZBLOCK}}', biz).replace(/\{\{CONTACT\}\}/g, contact).replace('{{CPO}}', cpo).replace('{{VENDORS}}', vendors).replace('{{CHANGES}}', changes).replace(/\{\{EFFECTIVE\}\}/g, POLICY_META.effective ? esc(POLICY_META.effective) : '게시한 날');
+  var changes = '<table class="ptbl"><thead><tr><th scope="col">버전</th><th scope="col">시행일</th><th scope="col">내용</th></tr></thead><tbody>' + PC.map(function(c){ return '<tr><td>' + esc(c.v) + '</td><td>' + esc(c.d || PM.effective || '게시일') + '</td><td>' + esc(c.t) + '</td></tr>'; }).join('') + '</tbody></table>';
+  return html.replace(/\{\{BIZNAME\}\}/g, esc(bizName())).replace('{{BIZBLOCK}}', biz).replace(/\{\{CONTACT\}\}/g, contact).replace('{{CPO}}', cpo).replace('{{VENDORS}}', vendors).replace('{{CHANGES}}', changes).replace(/\{\{EFFECTIVE\}\}/g, PM.effective ? esc(PM.effective) : '게시한 날');
 }
 var POLICY_LANG_NOTE = '';
 function vPolicy(key){
-  var P = POLICIES[key];
+  var P = POLICIES[key], PM = policyMeta(key);
   var tabs = POLICY_ORDER.map(function(k){ return '<a href="#' + k + '"' + (k === key ? ' aria-current="page"' : '') + '>' + POLICIES[k].short + '</a>'; }).join('');
   var toc = P.sections.map(function(x, i){ return '<li><button type="button" data-goto="pol-' + (i + 1) + '">' + (P.art ? '제' + (i + 1) + '조 ' : (i + 1) + '. ') + x[0] + '</button></li>'; }).join('');
   var num = function(i, t){ return P.art ? '제' + (i + 1) + '조 ' + t : (i + 1) + '. ' + t; };
-  var body = P.sections.map(function(x, i){ return '<section class="psec" id="pol-' + (i + 1) + '"><h2 class="bh">' + num(i, x[0]) + '</h2>' + policyTokens(x[1]) + '</section>'; }).join('');
-  var meta = ['버전 ' + POLICY_META.version, POLICY_META.effective ? '시행일 ' + POLICY_META.effective : '', POLICY_META.announced ? '공고일 ' + POLICY_META.announced : ''].filter(Boolean).join(' · ');
+  var body = P.sections.map(function(x, i){ return '<section class="psec" id="pol-' + (i + 1) + '"><h2 class="bh">' + num(i, x[0]) + '</h2>' + policyTokens(x[1], key) + '</section>'; }).join('');
+  var meta = ['버전 ' + PM.version, PM.effective ? '시행일 ' + PM.effective : '', PM.announced ? '공고일 ' + PM.announced : ''].filter(Boolean).join(' · ');
   return '<section class="section tight brief policy"><div class="wrap">' +
     '<nav class="ptabs" aria-label="약관과 정책">' + tabs + '</nav>' +
     '<div class="pgrid"><aside class="ptoc" aria-label="목차"><details' + (window.innerWidth > 860 ? ' open' : '') + '><summary class="eyebrow">목차</summary><ol>' + toc + '</ol></details></aside>' +
