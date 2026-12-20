@@ -13,6 +13,7 @@ const PG = require('./_pg');
 const MAIL = require('./_mail.js');
 const CATALOG = require('../shop/catalog.json').items;
 const OPS = require('./_ops.js');
+const EVT = require('./_events.js');
 
 async function health() {
   const out = { ok: true, at: new Date().toISOString() };
@@ -92,7 +93,7 @@ module.exports = async (req, res) => {
       const t = v => clip(v, 80) || null;
       const w = await S.rest('POST', 'testimonials', { quote, name: t(b.name), role: t(b.role), company: t(b.company), program: t(b.program), item, consent: b.consent === true, published: false, source: 'member', user_id: u.id, photo_pending: photo }, 'return=minimal');
       if (!w.ok) { console.error('voice submit', w.status, w.text); return S.send(res, 500, { ok: false, code: 'DB' }); }
-      try { await S.rest('POST', 'events', { name: 'review_submit', path: '/review', item }, 'return=minimal'); } catch (e) {}
+      try { await EVT.save('review_submit', '/review', b.item); } catch (e) {}
       try { await OPS.alert('review_new', String(Date.now()), '회원이 후기를 남겼어요 (공개 전)', [['프로그램', b.program || '-'], ['이름', b.name || '-'], ['사진', photo ? '있음' : '없음'], ['공개 동의', b.consent === true ? '예' : '아니요']], '/admin#voices'); } catch (e) {}
       return S.send(res, 200, { ok: true });
     }

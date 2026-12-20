@@ -6,6 +6,7 @@
 const S = require('./_sb.js');
 const OPS = require('./_ops.js');
 const MAIL = require('./_mail.js');
+const EVT = require('./_events.js');
 const SHEET = process.env.LEADS_SHEET_URL || 'https://script.google.com/macros/s/AKfycbznjt7abxus2cE7sAse9CBHc6JzKfrYzUArrwLGUFwMfaYk4YkSanxEbp8voRDcYoaPbA/exec';
 const clip = (v, n) => String(v == null ? '' : v).trim().slice(0, n || 2000);
 const TOP = ['at', 'kind', 'company', 'name', 'email', 'phone', 'page', 'website', 'channel', 'type'];
@@ -47,7 +48,7 @@ module.exports = async (req, res) => {
   if (d.ev) {
     const EV = ['quote_click', 'quote_pdf', 'buy_click', 'checkout_view', 'pay_done', 'lead_submit', 'proposal_submit', 'notify_submit', 'review_submit', 'find_done', 'news_sub'];
     if (!EV.includes(d.ev)) return out(400, 'bad');
-    try { await S.rest('POST', 'events', { name: d.ev, path: clip(d.path, 200).replace(/[?#].*$/, '') || null, item: clip(d.item, 60) || null }, 'return=minimal'); } catch (e) {}
+    await EVT.save(d.ev, d.path, d.item);
     return out(200, 'ok');
   }
   /* 후기 폼: 비공개로 저장 → 관리자가 확인하고 공개 (동의한 것만 공개 가능) */
@@ -58,7 +59,7 @@ module.exports = async (req, res) => {
     try {
       const r = await S.rest('POST', 'testimonials', { quote, name: t(d.name), role: t(d.role), company: t(d.company), program: t(d.program), consent: d.consent === true, published: false, source: 'form' }, 'return=minimal');
       if (!r.ok) { console.error('review insert', r.status, r.text); return out(502, 'fail'); }
-      await S.rest('POST', 'events', { name: 'review_submit', path: '/review', item: clip(d.item, 60) || null }, 'return=minimal');
+      await EVT.save('review_submit', '/review', d.item);
       await OPS.alert('review_new', String(Date.now()), '새 후기가 들어왔어요 (공개 전)', [['프로그램', d.program || '-'], ['이름', d.name || '-'], ['공개 동의', d.consent === true ? '예' : '아니요']], '/admin#voices');
     } catch (e) { return out(502, 'fail'); }
     return out(200, 'ok');
