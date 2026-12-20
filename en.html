@@ -3156,7 +3156,10 @@ function contactMail(){ return OPERATOR.email ? '<a href="mailto:' + esc(OPERATO
 function bizRows(){
   return [['Business name', OPERATOR.name], ['Representative', OPERATOR.ceo], ['Business registration number', OPERATOR.regNo], ['Mail-order business report number', OPERATOR.mailOrder], ['Business address', OPERATOR.address], ['Email', OPERATOR.email], ['Customer service phone', OPERATOR.phone], ['Hosting provider', OPERATOR.host]].filter(function(r){ return r[1]; });
 }
-function policyTokens(html){
+function policyMeta(key){ return (typeof POLICY_OWN !== 'undefined' && POLICY_OWN[key] && POLICY_OWN[key].meta) || POLICY_META; }
+function policyChanges(key){ return (typeof POLICY_OWN !== 'undefined' && POLICY_OWN[key] && POLICY_OWN[key].changes) || POLICY_CHANGES; }
+function policyTokens(html, key){
+  var PM = policyMeta(key), PC = policyChanges(key);
   var rows = bizRows();
   var biz = rows.length ? '<table class="ptbl kv"><tbody>' + rows.map(function(r){ return '<tr><th scope="row">' + r[0] + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</tbody></table>' : '<p>Business information is shown at the bottom of the website.</p>';
   var contact = OPERATOR.email || OPERATOR.phone ? '<p class="pcontact">' + [contactMail(), OPERATOR.phone ? esc(OPERATOR.phone) : ''].filter(Boolean).join(' · ') + '</p>' : '<p class="pcontact"><a href="#contact">Contact CHA&amp;I</a> page.</p>';
@@ -3165,17 +3168,17 @@ function policyTokens(html){
   var vendors = VENDORS.length
     ? '<p>We entrust processing to the companies below so our work runs smoothly. Our outsourcing contracts require them to handle personal information safely, and we manage and supervise them.</p><p>Transfers abroad rely on Article 28-8(1)(3) of the Personal Information Protection Act (processing and storage outsourced to perform a contract). If you do not want your information transferred, ask the privacy officer below to stop it. Some services may then be unavailable.</p><table class="ptbl"><thead><tr><th scope="col">Recipient (privacy contact)</th><th scope="col">Entrusted task</th><th scope="col">Items</th><th scope="col">Country, timing and method</th><th scope="col">Retention period</th></tr></thead><tbody>' + VENDORS.map(function(v){ return '<tr><td>' + esc(v.name) + (v.contact ? '<br><small>' + esc(v.contact) + '</small>' : '') + '</td><td>' + esc(v.task) + '</td><td>' + esc(v.items) + '</td><td>' + esc([v.country, v.when, v.how].filter(Boolean).join(' · ')) + '</td><td>' + esc(v.period) + '</td></tr>'; }).join('') + '</tbody></table>'
     : '<p>We do not currently entrust personal information received through the website to other companies or transfer it overseas. If we begin using an inquiry tool or email service, we will disclose the recipient, task, country, and timing and method of transfer here in advance.</p>';
-  var changes = '<table class="ptbl"><thead><tr><th scope="col">Version</th><th scope="col">Effective date</th><th scope="col">Content</th></tr></thead><tbody>' + POLICY_CHANGES.map(function(c){ return '<tr><td>' + esc(c.v) + '</td><td>' + esc(c.d || POLICY_META.effective || 'Posted on') + '</td><td>' + esc(c.t) + '</td></tr>'; }).join('') + '</tbody></table>';
-  return html.replace(/\{\{BIZNAME\}\}/g, esc(bizName())).replace('{{BIZBLOCK}}', biz).replace(/\{\{CONTACT\}\}/g, contact).replace('{{CPO}}', cpo).replace('{{VENDORS}}', vendors).replace('{{CHANGES}}', changes).replace(/\{\{EFFECTIVE\}\}/g, POLICY_META.effective ? esc(POLICY_META.effective) : 'Date posted');
+  var changes = '<table class="ptbl"><thead><tr><th scope="col">Version</th><th scope="col">Effective date</th><th scope="col">Content</th></tr></thead><tbody>' + PC.map(function(c){ return '<tr><td>' + esc(c.v) + '</td><td>' + esc(c.d || PM.effective || 'Posted on') + '</td><td>' + esc(c.t) + '</td></tr>'; }).join('') + '</tbody></table>';
+  return html.replace(/\{\{BIZNAME\}\}/g, esc(bizName())).replace('{{BIZBLOCK}}', biz).replace(/\{\{CONTACT\}\}/g, contact).replace('{{CPO}}', cpo).replace('{{VENDORS}}', vendors).replace('{{CHANGES}}', changes).replace(/\{\{EFFECTIVE\}\}/g, PM.effective ? esc(PM.effective) : 'Date posted');
 }
 var POLICY_LANG_NOTE = '<p class="lead" style="margin:0 0 20px">These policies are provided in Korean. The Korean text is the official version.</p>';
 function vPolicy(key){
-  var P = POLICIES[key];
+  var P = POLICIES[key], PM = policyMeta(key);
   var tabs = POLICY_ORDER.map(function(k){ return '<a href="#' + k + '"' + (k === key ? ' aria-current="page"' : '') + '>' + POLICIES[k].short + '</a>'; }).join('');
   var toc = P.sections.map(function(x, i){ return '<li><button type="button" data-goto="pol-' + (i + 1) + '">' + (P.art ? 'Article ' + (i + 1) + '. ' : (i + 1) + '. ') + x[0] + '</button></li>'; }).join('');
   var num = function(i, t){ return P.art ? 'Article ' + (i + 1) + '. ' + t : (i + 1) + '. ' + t; };
-  var body = P.sections.map(function(x, i){ return '<section class="psec" id="pol-' + (i + 1) + '"><h2 class="bh">' + num(i, x[0]) + '</h2>' + policyTokens(x[1]) + '</section>'; }).join('');
-  var meta = ['Version ' + POLICY_META.version, POLICY_META.effective ? 'Effective date ' + POLICY_META.effective : '', POLICY_META.announced ? 'Notice date ' + POLICY_META.announced : ''].filter(Boolean).join(' · ');
+  var body = P.sections.map(function(x, i){ return '<section class="psec" id="pol-' + (i + 1) + '"><h2 class="bh">' + num(i, x[0]) + '</h2>' + policyTokens(x[1], key) + '</section>'; }).join('');
+  var meta = ['Version ' + PM.version, PM.effective ? 'Effective date ' + PM.effective : '', PM.announced ? 'Notice date ' + PM.announced : ''].filter(Boolean).join(' · ');
   return '<section class="section tight brief policy"><div class="wrap">' +
     '<nav class="ptabs" aria-label="Terms and policies">' + tabs + '</nav>' +
     '<div class="pgrid"><aside class="ptoc" aria-label="Contents"><details' + (window.innerWidth > 860 ? ' open' : '') + '><summary class="eyebrow">Contents</summary><ol>' + toc + '</ol></details></aside>' +

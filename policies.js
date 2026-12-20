@@ -6,6 +6,15 @@ var POLICY_META = { version: '1.1', announced: '', effective: '2027. 01. 01.' };
 var POLICY_CHANGES = [
   { v: '1.1', d: '2027. 01. 01.', t: '전자상거래법 사업자 표시 항목 보완, CHA&I 클래스 청약철회·목소리 파기 시점·AI 표시 정비, 국내 수탁자 공개와 국외 이전 연락처 보완, 개인정보 보호책임자 기재 항목 추가' }
 ];
+/* 문서별 버전·시행일·이력. 여기 있는 문서는 위 공통 값 대신 이 값을 써요. 없는 문서는 공통 값을 그대로 써요. */
+var POLICY_OWN = {
+  privacy: {
+    meta: { version: '1.1', announced: '', effective: '2027. 01. 01.' },
+    changes: [
+      { v: '1.1', d: '2027. 01. 01.', t: '전자상거래법 사업자 표시 항목 보완, CHA&I 클래스 청약철회·목소리 파기 시점·AI 표시 정비, 국내 수탁자 공개와 국외 이전 연락처 보완, 개인정보 보호책임자 기재 항목 추가' }
+    ]
+  }
+};
 var POLICY_ORDER = ['terms', 'privacy', 'ai-policy', 'refund', 'copyright'];
 var POLICIES = {
 
